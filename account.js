@@ -1,0 +1,199 @@
+/* Tunti - account page: Google sign-in (Supabase, PKCE), the plan, buying, managing the subscription, devices.
+   No library: the few calls are made directly. The session stays in this browser only (localStorage). */
+(function () {
+  var C = window.TUNTI_ACCOUNT || {};
+  var URL_ = String(C.supabaseUrl || "").replace(/\/$/, "");
+  var KEY = "tunti-session";
+  var L = { it: 0, en: 1, es: 2 };
+  var lang = (function () { try { var s = localStorage.getItem("tunti-lang"); if (s && s in L) return s; } catch (e) {} var n = (navigator.language || "it").slice(0, 2); return n in L ? n : "en"; })();
+  var T = {
+    title: ["Il tuo profilo Tunti", "Your Tunti profile", "Tu perfil de Tunti"],
+    sub: ["Accedi con Google o con e-mail e password: qui vedi lo stato della licenza, il piano e i dispositivi.", "Sign in with Google or with e-mail and password: here you see your licence state, your plan and your devices.", "Inicia sesión con Google o con correo y contraseña: aquí ves el estado de tu licencia, tu plan y tus dispositivos."],
+    or: ["oppure con e-mail e password", "or with e-mail and password", "o con correo y contraseña"],
+    email: ["E-mail", "E-mail", "Correo"],
+    pass: ["Password (almeno 8 caratteri)", "Password (at least 8 characters)", "Contraseña (al menos 8 caracteres)"],
+    signin: ["Accedi", "Sign in", "Iniciar sesión"],
+    signup: ["Crea account", "Create account", "Crear cuenta"],
+    forgot: ["Password dimenticata?", "Forgot password?", "¿Has olvidado la contraseña?"],
+    sent: ["Ti abbiamo mandato un'e-mail: apri il link per confermare l'account, poi accedi qui.", "We sent you an e-mail: open the link to confirm your account, then sign in here.", "Te hemos enviado un correo: abre el enlace para confirmar tu cuenta y luego inicia sesión aquí."],
+    resetSent: ["Se l'e-mail è registrata, ti arriva un link per scegliere una nuova password.", "If the e-mail is registered, you will get a link to choose a new password.", "Si el correo está registrado, recibirás un enlace para elegir una contraseña nueva."],
+    newPass: ["Scegli la nuova password", "Choose your new password", "Elige tu nueva contraseña"],
+    save: ["Salva", "Save", "Guardar"],
+    saved: ["Password cambiata.", "Password changed.", "Contraseña cambiada."],
+    bad: ["E-mail o password sbagliati, oppure account non ancora confermato.", "Wrong e-mail or password, or account not confirmed yet.", "Correo o contraseña incorrectos, o cuenta aún no confirmada."],
+    short: ["Scrivi un'e-mail valida e una password di almeno 8 caratteri.", "Write a valid e-mail and a password of at least 8 characters.", "Escribe un correo válido y una contraseña de al menos 8 caracteres."],
+    lic: ["Stato della licenza", "Licence state", "Estado de la licencia"],
+    licOn: ["Attiva", "Active", "Activa"],
+    licOff: ["Non attiva", "Not active", "No activa"],
+    licEnded: ["Scaduta il", "Ended on", "Caducó el"],
+    renewNow: ["Tunti è bloccato finché non rinnovi: scegli un piano qui sotto.", "Tunti is blocked until you renew: choose a plan below.", "Tunti está bloqueado hasta que renueves: elige un plan abajo."],
+    auto: ["Tunti si attiva da solo: apri Tunti sul PC e accedi con questo stesso account. Nessun codice da copiare.", "Tunti activates by itself: open Tunti on your PC and sign in with this same account. No code to copy.", "Tunti se activa solo: abre Tunti en tu PC e inicia sesión con esta misma cuenta. Ningún código que copiar."],
+    google: ["Continua con Google", "Continue with Google", "Continuar con Google"],
+    soon: ["Gli account aprono a breve: il sistema è pronto e in fase di attivazione.", "Accounts open soon: the system is ready and being switched on.", "Las cuentas abren pronto: el sistema está listo y en activación."],
+    who: ["Accesso fatto come", "Signed in as", "Sesión iniciada como"],
+    out: ["Esci", "Sign out", "Cerrar sesión"],
+    noplan: ["Nessun piano attivo. Inizia la prova gratis di 7 giorni: inserisci la carta, per 7 giorni paghi 0 €, poi parte il mese se non disdici.", "No active plan. Start the 7-day free trial: add your card, you pay €0 for 7 days, then the month starts unless you cancel.", "Ningún plan activo. Empieza la prueba gratis de 7 días: añade tu tarjeta, pagas 0 € durante 7 días y luego empieza el mes si no cancelas."],
+    plan: ["Il tuo piano", "Your plan", "Tu plan"],
+    renews: ["si rinnova il", "renews on", "se renueva el"],
+    trial: ["prova gratuita: il primo addebito è il", "free trial: the first charge is on", "prueba gratuita: el primer cobro es el"],
+    ends: ["attivo fino al", "active until", "activo hasta el"],
+    pastdue: ["pagamento non riuscito: aggiorna la carta", "payment failed: update your card", "pago fallido: actualiza la tarjeta"],
+    manage: ["Gestisci abbonamento (carta, piano, disdetta)", "Manage subscription (card, plan, cancel)", "Gestionar suscripción (tarjeta, plan, cancelar)"],
+    buyB: ["Base · 7 giorni gratis, poi 4,99 €/mese", "Base · 7 days free, then €4.99/month", "Base · 7 días gratis, luego 4,99 €/mes"],
+    buyP: ["Pro · 7 giorni gratis, poi 14,99 €/mese", "Pro · 7 days free, then €14.99/month", "Pro · 7 días gratis, luego 14,99 €/mes"],
+    devs: ["Dispositivi che usano Tunti", "Devices using Tunti", "Dispositivos que usan Tunti"],
+    nodev: ["Nessun dispositivo ancora: apri Tunti sul PC e accedi.", "No device yet: open Tunti on your PC and sign in.", "Ningún dispositivo aún: abre Tunti en tu PC e inicia sesión."],
+    remove: ["Rimuovi", "Remove", "Quitar"],
+    seen: ["ultimo uso", "last used", "último uso"],
+    after: ["Dopo il pagamento torna in Tunti e premi \"Ho pagato: ricontrolla\".", "After paying, go back to Tunti and press \"I have paid: check again\".", "Tras pagar, vuelve a Tunti y pulsa \"Ya he pagado: comprobar\"."],
+    err: ["Qualcosa non è andato:", "Something went wrong:", "Algo ha fallado:"],
+    gum: ["Pagamento sicuro con carta o PayPal tramite Gumroad (IVA inclusa). Usa la stessa e-mail di questo account Google: il piano compare qui dopo il pagamento.", "Secure payment by card or PayPal through Gumroad (VAT included). Use the same e-mail as this Google account: your plan appears here after paying.", "Pago seguro con tarjeta o PayPal a través de Gumroad (IVA incluido). Usa el mismo correo que esta cuenta de Google: el código aparece aquí tras pagar."],
+    copied: ["Copiato", "Copied", "Copiado"]
+  };
+  var tx = function (k) { return T[k][L[lang]]; };
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  var b64url = function (buf) { var s = ""; var b = new Uint8Array(buf); for (var i = 0; i < b.length; i++) s += String.fromCharCode(b[i]); return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); };
+  var day = function (iso) { try { return new Date(iso).toLocaleDateString(lang); } catch (e) { return iso; } };
+
+  function load() { try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { return null; } }
+  function save(s) { try { if (s) localStorage.setItem(KEY, JSON.stringify(s)); else localStorage.removeItem(KEY); } catch (e) {} }
+  function auth(path, body) {
+    return fetch(URL_ + "/auth/v1/" + path, { method: "POST", headers: { apikey: C.anonKey, "content-type": "application/json" }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error_description || j.msg || ("HTTP " + r.status)); return j; }); });
+  }
+  function keep(j) { var s = { access_token: j.access_token, refresh_token: j.refresh_token, expires_at: Date.now() + (j.expires_in || 3600) * 1000, email: j.user && j.user.email, id: j.user && j.user.id }; save(s); return s; }
+  function access() {
+    var s = load();
+    if (!s) return Promise.resolve(null);
+    if (s.expires_at - Date.now() > 60000) return Promise.resolve(s);
+    return auth("token?grant_type=refresh_token", { refresh_token: s.refresh_token }).then(function (j) { var n = keep(j); n.email = n.email || s.email; n.id = n.id || s.id; save(n); return n; }).catch(function () { save(null); return null; });
+  }
+  function rest(s, path, opt) {
+    opt = opt || {};
+    return fetch(URL_ + "/rest/v1/" + path, { method: opt.method || "GET", headers: { apikey: C.anonKey, authorization: "Bearer " + s.access_token } })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return opt.method === "DELETE" ? null : r.json(); });
+  }
+
+  function login() {
+    var verifier = b64url(crypto.getRandomValues(new Uint8Array(48)));
+    sessionStorage.setItem("tunti-pkce", verifier);
+    crypto.subtle.digest("SHA-256", new TextEncoder().encode(verifier)).then(function (h) {
+      var back = location.origin + location.pathname;
+      location.href = URL_ + "/auth/v1/authorize?provider=google&redirect_to=" + encodeURIComponent(back) + "&code_challenge=" + b64url(h) + "&code_challenge_method=s256";
+    });
+  }
+  function finishHash() {
+    var hp = new URLSearchParams(location.hash.slice(1));
+    if (!hp.get("access_token")) return Promise.resolve();
+    var type = hp.get("type");
+    history.replaceState(null, "", location.pathname);
+    var j = { access_token: hp.get("access_token"), refresh_token: hp.get("refresh_token"), expires_in: Number(hp.get("expires_in")) || 3600 };
+    return fetch(URL_ + "/auth/v1/user", { headers: { apikey: C.anonKey, authorization: "Bearer " + j.access_token } }).then(function (r) { return r.json(); }).then(function (u) {
+      j.user = u; keep(j);
+      if (type === "recovery") {
+        var p = window.prompt(tx("newPass"));
+        if (p && p.length >= 8) return fetch(URL_ + "/auth/v1/user", { method: "PUT", headers: { apikey: C.anonKey, authorization: "Bearer " + j.access_token, "content-type": "application/json" }, body: JSON.stringify({ password: p }) }).then(function () { alert(tx("saved")); });
+      }
+    });
+  }
+  function finishLogin() {
+    var q = new URLSearchParams(location.search);
+    var code = q.get("code");
+    if (!code) return Promise.resolve();
+    var v = sessionStorage.getItem("tunti-pkce");
+    sessionStorage.removeItem("tunti-pkce");
+    history.replaceState(null, "", location.pathname);
+    if (!v) return Promise.resolve();
+    return auth("token?grant_type=pkce", { auth_code: code, code_verifier: v }).then(keep);
+  }
+
+  // Paddle (merchant of record) checkout: Paddle.js opens its own secure payment window; card data never touches this site.
+  var paddleReady = null;
+  function paddle() {
+    if (paddleReady) return paddleReady;
+    paddleReady = new Promise(function (ok, ko) {
+      var sc = document.createElement("script");
+      sc.src = "https://cdn.paddle.com/paddle/v2/paddle.js";
+      sc.onload = function () {
+        try { if (C.paddleEnv !== "live") window.Paddle.Environment.set("sandbox"); window.Paddle.Initialize({ token: C.paddleToken, eventCallback: function (ev) { if (ev && ev.name === "checkout.completed") setTimeout(refresh, 4000); } }); ok(window.Paddle); } catch (e) { ko(e); }
+      };
+      sc.onerror = function () { paddleReady = null; ko(new Error("Paddle")); };
+      document.head.appendChild(sc);
+    });
+    return paddleReady;
+  }
+  var paddleLive = C.paddleEnv === "live" && !!C.paddleToken;
+  function gumLink(base, s) { return base + (base.indexOf("?") >= 0 ? "&" : "?") + "wanted=true&email=" + encodeURIComponent(s.email || ""); }
+  function buy(priceId, s) {
+    paddle().then(function (P) {
+      P.Checkout.open({ items: [{ priceId: priceId, quantity: 1 }], customer: { email: s.email || "" }, customData: { user_id: s.id || "", email: s.email || "" }, settings: { locale: lang, displayMode: "overlay" } });
+    }).catch(showErr);
+  }
+  function render(s, subs, devs, codes) {
+    var box = $("acc");
+    if (!URL_ || !C.anonKey) { box.innerHTML = '<p class="sub">' + esc(tx("soon")) + "</p>"; return; }
+    if (!s) {
+      box.innerHTML = '<div class="auth"><button class="btn" id="gbtn">' + esc(tx("google")) + '</button><p class="auth-or"><span>' + esc(tx("or")) + '</span></p>' +
+        '<label class="fld"><span>' + esc(tx("email")) + '</span><input id="em" class="in" type="email" autocomplete="email" placeholder="nome@esempio.com"></label>' +
+        '<label class="fld"><span>' + esc(tx("pass")) + '</span><input id="pw" class="in" type="password" autocomplete="current-password" placeholder="••••••••"></label>' +
+        '<div class="auth-row"><button class="btn" id="pin">' + esc(tx("signin")) + '</button><button class="btn btn-line" id="pup">' + esc(tx("signup")) + '</button></div><a href="#" id="pfg" class="auth-link">' + esc(tx("forgot")) + '</a><p class="auth-msg" id="pmsg" aria-live="polite"></p></div>';
+      $("gbtn").onclick = login;
+      var em = function () { return $("em").value.trim(); }, pw = function () { return $("pw").value; };
+      var okIn = function () { return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em()) && pw().length >= 8; };
+      var msg = function (k) { $("pmsg").textContent = tx(k); };
+      $("pin").onclick = function () { if (!okIn()) return msg("short"); auth("token?grant_type=password", { email: em(), password: pw() }).then(keep).then(refresh).catch(function () { msg("bad"); }); };
+      $("pw").onkeydown = function (e) { if (e.key === "Enter") $("pin").onclick(); };
+      $("pup").onclick = function () { if (!okIn()) return msg("short"); fetch(URL_ + "/auth/v1/signup?redirect_to=" + encodeURIComponent(location.origin + location.pathname), { method: "POST", headers: { apikey: C.anonKey, "content-type": "application/json" }, body: JSON.stringify({ email: em(), password: pw() }) }).then(function (r) { return r.json(); }).then(function (j) { if (j.access_token) { keep(j); refresh(); } else if (j.msg || j.error_description) { $("pmsg").textContent = j.msg || j.error_description; } else msg("sent"); }).catch(showErr); };
+      $("pfg").onclick = function (e) { e.preventDefault(); if (!/@/.test(em())) return msg("short"); fetch(URL_ + "/auth/v1/recover?redirect_to=" + encodeURIComponent(location.origin + location.pathname), { method: "POST", headers: { apikey: C.anonKey, "content-type": "application/json" }, body: JSON.stringify({ email: em() }) }).then(function () { msg("resetSent"); }).catch(showErr); };
+      return;
+    }
+    var act = (subs || []).filter(function (x) { return ["active", "on_trial", "past_due"].indexOf(x.status) >= 0 || (x.status === "cancelled" && x.ends_at && Date.parse(x.ends_at) > Date.now()); });
+    var h = '<p class="who">' + esc(tx("who")) + " <b>" + esc(s.email) + '</b> · <a href="#" id="out">' + esc(tx("out")) + "</a></p>";
+    var last = (subs || [])[0];
+    var endedAt = !act.length && last ? (last.ends_at || last.renews_at || null) : null;
+    h += '<div class="card"><h3>' + esc(tx("lic")) + ': <span style="color:' + (act.length ? "#7dff00" : "#ff6b6b") + '">' + esc(act.length ? tx("licOn") : tx("licOff")) + "</span></h3>" +
+      (act.length ? "" : '<p>' + (endedAt ? esc(tx("licEnded")) + " " + esc(day(endedAt)) + ". " : "") + esc(tx("renewNow")) + "</p>") +
+      (act.length ? '<p class="small">' + esc(tx("auto")) + "</p>" : "") + "</div>";
+    if (act.length) {
+      var x = act[0];
+      h += '<div class="card"><h3>' + esc(tx("plan")) + ": Tunti " + (x.plan === "pro" ? "Pro" : "Base") + "</h3><p>" +
+        (x.status === "past_due" ? esc(tx("pastdue")) : x.status === "cancelled" ? esc(tx("ends")) + " " + esc(day(x.ends_at)) : x.status === "on_trial" && x.renews_at ? esc(tx("trial")) + " " + esc(day(x.renews_at)) : x.renews_at ? esc(tx("renews")) + " " + esc(day(x.renews_at)) : "") + "</p>" +
+        (x.portal_url ? '<a class="btn" href="' + esc(x.portal_url) + '" rel="noopener">' + esc(tx("manage")) + "</a>" : "") + "</div>";
+    } else {
+      h += '<div class="card"><p>' + esc(tx("noplan")) + '</p><div class="row">' +
+        // Paddle only once its live account is approved; Gumroad works now (card or PayPal)
+        (paddleLive && C.priceBase ? '<button class="btn" id="buyB">' + esc(tx("buyB")) + "</button>" : C.gumroadBase ? '<a class="btn" href="' + esc(gumLink(C.gumroadBase, s)) + '" rel="noopener">' + esc(tx("buyB")) + "</a>" : "") +
+        (paddleLive && C.pricePro ? '<button class="btn" id="buyP">' + esc(tx("buyP")) + "</button>" : C.gumroadPro ? '<a class="btn" href="' + esc(gumLink(C.gumroadPro, s)) + '" rel="noopener">' + esc(tx("buyP")) + "</a>" : "") +
+        (!paddleLive && (C.gumroadBase || C.gumroadPro) ? '<p class="small">' + esc(tx("gum")) + "</p>" : "") +
+        '</div><p class="small">' + esc(tx("after")) + "</p></div>";
+    }
+    h += '<div class="card"><h3>' + esc(tx("devs")) + "</h3>" + ((devs || []).length ? "<ul class=\"devs\">" + devs.map(function (d) {
+      return "<li><span>" + esc(d.name || "PC") + " · " + esc(d.kind) + " · " + esc(tx("seen")) + " " + esc(day(d.last_seen)) + '</span><button class="mini" data-m="' + esc(d.machine_id) + '">' + esc(tx("remove")) + "</button></li>";
+    }).join("") + "</ul>" : "<p>" + esc(tx("nodev")) + "</p>") + "</div>";
+    box.innerHTML = h;
+    if ($("buyB")) $("buyB").onclick = function () { buy(C.priceBase, s); };
+    if ($("buyP")) $("buyP").onclick = function () { buy(C.pricePro, s); };
+    $("out").onclick = function (e) { e.preventDefault(); fetch(URL_ + "/auth/v1/logout", { method: "POST", headers: { apikey: C.anonKey, authorization: "Bearer " + s.access_token } }).catch(function () {}); save(null); render(null); };
+    Array.prototype.forEach.call(box.querySelectorAll("button[data-m]"), function (b) {
+      b.onclick = function () { rest(s, "devices?machine_id=eq." + encodeURIComponent(b.getAttribute("data-m")), { method: "DELETE" }).then(refresh).catch(showErr); };
+    });
+  }
+  function showErr(e) { $("acc").insertAdjacentHTML("beforeend", '<p class="small">' + esc(tx("err")) + " " + esc(e.message) + "</p>"); }
+  function refresh() {
+    return access().then(function (s) {
+      if (!s) return render(null);
+      return Promise.all([rest(s, "subscriptions?select=plan,status,renews_at,ends_at,portal_url&order=updated_at.desc"), rest(s, "devices?select=machine_id,name,kind,last_seen&order=last_seen.desc"), rest(s, "licences?select=code_id,kind,revoked&revoked=eq.false").catch(function () { return []; })])
+        .then(function (r) { render(s, r[0], r[1], r[2]); });
+    }).catch(showErr);
+  }
+  function setLang(l) {
+    lang = l; try { localStorage.setItem("tunti-lang", l); } catch (e) {}
+    document.documentElement.lang = l;
+    $("tTitle").textContent = tx("title"); $("tSub").textContent = tx("sub");
+    Array.prototype.forEach.call(document.querySelectorAll(".langs button"), function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === l)); });
+    refresh();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".langs button"), function (b) { b.onclick = function () { setLang(b.getAttribute("data-lang")); }; });
+  (URL_ ? finishHash().then(finishLogin) : Promise.resolve()).catch(showErr).then(function () { setLang(lang); });
+})();

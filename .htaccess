@@ -1,0 +1,59 @@
+# Tunti (VOLTALUNA) - tunti.eu: HTTPS only and browser security headers
+# The certificate is installed and renewed by Hostinger (Let's Encrypt).
+# If index.html or ai.html change their inline <script>, its sha256 below must be updated (else the browser blocks it).
+
+Options -Indexes
+DirectoryIndex index.html
+ServerSignature Off
+
+# 1) every http:// address goes to https:// (TLS ends at InfinityFree's proxy: it says so in X-Forwarded-Proto)
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# 2) security headers
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), geolocation=(), payment=(), usb=(), serial=(), bluetooth=(), microphone=(self)"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'sha256-vFkdraVxHaEMTocYuYfZHV4rAFfbQF4FsFLkKAcWZzs=' 'sha256-d0kUVE7ZN5uHsYaJ/lkyr69nkNTriryGLe2ITYMXxkM=' https://cdnjs.cloudflare.com https://cdn.paddle.com; worker-src 'self' blob: https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdn.paddle.com; img-src 'self' data: blob: https://*.paddle.com; font-src 'self' data:; connect-src 'self' https://cdnjs.cloudflare.com https://*.supabase.co https://*.paddle.com; media-src 'self' blob:; frame-src https://*.paddle.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests"
+  Header unset X-Powered-By
+</IfModule>
+
+# 3) downloads and the update file
+<FilesMatch "\.tar\.gz$">
+  <IfModule mod_headers.c>
+    Header set Content-Type "application/gzip"
+    Header set Content-Disposition "attachment"
+  </IfModule>
+</FilesMatch>
+<Files "update.json">
+  <IfModule mod_headers.c>
+    Header set Cache-Control "no-cache"
+    Header set Access-Control-Allow-Origin "*"
+  </IfModule>
+</Files>
+
+# 4) nothing private is ever served
+<FilesMatch "^\.|\.(bak|log|ini|sh|md|env)$">
+  Require all denied
+</FilesMatch>
+
+# 5) pages, scripts and styles: the browser always asks whether there is a newer copy (phones kept the old account page for 30 days)
+<FilesMatch "\.(html|js|css|json|txt)$">
+  <IfModule mod_expires.c>
+    ExpiresActive Off
+  </IfModule>
+  <IfModule mod_headers.c>
+    Header unset Expires
+    Header set Cache-Control "no-cache"
+  </IfModule>
+</FilesMatch>
+
+# 6) short links to the payment pages (the store name stays out of the page source)
+Redirect 302 /go/base https://mastropasqua.gumroad.com/l/tunti-base
+Redirect 302 /go/pro https://mastropasqua.gumroad.com/l/tunti-pro

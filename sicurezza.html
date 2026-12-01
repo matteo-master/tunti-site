@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tunti — Sicurezza</title>
+<meta name="description" content="Come Tunti protegge il tuo PC, i tuoi dati e i tuoi pagamenti, e come puoi verificarlo da solo.">
+<meta name="theme-color" content="#090C18">
+<link rel="icon" href="assets/brand/favicon-32.png">
+<link rel="stylesheet" href="pages.css?v=1931">
+</head>
+<body data-title-it="Tunti — Sicurezza" data-title-en="Tunti — Security" data-title-es="Tunti — Seguridad">
+<div class="aurora" aria-hidden="true"><i></i><i></i></div>
+<header>
+  <div class="nav">
+    <a class="brand" href="index.html"><img src="assets/brand/tunti-mark.svg" alt="" width="32" height="32"><span class="serif">Tunti</span></a>
+    <span class="sp"></span>
+    <a class="back" href="index.html">← Tunti</a>
+    <div class="langs" role="group" aria-label="Lingua / Language / Idioma"><button data-lang="it">IT</button><button data-lang="en">EN</button><button data-lang="es">ES</button></div>
+  </div>
+</header>
+<main><div class="wrap">
+
+<!-- ============================================================ ITALIANO -->
+<div data-l="it">
+<section class="top">
+  <span class="kicker">Sicurezza</span>
+  <h1 class="serif">Come Tunti ti protegge, e come puoi verificarlo.</h1>
+  <p class="sub">Nessun programma può dirsi sicuro al 100%, e diffida di chi lo promette. Qui trovi, una per una, le protezioni reali di Tunti, cosa succede ai tuoi dati e il modo di controllare tutto da solo.</p>
+</section>
+<section class="doc">
+  <h2>1. Il programma che scarichi è quello vero</h2>
+  <ul>
+    <li>Per ogni versione pubblichiamo l'impronta <b>SHA-256</b> dell'installer nella <a href="index.html#scarica">pagina download</a>. Se l'impronta del file che hai scaricato è uguale, il file è esattamente quello pubblicato da noi.</li>
+    <li>Gli <b>aggiornamenti automatici sono firmati</b> con la chiave di VOLTALUNA (Ed25519): Tunti rifiuta un aggiornamento non firmato da noi o modificato lungo la strada.</li>
+    <li>I <b>codici di licenza</b> e i <b>permessi dell'abbonamento</b> sono firmati allo stesso modo: un codice inventato o cambiato a mano non funziona.</li>
+  </ul>
+  <p>Come controllare l'impronta su Windows (PowerShell, nella cartella dove hai scaricato il file):</p>
+  <pre>Get-FileHash .\Tunti-Setup-*.exe -Algorithm SHA256</pre>
+  <p>Puoi anche caricare l'installer su <a href="https://www.virustotal.com" rel="noopener">VirusTotal</a>, che lo fa analizzare da oltre 60 antivirus.</p>
+
+  <h2>2. Il controllo del PC lo decidi tu</h2>
+  <ul>
+    <li>Il controllo di mouse e tastiera è <b>spento finché non lo accendi</b> nelle impostazioni, e Tunti chiede il permesso in ogni chat prima di usarlo.</li>
+    <li>Mentre Tunti usa il PC, un avviso sullo schermo lo dice sempre, e il pulsante <b>STOP</b> lo ferma subito.</li>
+    <li>Tunti <b>rifiuta di spegnere l'antivirus o il firewall</b>, anche se glielo chiede un'IA o un sito.</li>
+    <li>Prima di sovrascrivere un tuo file ne tiene una <b>copia di sicurezza</b>.</li>
+    <li>I dati privati che gli affidi (cassaforte) sono <b>cifrati</b> e si usano solo con il tuo consenso esplicito.</li>
+  </ul>
+
+  <h2>3. I tuoi dati</h2>
+  <ul>
+    <li>Le chat, la memoria e i file restano <b>sul tuo PC</b>. Non abbiamo un server che legge le tue conversazioni.</li>
+    <li>Per rispondere, Tunti manda il messaggio al <b>servizio di intelligenza artificiale</b> che usa in quel momento (i servizi gratuiti online, o quelli che colleghi tu con la tua chiave). Quel servizio vede il testo della richiesta. Se un'informazione non deve uscire dal PC, non scriverla in chat, oppure usa il motore locale offline.</li>
+    <li>L'account conserva solo: e-mail e nome di Google, il piano, i dispositivi (con un codice non reversibile) e la data dell'ultimo uso. Dettagli nella <a href="privacy.html">privacy</a>.</li>
+  </ul>
+
+  <h2>4. Account e pagamenti</h2>
+  <ul>
+    <li><b>Attivazione legata all'account</b>: dopo l'accesso Tunti chiede da solo al server il permesso firmato del <b>tuo account</b>, valido solo su quel dispositivo. Non c'è nessun codice da copiare o da condividere.</li>
+    <li>L'accesso avviene <b>sulla pagina di Google</b>, nel tuo browser: Tunti e il sito <b>non vedono mai la tua password</b>.</li>
+    <li>Sul PC la sessione è salvata <b>cifrata da Windows</b>, legata al tuo utente.</li>
+    <li>I pagamenti li gestisce <b>Paddle</b> / <b>Gumroad</b>: i dati della carta non passano mai da noi. Puoi cambiare carta, piano o disdire quando vuoi dalla tua pagina account.</li>
+    <li>Il database degli account è protetto in modo che ogni persona legga solo i propri dati.</li>
+  </ul>
+
+  <h2>5. Il sito</h2>
+  <ul>
+    <li>Solo connessione cifrata (HTTPS, con HSTS) e regole del browser che bloccano script non nostri (Content-Security-Policy).</li>
+  </ul>
+
+  <h2>6. Cosa stiamo ancora completando</h2>
+  <div class="note">
+    <p>Per trasparenza: l'installer <b>non ha ancora la firma digitale Microsoft</b> (certificato di firma del codice). Per questo Windows può mostrare l'avviso blu “Windows ha protetto il PC”: premi “Ulteriori informazioni” e poi “Esegui comunque”, dopo aver verificato l'impronta SHA-256 come sopra. La firma è prevista appena VOLTALUNA sarà registrata come società.</p>
+  </div>
+
+  <h2>7. Hai trovato un problema?</h2>
+  <p>Se pensi di aver trovato una falla di sicurezza, scrivici a <span class="ph">[e-mail di sicurezza da completare]</span>. Rispondiamo, lo correggiamo e, se vuoi, ti ringraziamo pubblicamente.</p>
+</section>
+</div>
+
+<!-- ============================================================ ENGLISH -->
+<div data-l="en">
+<section class="top">
+  <span class="kicker">Security</span>
+  <h1 class="serif">How Tunti protects you, and how you can check it.</h1>
+  <p class="sub">No program can honestly claim to be 100% secure, so be wary of anyone who promises it. Here you will find, one by one, Tunti's real protections, what happens to your data, and how to check everything yourself.</p>
+</section>
+<section class="doc">
+  <h2>1. The program you download is the real one</h2>
+  <ul>
+    <li>For every version we publish the installer's <b>SHA-256</b> fingerprint on the <a href="index.html#scarica">download page</a>. If your file has the same fingerprint, it is exactly the file we published.</li>
+    <li><b>Automatic updates are signed</b> with VOLTALUNA's key (Ed25519): Tunti refuses an update that we did not sign or that was changed on the way.</li>
+    <li><b>Licence codes</b> and <b>subscription permissions</b> are signed the same way: an invented or edited code does not work.</li>
+  </ul>
+  <p>How to check the fingerprint on Windows (PowerShell, in the folder where you saved the file):</p>
+  <pre>Get-FileHash .\Tunti-Setup-*.exe -Algorithm SHA256</pre>
+  <p>You can also upload the installer to <a href="https://www.virustotal.com" rel="noopener">VirusTotal</a>, which has it scanned by more than 60 antivirus engines.</p>
+
+  <h2>2. You decide about control of the PC</h2>
+  <ul>
+    <li>Mouse and keyboard control is <b>off until you turn it on</b> in the settings, and Tunti asks for permission in every chat before using it.</li>
+    <li>While Tunti uses the PC, a notice on the screen always says so, and the <b>STOP</b> button stops it at once.</li>
+    <li>Tunti <b>refuses to switch off the antivirus or the firewall</b>, even if an AI or a website asks it to.</li>
+    <li>Before overwriting one of your files it keeps a <b>backup copy</b>.</li>
+    <li>The private data you entrust to it (the vault) is <b>encrypted</b> and used only with your explicit consent.</li>
+  </ul>
+
+  <h2>3. Your data</h2>
+  <ul>
+    <li>Chats, memory and files stay <b>on your PC</b>. We have no server that reads your conversations.</li>
+    <li>To answer, Tunti sends the message to the <b>AI service</b> it is using at that moment (the free online services, or the ones you connect with your own key). That service sees the text of the request. If something must not leave your PC, do not write it in the chat, or use the offline local engine.</li>
+    <li>The account keeps only: your Google e-mail and name, your plan, your devices (with a non-reversible code) and when they were last used. Details in the <a href="privacy.html">privacy policy</a>.</li>
+  </ul>
+
+  <h2>4. Account and payments</h2>
+  <ul>
+    <li><b>Activation bound to the account</b>: after you sign in, Tunti asks the server by itself for the signed permission of <b>your account</b>, valid only on that device. There is no code to copy or share.</li>
+    <li>Sign-in happens <b>on Google's own page</b>, in your browser: Tunti and the website <b>never see your password</b>.</li>
+    <li>On the PC the session is stored <b>encrypted by Windows</b>, tied to your user.</li>
+    <li>Payments are handled by <b>Paddle</b> / <b>Gumroad</b>: card details never pass through us. You can change card or plan, or cancel, at any time from your account page.</li>
+    <li>The account database is protected so that each person can read only their own data.</li>
+  </ul>
+
+  <h2>5. The website</h2>
+  <ul>
+    <li>Encrypted connection only (HTTPS, with HSTS), and browser rules that block scripts that are not ours (Content-Security-Policy).</li>
+  </ul>
+
+  <h2>6. What we are still completing</h2>
+  <div class="note">
+    <p>To be transparent: the installer <b>does not yet carry a Microsoft code-signing signature</b>. This is why Windows may show the blue “Windows protected your PC” notice: press “More info” and then “Run anyway”, after checking the SHA-256 fingerprint as above. Signing is planned as soon as VOLTALUNA is registered as a company.</p>
+  </div>
+
+  <h2>7. Found a problem?</h2>
+  <p>If you think you have found a security flaw, write to us at <span class="ph">[security e-mail to be completed]</span>. We will answer, fix it and, if you wish, thank you publicly.</p>
+</section>
+</div>
+
+<!-- ============================================================ ESPAÑOL -->
+<div data-l="es">
+<section class="top">
+  <span class="kicker">Seguridad</span>
+  <h1 class="serif">Cómo te protege Tunti, y cómo puedes comprobarlo.</h1>
+  <p class="sub">Ningún programa puede decir con honestidad que es seguro al 100%: desconfía de quien lo prometa. Aquí encontrarás, una a una, las protecciones reales de Tunti, qué pasa con tus datos y cómo comprobarlo todo tú mismo.</p>
+</section>
+<section class="doc">
+  <h2>1. El programa que descargas es el auténtico</h2>
+  <ul>
+    <li>Para cada versión publicamos la huella <b>SHA-256</b> del instalador en la <a href="index.html#scarica">página de descarga</a>. Si la huella de tu archivo es igual, es exactamente el archivo que publicamos.</li>
+    <li>Las <b>actualizaciones automáticas están firmadas</b> con la clave de VOLTALUNA (Ed25519): Tunti rechaza una actualización que no hayamos firmado o que se haya modificado por el camino.</li>
+    <li>Los <b>códigos de licencia</b> y los <b>permisos de la suscripción</b> se firman igual: un código inventado o cambiado a mano no funciona.</li>
+  </ul>
+  <p>Cómo comprobar la huella en Windows (PowerShell, en la carpeta donde guardaste el archivo):</p>
+  <pre>Get-FileHash .\Tunti-Setup-*.exe -Algorithm SHA256</pre>
+  <p>También puedes subir el instalador a <a href="https://www.virustotal.com" rel="noopener">VirusTotal</a>, que lo hace analizar por más de 60 antivirus.</p>
+
+  <h2>2. El control del PC lo decides tú</h2>
+  <ul>
+    <li>El control del ratón y del teclado está <b>apagado hasta que lo enciendes</b> en los ajustes, y Tunti pide permiso en cada chat antes de usarlo.</li>
+    <li>Mientras Tunti usa el PC, un aviso en la pantalla siempre lo indica, y el botón <b>STOP</b> lo detiene al momento.</li>
+    <li>Tunti <b>se niega a apagar el antivirus o el cortafuegos</b>, aunque se lo pida una IA o una web.</li>
+    <li>Antes de sobrescribir uno de tus archivos guarda una <b>copia de seguridad</b>.</li>
+    <li>Los datos privados que le confías (la caja fuerte) están <b>cifrados</b> y solo se usan con tu consentimiento explícito.</li>
+  </ul>
+
+  <h2>3. Tus datos</h2>
+  <ul>
+    <li>Los chats, la memoria y los archivos se quedan <b>en tu PC</b>. No tenemos un servidor que lea tus conversaciones.</li>
+    <li>Para responder, Tunti envía el mensaje al <b>servicio de inteligencia artificial</b> que usa en ese momento (los servicios gratuitos en línea, o los que conectas tú con tu clave). Ese servicio ve el texto de la petición. Si algo no debe salir del PC, no lo escribas en el chat, o usa el motor local sin conexión.</li>
+    <li>La cuenta guarda solo: el correo y el nombre de Google, el plan, los dispositivos (con un código no reversible) y la fecha del último uso. Detalles en la <a href="privacy.html">privacidad</a>.</li>
+  </ul>
+
+  <h2>4. Cuenta y pagos</h2>
+  <ul>
+    <li><b>Activación ligada a la cuenta</b>: tras iniciar sesión, Tunti pide por sí solo al servidor el permiso firmado de <b>tu cuenta</b>, válido solo en ese dispositivo. No hay ningún código que copiar o compartir.</li>
+    <li>El inicio de sesión se hace <b>en la página de Google</b>, en tu navegador: Tunti y la web <b>nunca ven tu contraseña</b>.</li>
+    <li>En el PC la sesión se guarda <b>cifrada por Windows</b>, ligada a tu usuario.</li>
+    <li>Los pagos los gestiona <b>Paddle</b> / <b>Gumroad</b>: los datos de la tarjeta nunca pasan por nosotros. Puedes cambiar de tarjeta o de plan, o cancelar, cuando quieras desde tu página de cuenta.</li>
+    <li>La base de datos de cuentas está protegida para que cada persona lea solo sus propios datos.</li>
+  </ul>
+
+  <h2>5. La web</h2>
+  <ul>
+    <li>Solo conexión cifrada (HTTPS, con HSTS) y reglas del navegador que bloquean scripts que no son nuestros (Content-Security-Policy).</li>
+  </ul>
+
+  <h2>6. Lo que aún estamos completando</h2>
+  <div class="note">
+    <p>Por transparencia: el instalador <b>aún no lleva la firma digital de Microsoft</b> (certificado de firma de código). Por eso Windows puede mostrar el aviso azul “Windows protegió su PC”: pulsa “Más información” y luego “Ejecutar de todas formas”, después de comprobar la huella SHA-256 como arriba. La firma está prevista en cuanto VOLTALUNA esté registrada como empresa.</p>
+  </div>
+
+  <h2>7. ¿Has encontrado un problema?</h2>
+  <p>Si crees haber encontrado un fallo de seguridad, escríbenos a <span class="ph">[correo de seguridad por completar]</span>. Respondemos, lo corregimos y, si quieres, te lo agradecemos públicamente.</p>
+</section>
+</div>
+
+</div></main>
+<footer>
+  <div class="wrap">
+    <span>© 2026 VOLTALUNA · Barcelona · Instagram <a href="https://www.instagram.com/masterbudz_real/" rel="noopener">@masterbudz_real</a> · <a href="https://www.instagram.com/thenyxqueen/" rel="noopener">@thenyxqueen</a>.</span>
+    <span><a href="index.html">Tunti</a><a href="account.html?v=1931">Account</a><a href="termini.html">Termini</a><a href="privacy.html">Privacy</a><a href="https://github.com/matteo-master/tunti" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+<script src="pages.js?v=1931"></script>
+</body>
+</html>

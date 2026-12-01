@@ -1,0 +1,155 @@
+﻿TUNTI - LICENZA D'USO / LICENCIA DE USO / END USER LICENCE AGREEMENT
+Versione / Versión / Version 1.0 - 17 November 2026
+
+Copyright (c) 2026 Matteo Mastropasqua and Samantha Mercado, founders of VOLTALUNA.
+All rights reserved. Tutti i diritti riservati. Todos los derechos reservados.
+
+Tunti, Tunti Brain, Tunti Face, the Tunti name and logo, and VOLTALUNA are the property of their authors.
+Website: https://tunti.eu
+
+================================================================================
+ITALIANO
+================================================================================
+
+Installando o usando Tunti accetti questa licenza. Se non la accetti, non installare e non usare il programma.
+
+1. Proprieta'
+Tunti (programma, codice, grafica, testi, nome e logo) appartiene a Matteo Mastropasqua e Samantha Mercado, fondatori di VOLTALUNA ("i Titolari"). Il programma viene concesso in licenza, non venduto. Nessun diritto oltre a quelli scritti qui passa a te.
+
+2. Cosa puoi fare
+Con un codice di attivazione valido puoi installare e usare Tunti, per te o per la tua attivita', sul numero di dispositivi previsto dal tuo codice. La licenza e' personale, non esclusiva e non trasferibile.
+
+3. Prova gratuita
+La prova dura 7 giorni dal primo avvio ed e' una sola per dispositivo. Finita la prova serve una licenza acquistata.
+
+4. Cosa non puoi fare
+Senza il permesso scritto dei Titolari non puoi:
+ a) copiare, distribuire, pubblicare, noleggiare, rivendere o dare in sublicenza Tunti o parti di esso;
+ b) modificare Tunti, creare programmi derivati, o riutilizzarne il codice, la grafica o i testi in altri prodotti;
+ c) decompilare, disassemblare o ricostruire il codice, salvo nei casi in cui la legge lo consente e non puo' essere escluso;
+ d) aggirare, togliere o alterare il sistema di licenza, la prova, i codici di attivazione o gli aggiornamenti firmati;
+ e) condividere, vendere o pubblicare codici di attivazione;
+ f) usare il nome Tunti, il logo o VOLTALUNA per altri prodotti o servizi;
+ g) togliere le note di copyright.
+
+5. Componenti di terzi
+Tunti contiene componenti di terzi (per esempio Electron, whisper.cpp, Ollama, three.js) distribuiti con le rispettive licenze, elencate nel file NOTICES. Su quei componenti valgono le loro licenze; questa licenza riguarda tutto il resto.
+
+6. Servizi di intelligenza artificiale
+Tunti invia le tue richieste ai servizi di IA che colleghi o a quelli gratuiti integrati. Quei servizi hanno condizioni e limiti propri e possono cambiare o non essere disponibili. Le risposte di un'IA possono essere sbagliate: controllale prima di usarle per decisioni importanti.
+
+7. Controllo del computer
+Tunti puo' aprire programmi, scrivere, cancellare file ed eseguire comandi sul tuo dispositivo quando glielo chiedi. Lo usi sotto la tua responsabilita': tieni copie dei dati importanti.
+
+8. Dati
+Chat, impostazioni e chiavi restano sul tuo dispositivo. Per la licenza Tunti usa un identificativo del dispositivo che non permette di risalire a te. Le richieste all'IA passano dai servizi indicati al punto 6.
+
+9. Garanzia e responsabilita'
+Tunti e' fornito "cosi' com'e'". Nei limiti consentiti dalla legge, i Titolari non rispondono di danni indiretti, perdita di dati o di guadagni derivanti dall'uso del programma. Restano validi i diritti che la legge riconosce ai consumatori e che non si possono escludere.
+
+10. Aggiornamenti
+I Titolari possono pubblicare aggiornamenti. Questa licenza vale anche per gli aggiornamenti, salvo che arrivino con una licenza nuova.
+
+11. Fine della licenza
+Se violi questa licenza, il tuo diritto di usare Tunti finisce subito e i Titolari possono revocare il tuo codice. Devi allora smettere di usare il programma e cancellarne le copie.
+
+12. Legge e tribunale
+Questa licenza e' regolata dalla legge spagnola. Per le controversie sono competenti i tribunali di Barcellona, salvo il diritto del consumatore di rivolgersi al tribunale del proprio domicilio.
+
+================================================================================
+ESPAÑOL
+================================================================================
+
+Al instalar o usar Tunti aceptas esta licencia. Si no la aceptas, no instales ni uses el programa.
+
+1. Propiedad
+Tunti (programa, codigo, graficos, textos, nombre y logotipo) pertenece a Matteo Mastropasqua y Samantha Mercado, fundadores de VOLTALUNA ("los Titulares"). El programa se concede bajo licencia, no se vende. No recibes ningun derecho mas alla de los escritos aqui.
+
+2. Lo que puedes hacer
+Con un codigo de activacion valido puedes instalar y usar Tunti, para ti o para tu actividad, en el numero de dispositivos que indique tu codigo. La licencia es personal, no exclusiva e intransferible.
+
+3. Prueba gratuita
+La prueba dura 7 dias desde el primer inicio y es una sola por dispositivo. Al terminar hace falta una licencia comprada.
+
+4. Lo que no puedes hacer
+Sin permiso escrito de los Titulares no puedes:
+ a) copiar, distribuir, publicar, alquilar, revender ni sublicenciar Tunti o partes de el;
+ b) modificar Tunti, crear programas derivados ni reutilizar su codigo, graficos o textos en otros productos;
+ c) descompilar, desensamblar ni reconstruir el codigo, salvo en los casos que la ley permite y no se pueden excluir;
+ d) eludir, quitar o alterar el sistema de licencias, la prueba, los codigos de activacion o las actualizaciones firmadas;
+ e) compartir, vender o publicar codigos de activacion;
+ f) usar el nombre Tunti, el logotipo o VOLTALUNA para otros productos o servicios;
+ g) quitar los avisos de copyright.
+
+5. Componentes de terceros
+Tunti incluye componentes de terceros (por ejemplo Electron, whisper.cpp, Ollama, three.js) distribuidos con sus propias licencias, listadas en el archivo NOTICES. A esos componentes se aplican sus licencias; esta licencia cubre todo lo demas.
+
+6. Servicios de inteligencia artificial
+Tunti envia tus peticiones a los servicios de IA que conectes o a los gratuitos integrados. Esos servicios tienen sus propias condiciones y limites y pueden cambiar o no estar disponibles. Las respuestas de una IA pueden ser erroneas: compruebalas antes de usarlas para decisiones importantes.
+
+7. Control del ordenador
+Tunti puede abrir programas, escribir, borrar archivos y ejecutar comandos en tu dispositivo cuando se lo pides. Lo usas bajo tu responsabilidad: guarda copias de tus datos importantes.
+
+8. Datos
+Los chats, los ajustes y las claves se quedan en tu dispositivo. Para la licencia Tunti usa un identificador del dispositivo que no permite saber quien eres. Las peticiones a la IA pasan por los servicios del punto 6.
+
+9. Garantia y responsabilidad
+Tunti se entrega "tal cual". En la medida que la ley lo permite, los Titulares no responden de danos indirectos, perdida de datos o de ingresos derivados del uso del programa. Se mantienen los derechos que la ley reconoce a los consumidores y que no se pueden excluir.
+
+10. Actualizaciones
+Los Titulares pueden publicar actualizaciones. Esta licencia se aplica tambien a ellas, salvo que lleguen con una licencia nueva.
+
+11. Fin de la licencia
+Si incumples esta licencia, tu derecho a usar Tunti termina de inmediato y los Titulares pueden revocar tu codigo. Debes dejar de usar el programa y borrar sus copias.
+
+12. Ley y tribunales
+Esta licencia se rige por la ley espanola. Son competentes los tribunales de Barcelona, salvo el derecho del consumidor a acudir a los tribunales de su domicilio.
+
+================================================================================
+ENGLISH
+================================================================================
+
+By installing or using Tunti you accept this licence. If you do not accept it, do not install or use the program.
+
+1. Ownership
+Tunti (program, code, graphics, texts, name and logo) belongs to Matteo Mastropasqua and Samantha Mercado, founders of VOLTALUNA ("the Owners"). The program is licensed, not sold. You receive no rights other than those written here.
+
+2. What you may do
+With a valid activation code you may install and use Tunti, for yourself or for your business, on the number of devices your code allows. The licence is personal, non-exclusive and non-transferable.
+
+3. Free trial
+The trial lasts 7 days from the first start and there is one per device. After it, a purchased licence is needed.
+
+4. What you may not do
+Without the Owners' written permission you may not:
+ a) copy, distribute, publish, rent, resell or sublicense Tunti or parts of it;
+ b) modify Tunti, make derivative programs, or reuse its code, graphics or texts in other products;
+ c) decompile, disassemble or reverse engineer the code, except where the law allows it and that cannot be excluded;
+ d) get round, remove or alter the licence system, the trial, the activation codes or the signed updates;
+ e) share, sell or publish activation codes;
+ f) use the Tunti name, the logo or VOLTALUNA for other products or services;
+ g) remove copyright notices.
+
+5. Third-party components
+Tunti includes third-party components (for example Electron, whisper.cpp, Ollama, three.js) distributed under their own licences, listed in the NOTICES file. Those licences apply to those components; this licence covers everything else.
+
+6. Artificial intelligence services
+Tunti sends your requests to the AI services you connect or to the built-in free ones. Those services have their own terms and limits and may change or be unavailable. An AI's answers can be wrong: check them before relying on them for important decisions.
+
+7. Computer control
+Tunti can open programs, type, delete files and run commands on your device when you ask it to. You use it at your own responsibility: keep copies of important data.
+
+8. Data
+Chats, settings and keys stay on your device. For the licence Tunti uses a device identifier that does not reveal who you are. AI requests go through the services in point 6.
+
+9. Warranty and liability
+Tunti is provided "as is". To the extent the law allows, the Owners are not liable for indirect damage, loss of data or loss of income arising from the use of the program. Rights that the law gives consumers and that cannot be excluded remain valid.
+
+10. Updates
+The Owners may publish updates. This licence also applies to them, unless they come with a new licence.
+
+11. End of the licence
+If you breach this licence, your right to use Tunti ends at once and the Owners may revoke your code. You must then stop using the program and delete its copies.
+
+12. Law and courts
+This licence is governed by Spanish law. The courts of Barcelona have jurisdiction, without prejudice to a consumer's right to use the courts of their own place of residence.

@@ -1,0 +1,5 @@
+{
+ "version": "1.9.24",
+ "sha512": "nD2NAFOtgcb0FLRZRw+kArHHG6W1m1QDbPB5mVJypjt3ox8bHC5wOp8buy0CYz2F7IWrvBO4Dha8KQpZmyJJPw==",
+ "signature": "Ki93dsZLDR-8cZjSHwvHCKs15xTDNc37FVVxbEuuMH0s0ZwB8cOv0aKJWGWAAbE6UO0ICkiTAM_hQFI4AC2OBg"
+}
