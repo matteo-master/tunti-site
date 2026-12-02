@@ -1,13 +1,13 @@
 {
- "version": "1.9.35",
- "url": "https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Setup-1.9.35.exe",
- "size": 1693627895,
- "sha512": "ggWM+0GeD5VS4v0EqEFVMqHeM2fQ4dYkA9Moo3JZfKEJruVezV3HXTGOOiyrEAuA7lphXj81rciaYlimBwbmJA==",
- "signature": "DzYQMeucjjK1jL7tAvOZtfpaRxZitgNmeFHBk0UO4zClH62gOtIb1_eWYdkPt7mdgFh3c0-cvRkspJGldxaJBA",
- "date": "2026-12-02T09:13:39.689Z",
+ "version": "1.9.36",
+ "url": "https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Setup-1.9.36.exe",
+ "size": 1693631639,
+ "sha512": "xh6Fqq7bruqtEIL/ZPtCxvjOK5utF8TV7lmVZpFQy9a8uzIRi42YNhPqY1pmCMOfvx5BESZisaJjC0AX7Bfsaw==",
+ "signature": "PBMVQiygGOrWaefUsbP93jPo9HGQy2AHmm4jCLdXKvCzNC0mk42zxi_WUwpg9SXGaqp6_moXhZmzHNJPXv7RDg",
+ "date": "2026-12-02T22:43:54.746Z",
  "notes": {
-  "it": "Tunti 1.9.35 Beta. Collegamento col telefono piu' solido: se il Raspberry (che tiene il telefono) perde la Wi-Fi per qualche secondo, Tunti riprova da solo invece di mollare il lavoro a meta'. Se l'azione era solo una lettura riprova sempre; se invece stava gia' facendo qualcosa sul telefono non la ripete a caso: prima guarda com'e' rimasta la schermata, poi continua. In piu' sul Raspberry c'e' un piccolo servizio che tiene viva la Wi-Fi e la rimette su se cade.",
-  "es": "Tunti 1.9.35 Beta. Conexion con el movil mas solida: si el Raspberry (que tiene el movil) pierde la Wi-Fi unos segundos, Tunti lo reintenta solo en vez de dejar el trabajo a medias. Si la accion solo leia, reintenta siempre; si ya estaba haciendo algo en el movil, no lo repite a ciegas: primero mira como quedo la pantalla y luego sigue. Ademas el Raspberry tiene un pequeno servicio que mantiene viva la Wi-Fi y la levanta si cae.",
-  "en": "Tunti 1.9.35 Beta. A sturdier phone link: if the Raspberry (which holds the phone) loses Wi-Fi for a few seconds, Tunti retries by itself instead of dropping the work halfway. Read-only actions are always retried; an action that was already changing something on the phone is never repeated blindly: Tunti looks at the screen first and then carries on. The Raspberry also runs a small service that keeps the Wi-Fi awake and brings it back if it drops."
+  "it": "Tunti 1.9.36 Beta. Nuova funzione: Tunti diventa un'API gratuita per gli altri agenti di programmazione. Con lo strumento free_api accende un piccolo server su 127.0.0.1 che parla il formato OpenAI e quello Anthropic e risponde con la catena di AI gratuite di Tunti: Claude Code, Codex, OpenCode, Cline, Aider, VS Code o qualunque SDK possono lavorare senza la loro chiave. Se un modello ragiona troppo e non risponde, Tunti passa da solo al successivo. Resta solo sul tuo computer: si accende e si spegne quando vuoi.",
+  "es": "Tunti 1.9.36 Beta. Nueva funcion: Tunti se convierte en una API gratuita para otros agentes de programacion. Con la herramienta free_api enciende un pequeno servidor en 127.0.0.1 que habla el formato OpenAI y el de Anthropic y responde con la cadena de IA gratuitas de Tunti: Claude Code, Codex, OpenCode, Cline, Aider, VS Code o cualquier SDK pueden trabajar sin su propia clave. Si un modelo piensa demasiado y no responde, Tunti pasa solo al siguiente. Se queda solo en tu ordenador: se enciende y se apaga cuando quieras.",
+  "en": "Tunti 1.9.36 Beta. New: Tunti can be a free API for other coding agents. The free_api tool starts a small server on 127.0.0.1 that speaks the OpenAI and the Anthropic formats and answers with Tunti's free AI chain: Claude Code, Codex, OpenCode, Cline, Aider, VS Code or any SDK can work with no key of their own. If a model thinks too long and answers nothing, Tunti moves to the next one by itself. It stays on your computer only: you turn it on and off when you want."
  }
 }
