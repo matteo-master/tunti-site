@@ -1,13 +1,13 @@
 {
- "version": "1.9.34",
- "url": "https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Setup-1.9.34.exe",
- "size": 1693627035,
- "sha512": "CjMJG1yDHxacYKZaQ/mHgnWIhCy+jrOV9M1RX4TyRkDhgrDRw0xx9k6Lz2bMPi1iEvglFZa947+YEIKicMwHOQ==",
- "signature": "kVOrvTvCIsm7s3PERgKeaHgpDjrQXl5WKT_gqOHBmhdUdEXn2HnrNGSoDSjgnu5zbN-vP4w1COnR5KAWcsRvCQ",
- "date": "2026-12-02T08:28:49.645Z",
+ "version": "1.9.35",
+ "url": "https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Setup-1.9.35.exe",
+ "size": 1693627895,
+ "sha512": "ggWM+0GeD5VS4v0EqEFVMqHeM2fQ4dYkA9Moo3JZfKEJruVezV3HXTGOOiyrEAuA7lphXj81rciaYlimBwbmJA==",
+ "signature": "DzYQMeucjjK1jL7tAvOZtfpaRxZitgNmeFHBk0UO4zClH62gOtIb1_eWYdkPt7mdgFh3c0-cvRkspJGldxaJBA",
+ "date": "2026-12-02T09:13:39.689Z",
  "notes": {
-  "it": "Tunti 1.9.34 Beta. Telefono: quando un campo ha gia' del testo (bio, nome, didascalia, la ricerca) Tunti lo sostituisce per intero invece di incollare il nuovo testo in fondo. Cosi' il profilo Instagram non si e' piu' rovinato.",
-  "es": "Tunti 1.9.34 Beta. Movil: cuando un campo ya tiene texto (bio, nombre, descripcion, la busqueda) Tunti lo sustituye entero en vez de pegar el texto nuevo al final. Asi el perfil de Instagram no se vuelve a estropear.",
-  "en": "Tunti 1.9.34 Beta. Phone: when a field already contains text (bio, name, caption, search) Tunti now replaces it completely instead of gluing the new text after the old one. That is what had wrecked the Instagram bio."
+  "it": "Tunti 1.9.35 Beta. Collegamento col telefono piu' solido: se il Raspberry (che tiene il telefono) perde la Wi-Fi per qualche secondo, Tunti riprova da solo invece di mollare il lavoro a meta'. Se l'azione era solo una lettura riprova sempre; se invece stava gia' facendo qualcosa sul telefono non la ripete a caso: prima guarda com'e' rimasta la schermata, poi continua. In piu' sul Raspberry c'e' un piccolo servizio che tiene viva la Wi-Fi e la rimette su se cade.",
+  "es": "Tunti 1.9.35 Beta. Conexion con el movil mas solida: si el Raspberry (que tiene el movil) pierde la Wi-Fi unos segundos, Tunti lo reintenta solo en vez de dejar el trabajo a medias. Si la accion solo leia, reintenta siempre; si ya estaba haciendo algo en el movil, no lo repite a ciegas: primero mira como quedo la pantalla y luego sigue. Ademas el Raspberry tiene un pequeno servicio que mantiene viva la Wi-Fi y la levanta si cae.",
+  "en": "Tunti 1.9.35 Beta. A sturdier phone link: if the Raspberry (which holds the phone) loses Wi-Fi for a few seconds, Tunti retries by itself instead of dropping the work halfway. Read-only actions are always retried; an action that was already changing something on the phone is never repeated blindly: Tunti looks at the screen first and then carries on. The Raspberry also runs a small service that keeps the Wi-Fi awake and brings it back if it drops."
  }
 }
