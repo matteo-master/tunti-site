@@ -15,6 +15,9 @@ var UI = {
   doc: ["Tunti — Novità delle versioni", "Tunti — What's new in each version", "Tunti — Novedades de cada versión"]
 };
 var LOG = [
+ { v: "1.9.32", d: "2026-12-02", t: ["Pacchetto pulito", "Paquete limpio", "Clean package"], items: [
+  ["n", "Tolti dal pacchetto i file di backup interni che contenevano ancora il vecchio indirizzo. Gli aggiornamenti arrivano da tunti.eu e da Hugging Face.", "Quitados del paquete los archivos de copia internos que aun tenian la direccion antigua. Las actualizaciones llegan desde tunti.eu y Hugging Face.", "Removed the internal backup files that still carried the old address. Updates come from tunti.eu and Hugging Face."]
+ ]},
  { v: "1.9.31", d: "2026-12-01", t: ["Nuovo sito tunti.eu", "Nueva web tunti.eu", "New website tunti.eu"], items: [
   ["n", "Il sito si e' trasferito su tunti.eu: Tunti controlla gli aggiornamenti dal nuovo indirizzo e il profilo e' sul nuovo dominio. I link di download non cambiano.", "La web se ha trasladado a tunti.eu: Tunti comprueba las actualizaciones en la nueva direccion y el perfil esta en el nuevo dominio. Los enlaces de descarga no cambian.", "The website has moved to tunti.eu: Tunti checks for updates at the new address and the profile lives on the new domain. Download links are unchanged."]
  ]},

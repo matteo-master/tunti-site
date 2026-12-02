@@ -1,13 +1,13 @@
 {
- "version": "1.9.31",
- "url": "https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Setup-1.9.31.exe",
- "size": 1693688592,
- "sha512": "0alM01Wui8NCKpAGVNtHowyuZAagPse+hqSS/F5z/Zz7b5oo3LDsJbIQ9khzMPS1ESFfppo6O2wHbc7CcQwTTg==",
- "signature": "HfoyazF9-VTLbNfkfrIY5Y0U9Nnsr5P-mS0mQzBAGsLKEz-cdA0V0-Lp2UdOeP0Ba5KIq-X0jjbvPOyi006IAw",
- "date": "2026-12-01T22:45:14.403Z",
+ "version": "1.9.32",
+ "url": "https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Setup-1.9.32.exe",
+ "size": 1693626253,
+ "sha512": "L9wRKzyz379BVpevfuR1z4/bdzpYYACJVWT1HAcHsbVB18e8U3HyNDSBZiHtReNLUTZKS7/0S6VDFXEApZzaUw==",
+ "signature": "XsYWy_d0Pn4duuNIo30kIS_gVCjJmgwxJmzgqWBkHZgDwsstlbuqjx6mJts3_iQeV_RjGtH42PABLeU91sLgDw",
+ "date": "2026-12-02T04:11:48.407Z",
  "notes": {
-  "it": "Tunti 1.9.31 Beta. Il sito si e' trasferito su tunti.eu: l'app controlla gli aggiornamenti dal nuovo indirizzo e il profilo dal nuovo dominio. Link di download invariati.",
-  "es": "Tunti 1.9.31 Beta. La web se ha trasladado a tunti.eu: la app comprueba las actualizaciones en la nueva direccion y el perfil en el nuevo dominio. Los enlaces de descarga no cambian.",
-  "en": "Tunti 1.9.31 Beta. The website has moved to tunti.eu: the app now checks for updates at the new address and the profile lives on the new domain. Download links are unchanged."
+  "it": "Tunti 1.9.32 Beta. Pulizia del pacchetto: tolti i file di backup interni che contenevano ancora il vecchio indirizzo. Gli aggiornamenti arrivano da tunti.eu e da Hugging Face, come prima.",
+  "es": "Tunti 1.9.32 Beta. Limpieza del paquete: quitados los archivos de copia internos que aun contenian la direccion antigua. Las actualizaciones llegan desde tunti.eu y Hugging Face, como antes.",
+  "en": "Tunti 1.9.32 Beta. Package cleanup: removed the internal backup files that still carried the old address. Updates come from tunti.eu and Hugging Face, as before."
  }
 }
