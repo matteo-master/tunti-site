@@ -15,6 +15,9 @@ var UI = {
   doc: ["Tunti — Novità delle versioni", "Tunti — What's new in each version", "Tunti — Novedades de cada versión"]
 };
 var LOG = [
+ { v: "1.9.34", d: "2026-12-02", t: ["Telefono: campi di testo", "Movil: campos de texto", "Phone: text fields"], items: [
+  ["f", "Quando un campo ha gia' del testo (bio, nome, didascalia, ricerca) Tunti lo sostituisce per intero invece di incollare il nuovo testo in fondo: e' quello che aveva rovinato la bio di Instagram.", "Cuando un campo ya tiene texto (bio, nombre, descripcion, busqueda) Tunti lo sustituye entero en vez de pegar el texto nuevo al final: eso era lo que estropeaba la bio de Instagram.", "When a field already contains text (bio, name, caption, search) Tunti now replaces it completely instead of gluing the new text after the old one: that is what had wrecked the Instagram bio."]
+ ]},
  { v: "1.9.33", d: "2026-12-02", t: ["Telefono: schermate con opzioni", "Movil: pantallas con opciones", "Phone: screens with options"], items: [
   ["n", "Sulle schermate che chiedono di scegliere (abbonamento o uso gratuito con pubblicita', consensi, avvisi con un pulsante Continua) Tunti seleziona prima l'opzione giusta, sempre quella gratuita, e poi tocca Continua. Sulle schermate di accesso non prova piu' password a caso: chiede a te.", "En las pantallas que piden elegir (suscripcion o uso gratuito con anuncios, consentimientos, avisos con un boton Continuar) Tunti selecciona primero la opcion correcta, siempre la gratuita, y luego toca Continuar. En las pantallas de acceso ya no prueba contrasenas al azar: te lo pide a ti.", "On screens that ask you to choose (subscription or free use with ads, consents, notices with a Continue button) Tunti now selects the right option first, always the free one, then taps Continue. On sign-in screens it no longer tries passwords blindly: it asks you."]
  ]},

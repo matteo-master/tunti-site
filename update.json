@@ -1,13 +1,13 @@
 {
- "version": "1.9.33",
- "url": "https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Setup-1.9.33.exe",
- "size": 1693626979,
- "sha512": "keoEOk/+OaBwRbbSyvI1nbzF46rMaADPDUbYGtkbrWSW1tnJj7RH/WQ3P7M/2TanzokZU4WtGSGaS0EBTUeFOQ==",
- "signature": "jo7sp2fkiMAtE7OxGXybbODsQui2HjSJvxKoYuXsHvikKeOSrsqUBd-Byc5FAMTuBPJ7uB2GJeI_dowFtsy-Dg",
- "date": "2026-12-02T06:41:50.047Z",
+ "version": "1.9.34",
+ "url": "https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Setup-1.9.34.exe",
+ "size": 1693627035,
+ "sha512": "CjMJG1yDHxacYKZaQ/mHgnWIhCy+jrOV9M1RX4TyRkDhgrDRw0xx9k6Lz2bMPi1iEvglFZa947+YEIKicMwHOQ==",
+ "signature": "kVOrvTvCIsm7s3PERgKeaHgpDjrQXl5WKT_gqOHBmhdUdEXn2HnrNGSoDSjgnu5zbN-vP4w1COnR5KAWcsRvCQ",
+ "date": "2026-12-02T08:28:49.645Z",
  "notes": {
-  "it": "Tunti 1.9.33 Beta. Telefono: sulle schermate che chiedono di scegliere (abbonamento o uso gratuito con pubblicità, consensi, avvisi con un pulsante Continua) Tunti seleziona prima l'opzione giusta — sempre quella gratuita, mai un abbonamento a pagamento — e poi tocca Continua. Sulle schermate di accesso non prova piu' password a caso: chiede a te. In piu' il telefono mostra un suggerimento quando una schermata ha opzioni da spuntare.",
-  "es": "Tunti 1.9.33 Beta. Movil: en las pantallas que piden elegir (suscripcion o uso gratuito con anuncios, consentimientos, avisos con un boton Continuar) Tunti selecciona primero la opcion correcta — siempre la gratuita, nunca una suscripcion de pago — y luego toca Continuar. En las pantallas de acceso ya no prueba contrasenas al azar: te lo pide a ti. Ademas el movil avisa cuando una pantalla tiene opciones que marcar.",
-  "en": "Tunti 1.9.33 Beta. Phone: on screens that ask you to choose (subscription or free use with ads, consents, notices with a Continue button) Tunti now selects the right option first — always the free one, never a paid subscription — then taps Continue. On sign-in screens it no longer tries passwords blindly: it asks you. The phone output also flags screens that have options to pick."
+  "it": "Tunti 1.9.34 Beta. Telefono: quando un campo ha gia' del testo (bio, nome, didascalia, la ricerca) Tunti lo sostituisce per intero invece di incollare il nuovo testo in fondo. Cosi' il profilo Instagram non si e' piu' rovinato.",
+  "es": "Tunti 1.9.34 Beta. Movil: cuando un campo ya tiene texto (bio, nombre, descripcion, la busqueda) Tunti lo sustituye entero en vez de pegar el texto nuevo al final. Asi el perfil de Instagram no se vuelve a estropear.",
+  "en": "Tunti 1.9.34 Beta. Phone: when a field already contains text (bio, name, caption, search) Tunti now replaces it completely instead of gluing the new text after the old one. That is what had wrecked the Instagram bio."
  }
 }
