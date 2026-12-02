@@ -1,13 +1,13 @@
 {
- "version": "1.9.32",
- "url": "https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Setup-1.9.32.exe",
- "size": 1693626253,
- "sha512": "L9wRKzyz379BVpevfuR1z4/bdzpYYACJVWT1HAcHsbVB18e8U3HyNDSBZiHtReNLUTZKS7/0S6VDFXEApZzaUw==",
- "signature": "XsYWy_d0Pn4duuNIo30kIS_gVCjJmgwxJmzgqWBkHZgDwsstlbuqjx6mJts3_iQeV_RjGtH42PABLeU91sLgDw",
- "date": "2026-12-02T04:11:48.407Z",
+ "version": "1.9.33",
+ "url": "https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Setup-1.9.33.exe",
+ "size": 1693626979,
+ "sha512": "keoEOk/+OaBwRbbSyvI1nbzF46rMaADPDUbYGtkbrWSW1tnJj7RH/WQ3P7M/2TanzokZU4WtGSGaS0EBTUeFOQ==",
+ "signature": "jo7sp2fkiMAtE7OxGXybbODsQui2HjSJvxKoYuXsHvikKeOSrsqUBd-Byc5FAMTuBPJ7uB2GJeI_dowFtsy-Dg",
+ "date": "2026-12-02T06:41:50.047Z",
  "notes": {
-  "it": "Tunti 1.9.32 Beta. Pulizia del pacchetto: tolti i file di backup interni che contenevano ancora il vecchio indirizzo. Gli aggiornamenti arrivano da tunti.eu e da Hugging Face, come prima.",
-  "es": "Tunti 1.9.32 Beta. Limpieza del paquete: quitados los archivos de copia internos que aun contenian la direccion antigua. Las actualizaciones llegan desde tunti.eu y Hugging Face, como antes.",
-  "en": "Tunti 1.9.32 Beta. Package cleanup: removed the internal backup files that still carried the old address. Updates come from tunti.eu and Hugging Face, as before."
+  "it": "Tunti 1.9.33 Beta. Telefono: sulle schermate che chiedono di scegliere (abbonamento o uso gratuito con pubblicità, consensi, avvisi con un pulsante Continua) Tunti seleziona prima l'opzione giusta — sempre quella gratuita, mai un abbonamento a pagamento — e poi tocca Continua. Sulle schermate di accesso non prova piu' password a caso: chiede a te. In piu' il telefono mostra un suggerimento quando una schermata ha opzioni da spuntare.",
+  "es": "Tunti 1.9.33 Beta. Movil: en las pantallas que piden elegir (suscripcion o uso gratuito con anuncios, consentimientos, avisos con un boton Continuar) Tunti selecciona primero la opcion correcta — siempre la gratuita, nunca una suscripcion de pago — y luego toca Continuar. En las pantallas de acceso ya no prueba contrasenas al azar: te lo pide a ti. Ademas el movil avisa cuando una pantalla tiene opciones que marcar.",
+  "en": "Tunti 1.9.33 Beta. Phone: on screens that ask you to choose (subscription or free use with ads, consents, notices with a Continue button) Tunti now selects the right option first — always the free one, never a paid subscription — then taps Continue. On sign-in screens it no longer tries passwords blindly: it asks you. The phone output also flags screens that have options to pick."
  }
 }
