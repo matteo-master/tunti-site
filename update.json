@@ -1,13 +1,13 @@
 {
- "version": "1.9.51",
- "url": "https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Setup-1.9.51.exe",
- "size": 1239886668,
- "sha512": "vxk4WHf5jGawByRrfuUd/WMy1IlzKlU0pSkYjuZPZ0rtIms1EC9VXetpc51w/yg1GzxPgGIg5vu3zrXZHJITqA==",
- "signature": "MmOZiWEOW0rVJ_fREuGMaSwCiVtgiV4ecvzlrco2EBWyZzXQnqljLt4VVZMBj2BcBSExP8hRo2189J9u_tWBBg",
- "date": "2026-12-03T21:23:48.502Z",
+ "version": "1.9.52",
+ "url": "https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Setup-1.9.52.exe",
+ "size": 1239888495,
+ "sha512": "R7s0nReHppbPquy2u/n8uHni9mOI3FdZFWa0dQxXs5uxP89wkg3zpF73o3t4ecUpoxvBzJM+81Q7WWtdVIeF/Q==",
+ "signature": "HhRzXW2AzOOYNY5P6USAcrXqpkvSNgjkeQBWnYMbB0M9lbhagx52xB3rrlBIfm5qXExQUxkF7SJZVihvvFB5AQ",
+ "date": "2026-12-03T22:26:58.611Z",
  "notes": {
-  "it": "Tunti 1.9.51 Beta. Controllo del telefono anche senza Raspberry: nuova integrazione ESP32 (adattata da github.com/onehumanbeing/esp32-iphone-agent) per Tunti Face / ESP32-S3. La scheda si accoppia al telefono come tastiera/mouse Bluetooth HID e Tunti le manda comandi seriali: text, key (HOME/BACK/ENTER/UNLOCK:pin), tap, swipe, open; funziona con Android e iOS, senza app sul telefono e senza jailbreak. Nuovo strumento esp_phone + guida; il Brain resta la scelta migliore per leggere lo schermo e pubblicare su Instagram. Serve il firmware HID sulla scheda: se non risponde a PING Tunti lo dice.",
-  "es": "Tunti 1.9.51 Beta. Control del telefono tambien sin Raspberry: nueva integracion ESP32 (adaptada de github.com/onehumanbeing/esp32-iphone-agent) para Tunti Face / ESP32-S3. La placa se empareja con el telefono como teclado/raton Bluetooth HID y Tunti le envia comandos seriales: text, key, tap, swipe, open; funciona con Android e iOS, sin app en el telefono y sin jailbreak. Nueva herramienta esp_phone + guia; el Brain sigue siendo mejor para leer la pantalla y publicar en Instagram. Hace falta el firmware HID en la placa.",
-  "en": "Tunti 1.9.51 Beta. Phone control even without the Raspberry: new ESP32 integration (adapted from github.com/onehumanbeing/esp32-iphone-agent) for Tunti Face / ESP32-S3. The board pairs with the phone as a Bluetooth HID keyboard/mouse and Tunti sends it serial commands: text, key, tap, swipe, open; works with Android and iOS, no app on the phone, no jailbreak. New esp_phone tool + guide; the Brain remains better for screen reading and Instagram publishing. The HID firmware must be flashed; if the board does not answer PING Tunti says so."
+  "it": "Tunti 1.9.52 Beta. Tunti Face diventa un ponte per il telefono: integrato esp32-iphone-agent (adattato a Tunti Face/ESP32 e ESP32-S3, Android e iOS) con firmware BLE HID (tastiera+mouse) e protocollo seriale (HID:KEY, HID:TEXT, HID:MOVE, HID:TAP, HID:SWIPE, HID:OPEN, PING). Nuovo strumento esp_phone con azione flash: Tunti compila e flasha il firmware sul Face da solo (PlatformIO), poi comanda il telefono senza Raspberry. Firmware e sorgenti inclusi nell'app (resources/firmware). Testato: build+flash su COM4 riusciti, PING -> PONG tunti-hid-1.0. Per usarlo: accoppia il telefono a 'Tunti Phone' in Bluetooth (Android/iPhone). Limite: HID non legge lo schermo, quindi Instagram e lettura schermo restano sul Brain.",
+  "es": "Tunti 1.9.52 Beta. Tunti Face se convierte en puente para el telefono: integrado esp32-iphone-agent (adaptado a Tunti Face/ESP32 y ESP32-S3, Android e iOS) con firmware BLE HID (teclado+raton) y protocolo serial (HID:KEY, HID:TEXT, HID:MOVE, HID:TAP, HID:SWIPE, HID:OPEN, PING). Nueva herramienta esp_phone con accion flash: Tunti compila y flashea el firmware en el Face solo (PlatformIO) y luego controla el telefono sin Raspberry. Firmware y fuentes incluidos en la app. Probado: build+flash en COM4 y PING -> PONG tunti-hid-1.0. Empareja el telefono con 'Tunti Phone' (Android/iPhone). Limite: HID no lee la pantalla.",
+  "en": "Tunti 1.9.52 Beta. Tunti Face becomes a phone bridge: esp32-iphone-agent integrated (adapted to Tunti Face/ESP32 and ESP32-S3, Android and iOS) with BLE HID firmware (keyboard+mouse) and serial protocol (HID:KEY, HID:TEXT, HID:MOVE, HID:TAP, HID:SWIPE, HID:OPEN, PING). New esp_phone flash action: Tunti builds and flashes the firmware on the Face by itself (PlatformIO) and then controls the phone with no Raspberry. Firmware and sources are bundled with the app. Tested: build+flash on COM4 and PING -> PONG tunti-hid-1.0. Pair the phone with 'Tunti Phone' (Android/iPhone). Limit: HID cannot read the screen, so Instagram and screen reading stay on the Brain."
  }
 }
