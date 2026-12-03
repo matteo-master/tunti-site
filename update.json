@@ -1,13 +1,13 @@
 {
- "version": "1.9.36",
- "url": "https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Setup-1.9.36.exe",
- "size": 1693631639,
- "sha512": "xh6Fqq7bruqtEIL/ZPtCxvjOK5utF8TV7lmVZpFQy9a8uzIRi42YNhPqY1pmCMOfvx5BESZisaJjC0AX7Bfsaw==",
- "signature": "PBMVQiygGOrWaefUsbP93jPo9HGQy2AHmm4jCLdXKvCzNC0mk42zxi_WUwpg9SXGaqp6_moXhZmzHNJPXv7RDg",
- "date": "2026-12-02T22:43:54.746Z",
+ "version": "1.9.37",
+ "url": "https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Setup-1.9.37.exe",
+ "size": 1693683806,
+ "sha512": "9VCci2+43coX836S2QJYhRZgEDBETigyTLdIxEAdwF5F36DIaW7P1lYdMYqRJ9i4+FuJClAkJf37g2aX61IYpg==",
+ "signature": "mlV3yQx5RVKZlhy1NibunvodeG-LlmQ2vHxCow1MXnO_Xdo7Iqw0DUdJWAfasvN7I7bOLa7lISXMFZLfZtU2Dw",
+ "date": "2026-12-03T00:33:42.373Z",
  "notes": {
-  "it": "Tunti 1.9.36 Beta. Nuova funzione: Tunti diventa un'API gratuita per gli altri agenti di programmazione. Con lo strumento free_api accende un piccolo server su 127.0.0.1 che parla il formato OpenAI e quello Anthropic e risponde con la catena di AI gratuite di Tunti: Claude Code, Codex, OpenCode, Cline, Aider, VS Code o qualunque SDK possono lavorare senza la loro chiave. Se un modello ragiona troppo e non risponde, Tunti passa da solo al successivo. Resta solo sul tuo computer: si accende e si spegne quando vuoi.",
-  "es": "Tunti 1.9.36 Beta. Nueva funcion: Tunti se convierte en una API gratuita para otros agentes de programacion. Con la herramienta free_api enciende un pequeno servidor en 127.0.0.1 que habla el formato OpenAI y el de Anthropic y responde con la cadena de IA gratuitas de Tunti: Claude Code, Codex, OpenCode, Cline, Aider, VS Code o cualquier SDK pueden trabajar sin su propia clave. Si un modelo piensa demasiado y no responde, Tunti pasa solo al siguiente. Se queda solo en tu ordenador: se enciende y se apaga cuando quieras.",
-  "en": "Tunti 1.9.36 Beta. New: Tunti can be a free API for other coding agents. The free_api tool starts a small server on 127.0.0.1 that speaks the OpenAI and the Anthropic formats and answers with Tunti's free AI chain: Claude Code, Codex, OpenCode, Cline, Aider, VS Code or any SDK can work with no key of their own. If a model thinks too long and answers nothing, Tunti moves to the next one by itself. It stays on your computer only: you turn it on and off when you want."
+  "it": "Tunti 1.9.37 Beta. I reel li sa fare anche Tunti: nuovo strumento make_reel (video verticale 1080x1920 con la mascotte che parla, sottotitoli grandi, la voce, la forma d'onda e la chiusura con l'invito al like) e pubblicazione sul telefono con la nuova azione instagram_reel. Nell'ufficio IA, Alba (social) e la CEO possono creare e pubblicare i contenuti quando glielo chiedi.",
+  "es": "Tunti 1.9.37 Beta. Los reels los sabe hacer tambien Tunti: nueva herramienta make_reel (video vertical 1080x1920 con la mascota hablando, subtitulos grandes, la voz, la onda y el cierre con el like) y publicacion en el movil con la nueva accion instagram_reel. En la oficina IA, Alba (social) y la CEO pueden crear y publicar contenidos cuando se lo pides.",
+  "en": "Tunti 1.9.37 Beta. Tunti can now make reels by itself: new make_reel tool (vertical 1080x1920 video with the talking mascot, big captions, the voice, the waveform and the closing like call to action) and publishing on the phone with the new instagram_reel action. In the AI office, Alba (social) and the CEO can create and publish content when you ask."
  }
 }
