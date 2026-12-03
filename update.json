@@ -1,10 +1,10 @@
 {
  "version": "1.9.44",
  "url": "https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Setup-1.9.44.exe",
- "size": 1237158596,
- "sha512": "g7sxjqSFoDlcAilPTQJ4dg/CHJLfefTXmPsKyvL2RgsRsFAqrFLwTIuQCpJ21UbPSsLo92jNGZD0So7FKM7y5Q==",
- "signature": "YQE81kAzUKtlS-1gKPtCvJJgmtceQJBOp2eM5k4-su_chw0-sLzJOcU0yPdvwZbq6D3wKs7-K2EoCHNsg3XOCQ",
- "date": "2026-12-03T16:37:55.293Z",
+ "size": 1237545272,
+ "sha512": "92Zre/5oIDL4AVLMCmTzNzQSVUVFQBV+Px/MSC30h4hZlxoUQC8ghz/pCoo5YAolIC6wfomGiPDTsPmw+TzBfA==",
+ "signature": "SXn8BFRfiXZzPstHkL7w-EAbbUN9KcecunVt_K0US1Ea7fGhQaZ4wJzHKAwxGwfUY8AFEceDkQBG1SgY3sZ5DQ",
+ "date": "2026-12-03T16:44:10.723Z",
  "notes": {
   "it": "Tunti 1.9.44 Beta. Ufficio 3D rifinito: scritte TUNTI dentro i bordi (pavimento e lavagne), agenti seduti davvero sulla sedia (non piu' in aria) e in piedi quando parlano con la CEO, divani della pausa sistemati, camminata e gesti piu' naturali, nomi attaccati alle scrivanie. Nuove competenze per la produzione video: studio Lemo Opuscar (regia, storia, suono, ritmo, camera), 94 skill Blender (modellazione, materiali, luci, camera, export) ed earshot per i suoni: adattate ai tuoi strumenti (make_reel, ffmpeg, voci neurali). Nuove competenze di design per siti e interfacce: hallmark anti-AI-slop, unslop, astryx (design system Meta), 21st per i componenti UI e hairline per figure isometriche. Aggiunte le skill ECC nuove. Etichette dei turni corrette (post di oggi, non il totale del profilo).",
   "es": "Tunti 1.9.44 Beta. Oficina 3D pulida: textos TUNTI dentro los bordes (suelo y pizarras), agentes sentados de verdad en la silla (ya no en el aire) y de pie cuando hablan con la CEO, sofas de descanso colocados, caminar y gestos mas naturales, nombres pegados a las mesas. Nuevas competencias para producir video: estudio Lemo Opuscar (direccion, historia, sonido, ritmo, camara), 94 skills de Blender (modelado, materiales, luces, camara, export) y earshot para los sonidos: adaptadas a tus herramientas (make_reel, ffmpeg, voces neuronales). Nuevas competencias de diseno para webs e interfaces: hallmark anti-AI-slop, unslop, astryx (design system de Meta), 21st para componentes UI y hairline para figuras isometricas. Anadidas las skills nuevas de ECC. Corregido el conteo de posts de un turno (los de hoy, no el total del perfil).",
