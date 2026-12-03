@@ -1,10 +1,10 @@
 {
  "version": "1.9.46",
  "url": "https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Setup-1.9.46.exe",
- "size": 1239679772,
- "sha512": "LSvJtjMX8XgGyYOOpnVey1arUMgOuQ6eI/QnvqHt5DT71ma/oz9gS9eX/uCHjOvHeYod0kHlNs1UqzV+8N52TQ==",
- "signature": "sTszS-nLwat6l0tdfn6ESxe5gPD-_ZGcHBm_9K-N_xnTKbJQvBYV_sDHFHD7RqE2h2_gIm0pknkeCVK1gcTjAw",
- "date": "2026-12-03T17:54:43.366Z",
+ "size": 1239679794,
+ "sha512": "kNEbw07O22eQpVQYzpFLWMU45W07fjQYn6QH/C5kJ0mqwyM7C0lEalFn9liiz6K5RT3KzcTJIYp/++bn2f6vGw==",
+ "signature": "74tXdH1SqF4daEwOMomkJGXTgrrM7yHERngmbINxW4V-3VpxY4AaCKUB37Uv3Y13fORlzpHlUICjn_p7S0N2Dg",
+ "date": "2026-12-03T18:03:45.297Z",
  "notes": {
   "it": "Tunti 1.9.46 Beta. Tunti ora controlla molto di piu': integrato CLI-Anything (HKUDS/CLI-Anything, Apache-2.0) adattato per Tunti. Nuovo strumento cli_apps: elenca e installa da solo i CLI agent-native (CLI-Hub) che comandano i programmi veri — GIMP, Blender, Inkscape, LibreOffice, Audacity, OBS Studio, Shotcut, Krita, FreeCAD, QGIS, 3MF e oltre 60 altri — con output JSON, undo/redo, anteprima live e storico dei comandi. Tunti cerca nel catalogo, installa solo cio' che serve, legge la guida del programma e poi esegue i comandi veri (crea, modifica, renderizza, esporta, batch), verificando il file prodotto. 75 nuove guide esperte CLI-Anything nei pacchetti skill (per ogni software + le matrici di workflow video, immagini, 3D, giochi, ricerca). Restano tutti i fix e le competenze della 1.9.45.",
   "es": "Tunti 1.9.46 Beta. Tunti ahora controla mucho mas: integrado CLI-Anything (HKUDS/CLI-Anything, Apache-2.0) adaptado para Tunti. Nueva herramienta cli_apps: encuentra e instala solo los CLI agent-native (CLI-Hub) que manejan los programas reales — GIMP, Blender, Inkscape, LibreOffice, Audacity, OBS Studio, Shotcut, Krita, FreeCAD, QGIS, 3MF y mas de 60 — con salida JSON, undo/redo, vista previa en vivo e historial de comandos. Tunti busca en el catalogo, instala solo lo que hace falta, lee la guia del programa y ejecuta comandos reales (crear, editar, renderizar, exportar, lote), comprobando el archivo producido. 75 nuevas guias expertas CLI-Anything en los paquetes de skills (por software + matrices de flujo de trabajo de video, imagen, 3D, juegos, investigacion). Siguen todos los arreglos y competencias de la 1.9.45.",
