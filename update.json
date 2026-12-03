@@ -1,13 +1,13 @@
 {
- "version": "1.9.41",
- "url": "https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Setup-1.9.41.exe",
- "size": 1694462969,
- "sha512": "8CyvBTWoyjtWfOItxNMEV5Dkum1pt8crnrtr3p+UyL6Z0W1epihSO5u2B96uH/2cKNBHwmasVEFGh9X3VmraQQ==",
- "signature": "59VHwpFLq47W3IpidNUkd-S_Sd5BpQnU6Zh0FnURHBPCacIErPQgn6hHrUYoD8nq2tFJYwtVBHWhw4WRDo8iDA",
- "date": "2026-12-03T06:11:54.867Z",
+ "version": "1.9.42",
+ "url": "https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Setup-1.9.42.exe",
+ "size": 1694478871,
+ "sha512": "vM7FrDXZ5RRLeCnj/mgiO8o8WnYEsnhxjIJ7X5JY/m0+sdyOH/B2xC92nX9sqj71mRsfHfXbz2EP/RASA1Qdsg==",
+ "signature": "n4DHyw089TZDEiAiOK8KbktKHlNOACLKyMhEwFmS4Z3zU-83POh-DzllWRRh1zR2aJ7TuRMWXTmgZKqitKSMDw",
+ "date": "2026-12-03T08:37:35.971Z",
  "notes": {
-  "it": "Tunti 1.9.41 Beta. Nuovo studio dei reel: mascotte premium (corpo lucido, luce di bordo, antenna luminosa, occhi con riflessi), alone che pulsa, riflesso a terra, sfondo con zoom lento, sottotitoli che entrano salendo, barra di avanzamento animata e cuore in chiusura. La voce neurale (Edge) ora parla con ENFASI: ritmo e tono cambiano a ogni battuta. Nuova serie 'Curiosita di Tunti': ogni reel spiega funzioni nuove, in italiano, inglese e spagnolo.",
-  "es": "Tunti 1.9.41 Beta. Nuevo estudio de reels: mascota premium (cuerpo brillante, luz de borde, antena luminosa, ojos con reflejos), halo que pulsa, reflejo en el suelo, fondo con zoom lento, subtitulos que entran subiendo, barra de avance animada y corazon final. La voz neuronal (Edge) ahora habla con ENFASIS: ritmo y tono cambian en cada frase. Nueva serie 'Curiosidades de Tunti': cada reel explica funciones nuevas, en italiano, ingles y espanol.",
-  "en": "Tunti 1.9.41 Beta. A new reel studio: premium mascot (glossy body, rim light, glowing antenna, eyes with highlights), pulsing halo, floor reflection, slowly zooming background, captions that slide in, animated progress bar and a closing heart. The neural voice (Edge) now speaks with EMPHASIS: pace and tone change every beat. New 'Tunti curiosities' series: each reel explains new functions, in Italian, English and Spanish."
+  "it": "Tunti 1.9.42 Beta. Ufficio IA in 3D rifatto da zero: modelli veri (persone con mani, capelli, volti e vestiti, scrivanie con monitor, sedie, divani, totem TUNTI), nessuno piu' sovrapposto, animazioni realistiche (si siedono, scrivono, camminano, si alzano, fanno pausa) e lo stile di Tunti (notte, lime, ciano). Il marketing dell'ufficio ora si occupa anche di far crescere il progetto sul web e farlo conoscere, e usa GOOGLE ANALYTICS 4 e GOOGLE SEARCH CONSOLE: controlla i tag veri del sito e i numeri, aiuta l'utente a configurarli passo per passo, e lavora in un ciclo di crescita (legge le statistiche, sceglie un approccio, misura di nuovo). Corrette le macro Instagram: il reel si dichiara pubblicato solo quando Instagram lo conferma. Nuovo pannello Cassaforte nelle Impostazioni.",
+  "es": "Tunti 1.9.42 Beta. Oficina IA en 3D rehecha desde cero: modelos reales (personas con manos, pelo, caras y ropa, mesas con monitores, sillas, sofas, totem TUNTI), nadie mas superpuesto, animaciones realistas (se sientan, escriben, caminan, se levantan, descansan) y el estilo de Tunti (noche, lima, cian). El marketing de la oficina ahora tambien hace crecer el proyecto en la web y darlo a conocer, y usa GOOGLE ANALYTICS 4 y GOOGLE SEARCH CONSOLE: comprueba las etiquetas reales del sitio y los numeros, ayuda al usuario a configurarlos paso a paso, y trabaja en un ciclo de crecimiento (lee las estadisticas, elige un enfoque, vuelve a medir). Corregidas las macros de Instagram: el reel se da por publicado solo cuando Instagram lo confirma. Nuevo panel Caja fuerte en Ajustes.",
+  "en": "Tunti 1.9.42 Beta. The 3D AI office rebuilt from scratch: real models (people with hands, hair, faces and clothes, desks with monitors, chairs, sofas, a TUNTI totem), nobody overlapping any more, realistic animations (they sit down, type, walk, stand up, take a break) and Tunti's style (night, lime, cyan). The office marketing now also grows the project on the web and makes it known, and it uses GOOGLE ANALYTICS 4 and GOOGLE SEARCH CONSOLE: it checks the real tags on the site and the real numbers, helps the user configure them step by step, and works in a growth loop (read the statistics, pick one approach, measure again). Fixed the Instagram macros: a reel is reported as published only when Instagram confirms it. New Vault panel in Settings."
  }
 }
