@@ -1,13 +1,13 @@
 {
- "version": "1.9.40",
- "url": "https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Setup-1.9.40.exe",
- "size": 1694449478,
- "sha512": "qyL1ljxtK6QbkddmvG6hT0DInJtwjGGaXda0gApCPQT90LvVKyGRxk5jo7FEF0edGYXzRoe3X8NlAS92FG1Ghw==",
- "signature": "zXfusqR8wBoYoCGmBdCdt-emPbPqIVJ5ERS_MCyumWOyWygxS3e4RFzABI0UAf5pQiWK3FhjA32B3VC9h6vxBw",
- "date": "2026-12-03T05:00:23.011Z",
+ "version": "1.9.41",
+ "url": "https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Setup-1.9.41.exe",
+ "size": 1694462969,
+ "sha512": "8CyvBTWoyjtWfOItxNMEV5Dkum1pt8crnrtr3p+UyL6Z0W1epihSO5u2B96uH/2cKNBHwmasVEFGh9X3VmraQQ==",
+ "signature": "59VHwpFLq47W3IpidNUkd-S_Sd5BpQnU6Zh0FnURHBPCacIErPQgn6hHrUYoD8nq2tFJYwtVBHWhw4WRDo8iDA",
+ "date": "2026-12-03T06:11:54.867Z",
  "notes": {
-  "it": "Tunti 1.9.40 Beta. I reel ora sono premium: nuova mascotte rifinita (corpo lucido con luce di bordo, antenna luminosa, occhi con iride e riflessi), alone che pulsa, riflesso a terra, sfondo con zoom lento, sottotitoli che entrano salendo, barra di avanzamento animata, cuore in chiusura e voce neurale (Edge) in italiano, inglese e spagnolo.",
-  "es": "Tunti 1.9.40 Beta. Los reels ahora son premium: mascota mas cuidada (cuerpo brillante con luz de borde, antena luminosa, ojos con iris y reflejos), halo que pulsa, reflejo en el suelo, fondo con zoom lento, subtitulos que entran subiendo, barra de avance animada, corazon final y voz neuronal (Edge) en italiano, ingles y espanol.",
-  "en": "Tunti 1.9.40 Beta. Reels are now premium: a refined mascot (glossy body with rim light, glowing antenna, eyes with iris and highlights), a pulsing halo, a floor reflection, a slowly zooming background, captions that slide in, an animated progress bar, a closing heart and a neural voice (Edge) in Italian, English and Spanish."
+  "it": "Tunti 1.9.41 Beta. Nuovo studio dei reel: mascotte premium (corpo lucido, luce di bordo, antenna luminosa, occhi con riflessi), alone che pulsa, riflesso a terra, sfondo con zoom lento, sottotitoli che entrano salendo, barra di avanzamento animata e cuore in chiusura. La voce neurale (Edge) ora parla con ENFASI: ritmo e tono cambiano a ogni battuta. Nuova serie 'Curiosita di Tunti': ogni reel spiega funzioni nuove, in italiano, inglese e spagnolo.",
+  "es": "Tunti 1.9.41 Beta. Nuevo estudio de reels: mascota premium (cuerpo brillante, luz de borde, antena luminosa, ojos con reflejos), halo que pulsa, reflejo en el suelo, fondo con zoom lento, subtitulos que entran subiendo, barra de avance animada y corazon final. La voz neuronal (Edge) ahora habla con ENFASIS: ritmo y tono cambian en cada frase. Nueva serie 'Curiosidades de Tunti': cada reel explica funciones nuevas, en italiano, ingles y espanol.",
+  "en": "Tunti 1.9.41 Beta. A new reel studio: premium mascot (glossy body, rim light, glowing antenna, eyes with highlights), pulsing halo, floor reflection, slowly zooming background, captions that slide in, animated progress bar and a closing heart. The neural voice (Edge) now speaks with EMPHASIS: pace and tone change every beat. New 'Tunti curiosities' series: each reel explains new functions, in Italian, English and Spanish."
  }
 }
