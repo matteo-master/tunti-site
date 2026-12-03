@@ -1,13 +1,13 @@
 {
- "version": "1.9.48",
- "url": "https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Setup-1.9.48.exe",
- "size": 1239876549,
- "sha512": "VGHrR6DR7TsBiplArG1Gg02i+nwTC6yuNHTY8O2CN79qaR/KADT2P0QaZHu+nCrmqQiQPSMcMyO5h1rge8qr6g==",
- "signature": "uh1P_l8DuUyJuSoE0njxsLA_Xd8PD3DCrmykXUbr-5X_S4YPcPG7Zj98gG693a8wRHYAH9cgQhEyCL6B7SzrDQ",
- "date": "2026-12-03T18:40:26.967Z",
+ "version": "1.9.49",
+ "url": "https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Setup-1.9.49.exe",
+ "size": 1239880196,
+ "sha512": "gPXBQa4yc6lhX4Zs8yziXf+mULHHYM6GHyGsz7F6ZTOHAY5S8J99ZTpfn4KrDNXDOJK8TXGiLQiPCUmZzyvnGA==",
+ "signature": "MqaacDS8KZDyhykooQxZjQNQyyGgwXRFpDkY09LYJtJFPud2RjvZlWoXV4SLGGZuxq6iYunl2oVpkaYZQf_kCw",
+ "date": "2026-12-03T18:58:46.603Z",
  "notes": {
-  "it": "Tunti 1.9.48 Beta. Tunti Agent mobile: l'app ora ha il pannello Telefono con le STESSE funzioni del Tunti Brain — look (schermo), tap su testo o x/y, swipe, digita, key, back, home, open_app, messaggio WhatsApp (prepara, non invia), azioni Instagram — e la chat Tunti. Il PC inoltra i comandi al telefono collegato al Brain, come in chat. Tunti crea app Android e iOS quando e come vuoi: app Tunti Agent (pannello + chat) oppure una app che incapsula qualsiasi sito/URL passato; build/install automatici con xtool (iOS) e adb/Gradle (Android) o PWA. Nuove guide mobile. Poi parte il turno social che pubblica i reel per spiegare gli aggiornamenti.",
-  "es": "Tunti 1.9.48 Beta. Tunti Agent movil: la app ahora tiene el panel Telefono con las MISMAS funciones del Tunti Brain — look (pantalla), tap sobre texto o x/y, swipe, escribir, key, back, home, open_app, mensaje WhatsApp (prepara, no envia), acciones Instagram — y el chat Tunti. El PC envia los comandos al telefono conectado al Brain, como en el chat. Tunti crea apps Android e iOS cuando y como quieras: app Tunti Agent (panel + chat) o una app que envuelve cualquier sitio/URL; build/install automaticos con xtool (iOS) y adb/Gradle (Android) o PWA. Nuevas guias mobile. Despues arranca el turno social que publica los reels para explicar las novedades.",
-  "en": "Tunti 1.9.48 Beta. Tunti Agent mobile: the app now has the Phone panel with the SAME functions as the Tunti Brain — look (screen), tap on text or x/y, swipe, type, key, back, home, open_app, WhatsApp message (prepares, never sends), Instagram actions — plus the Tunti chat. The PC forwards the commands to the phone connected to the Brain, exactly like in chat. Tunti creates Android and iOS apps whenever and however you want: the Tunti Agent app (panel + chat) or an app wrapping any site/URL; automatic build/install with xtool (iOS) and adb/Gradle (Android) or PWA. New mobile guides. Then the social shift starts publishing reels explaining the updates."
+  "it": "Tunti 1.9.49 Beta. Tunti si installa da solo le dipendenze quando una funzione ne ha bisogno: adb/platform-tools, Java, Gradle, ffmpeg, Python, Git, Blender, GIMP, Inkscape, LibreOffice, OBS, Epic/Unreal launcher, Android SDK, xtool. Nuovo strumento install_deps (status/install/ensure_all/path) e installazione automatica prima di arrendersi: download ufficiali o winget, gratis; se serve l'utente (UAC, account Epic, setup xtool) Tunti dice cosa fare e riprova. Provato: adb scaricato e installato da solo in C:\\\\Users\\\\Samy\\\\AppData\\\\Local\\\\Tunti\\\\tools. mobile_app ora installa adb e Java/Gradle da solo prima di costruire/installare le app.",
+  "es": "Tunti 1.9.49 Beta. Tunti instala solo sus dependencias cuando una funcion las necesita: adb/platform-tools, Java, Gradle, ffmpeg, Python, Git, Blender, GIMP, Inkscape, LibreOffice, OBS, Epic/Unreal launcher, Android SDK, xtool. Nueva herramienta install_deps y instalacion automatica antes de rendirse; si hace falta el usuario Tunti dice que hacer y reintenta. Probado: adb descargado e instalado solo.",
+  "en": "Tunti 1.9.49 Beta. Tunti installs its own dependencies when a function needs them: adb/platform-tools, Java, Gradle, ffmpeg, Python, Git, Blender, GIMP, Inkscape, LibreOffice, OBS, Epic/Unreal launcher, Android SDK, xtool. New install_deps tool and automatic install before giving up; if the user is needed Tunti says what to do and retries. Tested: adb downloaded and installed by itself."
  }
 }
