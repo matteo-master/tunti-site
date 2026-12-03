@@ -1,8 +1,8 @@
-version: 1.9.49
+version: 1.9.50
 files:
-  - url: Tunti-Setup-1.9.49.exe
-    sha512: gPXBQa4yc6lhX4Zs8yziXf+mULHHYM6GHyGsz7F6ZTOHAY5S8J99ZTpfn4KrDNXDOJK8TXGiLQiPCUmZzyvnGA==
-    size: 1239880196
-path: Tunti-Setup-1.9.49.exe
-sha512: gPXBQa4yc6lhX4Zs8yziXf+mULHHYM6GHyGsz7F6ZTOHAY5S8J99ZTpfn4KrDNXDOJK8TXGiLQiPCUmZzyvnGA==
-releaseDate: '2026-12-03T18:58:46.603Z'
+  - url: Tunti-Setup-1.9.50.exe
+    sha512: /DnbO4tmpNxaVgfkrrGyTmq8YnNGbeJ0K7F+6Me5qMITx/T9aZojR6OylVi2I+dhJTR4V+2vH+NXvDa6eI6eXg==
+    size: 1239883990
+path: Tunti-Setup-1.9.50.exe
+sha512: /DnbO4tmpNxaVgfkrrGyTmq8YnNGbeJ0K7F+6Me5qMITx/T9aZojR6OylVi2I+dhJTR4V+2vH+NXvDa6eI6eXg==
+releaseDate: '2026-12-03T19:43:49.882Z'

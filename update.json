@@ -1,13 +1,13 @@
 {
- "version": "1.9.49",
- "url": "https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Setup-1.9.49.exe",
- "size": 1239880196,
- "sha512": "gPXBQa4yc6lhX4Zs8yziXf+mULHHYM6GHyGsz7F6ZTOHAY5S8J99ZTpfn4KrDNXDOJK8TXGiLQiPCUmZzyvnGA==",
- "signature": "MqaacDS8KZDyhykooQxZjQNQyyGgwXRFpDkY09LYJtJFPud2RjvZlWoXV4SLGGZuxq6iYunl2oVpkaYZQf_kCw",
- "date": "2026-12-03T18:58:46.603Z",
+ "version": "1.9.50",
+ "url": "https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Setup-1.9.50.exe",
+ "size": 1239883990,
+ "sha512": "/DnbO4tmpNxaVgfkrrGyTmq8YnNGbeJ0K7F+6Me5qMITx/T9aZojR6OylVi2I+dhJTR4V+2vH+NXvDa6eI6eXg==",
+ "signature": "Hn5MfjaBUqaKc9CdR8rmgAhMA7rwYX7surdMXn1X33ZxDN-mvvligtWu7WkicyD_RvH0S85ppO9Dth7y_mgnDg",
+ "date": "2026-12-03T19:43:49.882Z",
  "notes": {
-  "it": "Tunti 1.9.49 Beta. Tunti si installa da solo le dipendenze quando una funzione ne ha bisogno: adb/platform-tools, Java, Gradle, ffmpeg, Python, Git, Blender, GIMP, Inkscape, LibreOffice, OBS, Epic/Unreal launcher, Android SDK, xtool. Nuovo strumento install_deps (status/install/ensure_all/path) e installazione automatica prima di arrendersi: download ufficiali o winget, gratis; se serve l'utente (UAC, account Epic, setup xtool) Tunti dice cosa fare e riprova. Provato: adb scaricato e installato da solo in C:\\\\Users\\\\Samy\\\\AppData\\\\Local\\\\Tunti\\\\tools. mobile_app ora installa adb e Java/Gradle da solo prima di costruire/installare le app.",
-  "es": "Tunti 1.9.49 Beta. Tunti instala solo sus dependencias cuando una funcion las necesita: adb/platform-tools, Java, Gradle, ffmpeg, Python, Git, Blender, GIMP, Inkscape, LibreOffice, OBS, Epic/Unreal launcher, Android SDK, xtool. Nueva herramienta install_deps y instalacion automatica antes de rendirse; si hace falta el usuario Tunti dice que hacer y reintenta. Probado: adb descargado e instalado solo.",
-  "en": "Tunti 1.9.49 Beta. Tunti installs its own dependencies when a function needs them: adb/platform-tools, Java, Gradle, ffmpeg, Python, Git, Blender, GIMP, Inkscape, LibreOffice, OBS, Epic/Unreal launcher, Android SDK, xtool. New install_deps tool and automatic install before giving up; if the user is needed Tunti says what to do and retries. Tested: adb downloaded and installed by itself."
+  "it": "Tunti 1.9.50 Beta. Telefoni virtuali: nuovo strumento vm_phone per creare e usare un telefono virtuale quando serve un telefono e non ce n'e' uno collegato o quando un dispositivo usa-e-getta e' piu' rapido: emulatore Android sul PC (gratis, guidato) oppure iPhone virtuale con vphone-cli (github.com/Lakr233/vphone-cli) SOLO su Apple Silicon macOS. Tunti valuta (telefono vero prima, poi VM), spiega in una riga perche' e poi comanda la VM con il phone tool come un telefono vero. Onesto: su Windows/Linux un iPhone virtuale non e' possibile (serve Apple Virtualization.framework).",
+  "es": "Tunti 1.9.50 Beta. Telefonos virtuales: nueva herramienta vm_phone para crear y usar un telefono virtual cuando hace falta un telefono y no hay ninguno conectado o cuando un dispositivo desechable es mas rapido: emulador Android en el PC (gratis, guiado) o iPhone virtual con vphone-cli SOLO en Apple Silicon macOS. Tunti evalua (primero telefono real, luego VM), explica en una linea por que y maneja la VM con la herramienta phone como un telefono real. Honesto: en Windows/Linux un iPhone virtual no es posible.",
+  "en": "Tunti 1.9.50 Beta. Virtual phones: new vm_phone tool to create and use a virtual phone when a job needs a phone and none is connected, or when a disposable device is faster: Android emulator on the PC (free, guided) or virtual iPhone with vphone-cli ONLY on Apple Silicon macOS. Tunti decides (real phone first, then VM), says one line why, then drives the VM with the phone tool like a real phone. Honest: on Windows/Linux a virtual iPhone is not possible (Apple Virtualization.framework required)."
  }
 }
