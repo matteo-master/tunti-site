@@ -1,13 +1,13 @@
 {
- "version": "1.9.52",
- "url": "https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Setup-1.9.52.exe",
- "size": 1239888495,
- "sha512": "R7s0nReHppbPquy2u/n8uHni9mOI3FdZFWa0dQxXs5uxP89wkg3zpF73o3t4ecUpoxvBzJM+81Q7WWtdVIeF/Q==",
- "signature": "HhRzXW2AzOOYNY5P6USAcrXqpkvSNgjkeQBWnYMbB0M9lbhagx52xB3rrlBIfm5qXExQUxkF7SJZVihvvFB5AQ",
- "date": "2026-12-03T22:26:58.611Z",
+ "version": "1.9.53",
+ "url": "https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Setup-1.9.53.exe",
+ "size": 1239890618,
+ "sha512": "vWR3wmhlijVXUsKXh74Rk/daYbz4FyuYLAE1NzOQIWeeIyP936Ea099MepfhYYnVPdmORVE4uX1SaTziREi7cg==",
+ "signature": "HVPwjfLfGCdalTqYwBY3_Cot0h70f7hInve8P9lYubSGmxoU7aV_3i_DRZK8yoa-mJR3O8KLpi--2i8R-e92AA",
+ "date": "2026-12-03T22:48:50.734Z",
  "notes": {
-  "it": "Tunti 1.9.52 Beta. Tunti Face diventa un ponte per il telefono: integrato esp32-iphone-agent (adattato a Tunti Face/ESP32 e ESP32-S3, Android e iOS) con firmware BLE HID (tastiera+mouse) e protocollo seriale (HID:KEY, HID:TEXT, HID:MOVE, HID:TAP, HID:SWIPE, HID:OPEN, PING). Nuovo strumento esp_phone con azione flash: Tunti compila e flasha il firmware sul Face da solo (PlatformIO), poi comanda il telefono senza Raspberry. Firmware e sorgenti inclusi nell'app (resources/firmware). Testato: build+flash su COM4 riusciti, PING -> PONG tunti-hid-1.0. Per usarlo: accoppia il telefono a 'Tunti Phone' in Bluetooth (Android/iPhone). Limite: HID non legge lo schermo, quindi Instagram e lettura schermo restano sul Brain.",
-  "es": "Tunti 1.9.52 Beta. Tunti Face se convierte en puente para el telefono: integrado esp32-iphone-agent (adaptado a Tunti Face/ESP32 y ESP32-S3, Android e iOS) con firmware BLE HID (teclado+raton) y protocolo serial (HID:KEY, HID:TEXT, HID:MOVE, HID:TAP, HID:SWIPE, HID:OPEN, PING). Nueva herramienta esp_phone con accion flash: Tunti compila y flashea el firmware en el Face solo (PlatformIO) y luego controla el telefono sin Raspberry. Firmware y fuentes incluidos en la app. Probado: build+flash en COM4 y PING -> PONG tunti-hid-1.0. Empareja el telefono con 'Tunti Phone' (Android/iPhone). Limite: HID no lee la pantalla.",
-  "en": "Tunti 1.9.52 Beta. Tunti Face becomes a phone bridge: esp32-iphone-agent integrated (adapted to Tunti Face/ESP32 and ESP32-S3, Android and iOS) with BLE HID firmware (keyboard+mouse) and serial protocol (HID:KEY, HID:TEXT, HID:MOVE, HID:TAP, HID:SWIPE, HID:OPEN, PING). New esp_phone flash action: Tunti builds and flashes the firmware on the Face by itself (PlatformIO) and then controls the phone with no Raspberry. Firmware and sources are bundled with the app. Tested: build+flash on COM4 and PING -> PONG tunti-hid-1.0. Pair the phone with 'Tunti Phone' (Android/iPhone). Limit: HID cannot read the screen, so Instagram and screen reading stay on the Brain."
+  "it": "Tunti 1.9.53 Beta. Nuovo strumento phone_screen: Tunti vede E guida un telefono senza Raspberry. Android via adb (USB o debug wireless: adb pair/tcpip/connect) legge gli elementi dello schermo con coordinate e lo screenshot, poi tocca e scrive; iOS via pymobiledevice3 (gratis, Windows, Developer Mode) fa screenshot DVT e input HID. Cosi Tunti puo guardare lo schermo, capire e decidere l'azione invece del solo HID del Face. Il Brain resta la prima scelta per le macro Instagram.",
+  "es": "Tunti 1.9.53 Beta. Nueva herramienta phone_screen: Tunti ve Y maneja un telefono sin Raspberry. Android via adb (USB o depuracion inalambrica) lee los elementos de la pantalla con coordenadas y la captura, luego toca y escribe; iOS via pymobiledevice3 (gratis, Windows, Developer Mode) hace captura DVT e input HID. Asi Tunti puede mirar la pantalla, entender y decidir. El Brain sigue siendo la primera opcion para Instagram.",
+  "en": "Tunti 1.9.53 Beta. New phone_screen tool: Tunti SEES AND drives a phone without the Raspberry. Android via adb (USB or wireless debugging pair/tcpip/connect) reads screen elements with coordinates plus a screenshot, then taps and types; iOS via pymobiledevice3 (free, Windows, Developer Mode) takes DVT screenshots and sends HID input. So Tunti can look at the screen, understand it and decide the action instead of HID-only. The Brain stays first choice for Instagram macros."
  }
 }
