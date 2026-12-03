@@ -1,13 +1,13 @@
 {
- "version": "1.9.38",
- "url": "https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Setup-1.9.38.exe",
- "size": 1693684958,
- "sha512": "50Z21yWm992+TV6ycuub2/KS8EVfMYpt7saIu0L9ovvCbR6ABzdgJV0YtN1l91HjmIaxNIGvJ3WX4B+idRmq4Q==",
- "signature": "2Y3jGLZLNqI6bnHnfwZWk7F-3Vw6m_kPtmt3tCdGxYu5tcNvmRcdBxO-virdIKmizDPPThO-yZbAHPl1pkPkDQ",
- "date": "2026-12-03T02:13:48.517Z",
+ "version": "1.9.39",
+ "url": "https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Setup-1.9.39.exe",
+ "size": 1693685544,
+ "sha512": "ZJTzYdSN5Y0y3udoDRMU7vBI5bW+xV3MkSA4HX7u3J0UGGhf5KLC+g6yn8fEqFeUh9QLBamMoe60gCnWXEjQPw==",
+ "signature": "7FYj5Cz6t4xwjFPRbvcjIxjVwprkvl3Ny_ColOkANL-NlQZBYo-esLKId6npvTmP1ta4_0joWM-IHdzklfkQBw",
+ "date": "2026-12-03T04:39:58.360Z",
  "notes": {
-  "it": "Tunti 1.9.38 Beta. L'accesso agli account lo fa Tunti da solo: quando Instagram (o un'altra app) chiede di rientrare, Tunti prende utente e password dalla cassaforte e fa il login, poi riprende il lavoro. I valori non passano mai dalla chat: si salvano una volta nella cassaforte (per esempio l'account instagram-tunti). Se la cassaforte non e' autorizzata, Tunti te lo chiede una volta.",
-  "es": "Tunti 1.9.38 Beta. El acceso a las cuentas lo hace Tunti solo: cuando Instagram (u otra app) pide volver a entrar, Tunti toma usuario y contrasena de la caja fuerte y hace el login, luego sigue con el trabajo. Los valores nunca pasan por el chat: se guardan una vez en la caja fuerte (por ejemplo la cuenta instagram-tunti). Si la caja fuerte no esta autorizada, Tunti te lo pide una vez.",
-  "en": "Tunti 1.9.38 Beta. Tunti can sign in by itself: when Instagram (or another app) asks to log in again, Tunti takes the user and password from the vault, signs in, and carries on with the job. The values never pass through the chat: you save them once in the vault (for example the instagram-tunti account). If the vault is not authorised, Tunti asks you once."
+  "it": "Tunti 1.9.39 Beta. Accesso e pubblicazione piu' solidi: quando Instagram chiede di rientrare, Tunti usa utente e password della cassaforte e fa il login da solo (anche la schermata Meta che chiede solo la password); se la password e' sbagliata si ferma e te lo dice, senza bloccare l'account. Se un tentativo lascia la app dentro al compositore, il reel riparte da capo senza perdersi.",
+  "es": "Tunti 1.9.39 Beta. Acceso y publicacion mas solidos: cuando Instagram pide volver a entrar, Tunti usa usuario y contrasena de la caja fuerte y hace el login solo (tambien la pantalla Meta que solo pide la contrasena); si la contrasena es incorrecta se detiene y te lo dice, sin bloquear la cuenta. Si un intento deja la app dentro del editor, el reel vuelve a empezar sin perderse.",
+  "en": "Tunti 1.9.39 Beta. Sturdier sign-in and publishing: when Instagram asks to log in again, Tunti uses the vault user and password and signs in by itself (including Meta screens that only ask for the password); a wrong password stops it and says so, without locking the account. If an attempt leaves the app inside the composer, the reel starts clean instead of getting stuck."
  }
 }
