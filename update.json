@@ -1,13 +1,13 @@
 {
- "version": "1.9.50",
- "url": "https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Setup-1.9.50.exe",
- "size": 1239883990,
- "sha512": "/DnbO4tmpNxaVgfkrrGyTmq8YnNGbeJ0K7F+6Me5qMITx/T9aZojR6OylVi2I+dhJTR4V+2vH+NXvDa6eI6eXg==",
- "signature": "Hn5MfjaBUqaKc9CdR8rmgAhMA7rwYX7surdMXn1X33ZxDN-mvvligtWu7WkicyD_RvH0S85ppO9Dth7y_mgnDg",
- "date": "2026-12-03T19:43:49.882Z",
+ "version": "1.9.51",
+ "url": "https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Setup-1.9.51.exe",
+ "size": 1239886668,
+ "sha512": "vxk4WHf5jGawByRrfuUd/WMy1IlzKlU0pSkYjuZPZ0rtIms1EC9VXetpc51w/yg1GzxPgGIg5vu3zrXZHJITqA==",
+ "signature": "MmOZiWEOW0rVJ_fREuGMaSwCiVtgiV4ecvzlrco2EBWyZzXQnqljLt4VVZMBj2BcBSExP8hRo2189J9u_tWBBg",
+ "date": "2026-12-03T21:23:48.502Z",
  "notes": {
-  "it": "Tunti 1.9.50 Beta. Telefoni virtuali: nuovo strumento vm_phone per creare e usare un telefono virtuale quando serve un telefono e non ce n'e' uno collegato o quando un dispositivo usa-e-getta e' piu' rapido: emulatore Android sul PC (gratis, guidato) oppure iPhone virtuale con vphone-cli (github.com/Lakr233/vphone-cli) SOLO su Apple Silicon macOS. Tunti valuta (telefono vero prima, poi VM), spiega in una riga perche' e poi comanda la VM con il phone tool come un telefono vero. Onesto: su Windows/Linux un iPhone virtuale non e' possibile (serve Apple Virtualization.framework).",
-  "es": "Tunti 1.9.50 Beta. Telefonos virtuales: nueva herramienta vm_phone para crear y usar un telefono virtual cuando hace falta un telefono y no hay ninguno conectado o cuando un dispositivo desechable es mas rapido: emulador Android en el PC (gratis, guiado) o iPhone virtual con vphone-cli SOLO en Apple Silicon macOS. Tunti evalua (primero telefono real, luego VM), explica en una linea por que y maneja la VM con la herramienta phone como un telefono real. Honesto: en Windows/Linux un iPhone virtual no es posible.",
-  "en": "Tunti 1.9.50 Beta. Virtual phones: new vm_phone tool to create and use a virtual phone when a job needs a phone and none is connected, or when a disposable device is faster: Android emulator on the PC (free, guided) or virtual iPhone with vphone-cli ONLY on Apple Silicon macOS. Tunti decides (real phone first, then VM), says one line why, then drives the VM with the phone tool like a real phone. Honest: on Windows/Linux a virtual iPhone is not possible (Apple Virtualization.framework required)."
+  "it": "Tunti 1.9.51 Beta. Controllo del telefono anche senza Raspberry: nuova integrazione ESP32 (adattata da github.com/onehumanbeing/esp32-iphone-agent) per Tunti Face / ESP32-S3. La scheda si accoppia al telefono come tastiera/mouse Bluetooth HID e Tunti le manda comandi seriali: text, key (HOME/BACK/ENTER/UNLOCK:pin), tap, swipe, open; funziona con Android e iOS, senza app sul telefono e senza jailbreak. Nuovo strumento esp_phone + guida; il Brain resta la scelta migliore per leggere lo schermo e pubblicare su Instagram. Serve il firmware HID sulla scheda: se non risponde a PING Tunti lo dice.",
+  "es": "Tunti 1.9.51 Beta. Control del telefono tambien sin Raspberry: nueva integracion ESP32 (adaptada de github.com/onehumanbeing/esp32-iphone-agent) para Tunti Face / ESP32-S3. La placa se empareja con el telefono como teclado/raton Bluetooth HID y Tunti le envia comandos seriales: text, key, tap, swipe, open; funciona con Android e iOS, sin app en el telefono y sin jailbreak. Nueva herramienta esp_phone + guia; el Brain sigue siendo mejor para leer la pantalla y publicar en Instagram. Hace falta el firmware HID en la placa.",
+  "en": "Tunti 1.9.51 Beta. Phone control even without the Raspberry: new ESP32 integration (adapted from github.com/onehumanbeing/esp32-iphone-agent) for Tunti Face / ESP32-S3. The board pairs with the phone as a Bluetooth HID keyboard/mouse and Tunti sends it serial commands: text, key, tap, swipe, open; works with Android and iOS, no app on the phone, no jailbreak. New esp_phone tool + guide; the Brain remains better for screen reading and Instagram publishing. The HID firmware must be flashed; if the board does not answer PING Tunti says so."
  }
 }
