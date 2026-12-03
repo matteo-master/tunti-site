@@ -1,8 +1,8 @@
-version: 1.9.42
+version: 1.9.44
 files:
-  - url: Tunti-Setup-1.9.42.exe
-    sha512: vM7FrDXZ5RRLeCnj/mgiO8o8WnYEsnhxjIJ7X5JY/m0+sdyOH/B2xC92nX9sqj71mRsfHfXbz2EP/RASA1Qdsg==
-    size: 1694478871
-path: Tunti-Setup-1.9.42.exe
-sha512: vM7FrDXZ5RRLeCnj/mgiO8o8WnYEsnhxjIJ7X5JY/m0+sdyOH/B2xC92nX9sqj71mRsfHfXbz2EP/RASA1Qdsg==
-releaseDate: '2026-12-03T08:37:35.971Z'
+  - url: Tunti-Setup-1.9.44.exe
+    sha512: g7sxjqSFoDlcAilPTQJ4dg/CHJLfefTXmPsKyvL2RgsRsFAqrFLwTIuQCpJ21UbPSsLo92jNGZD0So7FKM7y5Q==
+    size: 1237158596
+path: Tunti-Setup-1.9.44.exe
+sha512: g7sxjqSFoDlcAilPTQJ4dg/CHJLfefTXmPsKyvL2RgsRsFAqrFLwTIuQCpJ21UbPSsLo92jNGZD0So7FKM7y5Q==
+releaseDate: '2026-12-03T16:37:55.293Z'
