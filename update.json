@@ -1,13 +1,13 @@
 {
- "version": "1.9.39",
- "url": "https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Setup-1.9.39.exe",
- "size": 1693685544,
- "sha512": "ZJTzYdSN5Y0y3udoDRMU7vBI5bW+xV3MkSA4HX7u3J0UGGhf5KLC+g6yn8fEqFeUh9QLBamMoe60gCnWXEjQPw==",
- "signature": "7FYj5Cz6t4xwjFPRbvcjIxjVwprkvl3Ny_ColOkANL-NlQZBYo-esLKId6npvTmP1ta4_0joWM-IHdzklfkQBw",
- "date": "2026-12-03T04:39:58.360Z",
+ "version": "1.9.40",
+ "url": "https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Setup-1.9.40.exe",
+ "size": 1694449478,
+ "sha512": "qyL1ljxtK6QbkddmvG6hT0DInJtwjGGaXda0gApCPQT90LvVKyGRxk5jo7FEF0edGYXzRoe3X8NlAS92FG1Ghw==",
+ "signature": "zXfusqR8wBoYoCGmBdCdt-emPbPqIVJ5ERS_MCyumWOyWygxS3e4RFzABI0UAf5pQiWK3FhjA32B3VC9h6vxBw",
+ "date": "2026-12-03T05:00:23.011Z",
  "notes": {
-  "it": "Tunti 1.9.39 Beta. Accesso e pubblicazione piu' solidi: quando Instagram chiede di rientrare, Tunti usa utente e password della cassaforte e fa il login da solo (anche la schermata Meta che chiede solo la password); se la password e' sbagliata si ferma e te lo dice, senza bloccare l'account. Se un tentativo lascia la app dentro al compositore, il reel riparte da capo senza perdersi.",
-  "es": "Tunti 1.9.39 Beta. Acceso y publicacion mas solidos: cuando Instagram pide volver a entrar, Tunti usa usuario y contrasena de la caja fuerte y hace el login solo (tambien la pantalla Meta que solo pide la contrasena); si la contrasena es incorrecta se detiene y te lo dice, sin bloquear la cuenta. Si un intento deja la app dentro del editor, el reel vuelve a empezar sin perderse.",
-  "en": "Tunti 1.9.39 Beta. Sturdier sign-in and publishing: when Instagram asks to log in again, Tunti uses the vault user and password and signs in by itself (including Meta screens that only ask for the password); a wrong password stops it and says so, without locking the account. If an attempt leaves the app inside the composer, the reel starts clean instead of getting stuck."
+  "it": "Tunti 1.9.40 Beta. I reel ora sono premium: nuova mascotte rifinita (corpo lucido con luce di bordo, antenna luminosa, occhi con iride e riflessi), alone che pulsa, riflesso a terra, sfondo con zoom lento, sottotitoli che entrano salendo, barra di avanzamento animata, cuore in chiusura e voce neurale (Edge) in italiano, inglese e spagnolo.",
+  "es": "Tunti 1.9.40 Beta. Los reels ahora son premium: mascota mas cuidada (cuerpo brillante con luz de borde, antena luminosa, ojos con iris y reflejos), halo que pulsa, reflejo en el suelo, fondo con zoom lento, subtitulos que entran subiendo, barra de avance animada, corazon final y voz neuronal (Edge) en italiano, ingles y espanol.",
+  "en": "Tunti 1.9.40 Beta. Reels are now premium: a refined mascot (glossy body with rim light, glowing antenna, eyes with iris and highlights), a pulsing halo, a floor reflection, a slowly zooming background, captions that slide in, an animated progress bar, a closing heart and a neural voice (Edge) in Italian, English and Spanish."
  }
 }
