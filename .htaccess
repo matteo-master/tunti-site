@@ -6,6 +6,10 @@ Options -Indexes
 DirectoryIndex index.html
 ServerSignature Off
 
+# 0) always declare UTF-8, so accents and quotes never turn into strange characters
+AddDefaultCharset UTF-8
+AddCharset UTF-8 .html .css .js .json .txt
+
 # 1) every http:// address goes to https:// (TLS ends at InfinityFree's proxy: it says so in X-Forwarded-Proto)
 RewriteEngine On
 RewriteCond %{HTTPS} off

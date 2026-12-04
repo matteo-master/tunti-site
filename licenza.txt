@@ -1,4 +1,4 @@
-﻿TUNTI - LICENZA D'USO / LICENCIA DE USO / END USER LICENCE AGREEMENT
+TUNTI - LICENZA D'USO / LICENCIA DE USO / END USER LICENCE AGREEMENT
 Versione / Versión / Version 1.0 - 17 November 2026
 
 Copyright (c) 2026 Matteo Mastropasqua and Samantha Mercado, founders of VOLTALUNA.
@@ -13,20 +13,20 @@ ITALIANO
 
 Installando o usando Tunti accetti questa licenza. Se non la accetti, non installare e non usare il programma.
 
-1. Proprieta'
+1. Proprietà
 Tunti (programma, codice, grafica, testi, nome e logo) appartiene a Matteo Mastropasqua e Samantha Mercado, fondatori di VOLTALUNA ("i Titolari"). Il programma viene concesso in licenza, non venduto. Nessun diritto oltre a quelli scritti qui passa a te.
 
 2. Cosa puoi fare
-Con un codice di attivazione valido puoi installare e usare Tunti, per te o per la tua attivita', sul numero di dispositivi previsto dal tuo codice. La licenza e' personale, non esclusiva e non trasferibile.
+Con un codice di attivazione valido puoi installare e usare Tunti, per te o per la tua attività, sul numero di dispositivi previsto dal tuo codice. La licenza è personale, non esclusiva e non trasferibile.
 
 3. Prova gratuita
-La prova dura 7 giorni dal primo avvio ed e' una sola per dispositivo. Finita la prova serve una licenza acquistata.
+La prova dura 7 giorni dal primo avvio ed è una sola per dispositivo. Finita la prova serve una licenza acquistata.
 
 4. Cosa non puoi fare
 Senza il permesso scritto dei Titolari non puoi:
  a) copiare, distribuire, pubblicare, noleggiare, rivendere o dare in sublicenza Tunti o parti di esso;
  b) modificare Tunti, creare programmi derivati, o riutilizzarne il codice, la grafica o i testi in altri prodotti;
- c) decompilare, disassemblare o ricostruire il codice, salvo nei casi in cui la legge lo consente e non puo' essere escluso;
+ c) decompilare, disassemblare o ricostruire il codice, salvo nei casi in cui la legge lo consente e non può essere escluso;
  d) aggirare, togliere o alterare il sistema di licenza, la prova, i codici di attivazione o gli aggiornamenti firmati;
  e) condividere, vendere o pubblicare codici di attivazione;
  f) usare il nome Tunti, il logo o VOLTALUNA per altri prodotti o servizi;
@@ -39,13 +39,13 @@ Tunti contiene componenti di terzi (per esempio Electron, whisper.cpp, Ollama, t
 Tunti invia le tue richieste ai servizi di IA che colleghi o a quelli gratuiti integrati. Quei servizi hanno condizioni e limiti propri e possono cambiare o non essere disponibili. Le risposte di un'IA possono essere sbagliate: controllale prima di usarle per decisioni importanti.
 
 7. Controllo del computer
-Tunti puo' aprire programmi, scrivere, cancellare file ed eseguire comandi sul tuo dispositivo quando glielo chiedi. Lo usi sotto la tua responsabilita': tieni copie dei dati importanti.
+Tunti può aprire programmi, scrivere, cancellare file ed eseguire comandi sul tuo dispositivo quando glielo chiedi. Lo usi sotto la tua responsabilità: tieni copie dei dati importanti.
 
 8. Dati
 Chat, impostazioni e chiavi restano sul tuo dispositivo. Per la licenza Tunti usa un identificativo del dispositivo che non permette di risalire a te. Le richieste all'IA passano dai servizi indicati al punto 6.
 
-9. Garanzia e responsabilita'
-Tunti e' fornito "cosi' com'e'". Nei limiti consentiti dalla legge, i Titolari non rispondono di danni indiretti, perdita di dati o di guadagni derivanti dall'uso del programma. Restano validi i diritti che la legge riconosce ai consumatori e che non si possono escludere.
+9. Garanzia e responsabilità
+Tunti è fornito "così com'è". Nei limiti consentiti dalla legge, i Titolari non rispondono di danni indiretti, perdita di dati o di guadagni derivanti dall'uso del programma. Restano validi i diritti che la legge riconosce ai consumatori e che non si possono escludere.
 
 10. Aggiornamenti
 I Titolari possono pubblicare aggiornamenti. Questa licenza vale anche per gli aggiornamenti, salvo che arrivino con una licenza nuova.
@@ -54,7 +54,7 @@ I Titolari possono pubblicare aggiornamenti. Questa licenza vale anche per gli a
 Se violi questa licenza, il tuo diritto di usare Tunti finisce subito e i Titolari possono revocare il tuo codice. Devi allora smettere di usare il programma e cancellarne le copie.
 
 12. Legge e tribunale
-Questa licenza e' regolata dalla legge spagnola. Per le controversie sono competenti i tribunali di Barcellona, salvo il diritto del consumatore di rivolgersi al tribunale del proprio domicilio.
+Questa licenza è regolata dalla legge spagnola. Per le controversie sono competenti i tribunali di Barcellona, salvo il diritto del consumatore di rivolgersi al tribunale del proprio domicilio.
 
 ================================================================================
 ESPAÑOL
