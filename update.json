@@ -1,13 +1,13 @@
 {
- "version": "1.9.57",
- "url": "https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Setup-1.9.57.exe",
- "size": 1241110192,
- "sha512": "jpoZTLScnN2tJCjrFqdLVj8ytx2JL0jQzKAboWb+X5HK2/ekONIODC27BBdY85daK3Td75OANLAzvCSqsfSinw==",
- "signature": "Fz2nJqWNqynUd5FNhKqeZKhUlGgk9aRdGWA7xBTj1cwRwJIXdUPHuIMaxRj3SlqPsPTY5W1XOHHigcQ6NSvSBQ",
- "date": "2026-12-04T03:58:23.141Z",
+ "version": "1.9.58",
+ "url": "https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Setup-1.9.58.exe",
+ "size": 1241109992,
+ "sha512": "pPIYr/0xKj3scVKwC7zUk6Fr+Xls3eiEESJJUlRQ+6TwqQ55gZUXucrIn+h49sWyPJPMs9YJueTKYVHRxU/esw==",
+ "signature": "YMZg9Q6HaQNb_Yah-Vq1osc_7k-LVCPt3vd7RV-MgdZZptJqC9K_r9tPnNvOGpO6vLf3S4_M36Cnh6DbqX7QDQ",
+ "date": "2026-12-04T04:15:08.409Z",
  "notes": {
-  "it": "Tunti 1.9.57 Beta. iPhone dal PC: phone_screen ora vede e controlla l'iPhone collegato al PC (pymobiledevice3, gratis). read fa lo screenshot DVT e dice la dimensione in pixel; tap tocca le coordinate in pixel dello screenshot; text scrive; key preme home, lock, volume, siri; swipe trascina. Tunti monta da solo il Developer Disk Image e usa i comandi HID nuovi di pymobiledevice3 (quelli vecchi non esistono piu'). Corretto anche il caso in cui pymobiledevice3 installato con pip non veniva trovato; install_deps sa installarlo. Servono Developer Mode e 'Fidati di questo computer' sull'iPhone.",
-  "es": "Tunti 1.9.57 Beta. iPhone desde el PC: phone_screen ahora ve y controla el iPhone conectado al PC (pymobiledevice3, gratis). read hace la captura DVT y dice el tamano en pixeles; tap toca las coordenadas en pixeles de la captura; text escribe; key pulsa home, lock, volumen, siri; swipe arrastra. Tunti monta solo el Developer Disk Image y usa los comandos HID nuevos de pymobiledevice3 (los viejos ya no existen). Corregido tambien el caso en que pymobiledevice3 instalado con pip no se encontraba; install_deps sabe instalarlo. Hacen falta Developer Mode y 'Confiar en este ordenador' en el iPhone.",
-  "en": "Tunti 1.9.57 Beta. iPhone from the PC: phone_screen now sees and drives the iPhone plugged into the PC (pymobiledevice3, free). read takes a DVT screenshot and reports its pixel size; tap touches coordinates in pixels of that screenshot; text types; key presses home, lock, volume, siri; swipe drags. Tunti mounts the Developer Disk Image by itself and uses the new pymobiledevice3 HID commands (the old ones no longer exist). Also fixed the case where a pip-installed pymobiledevice3 was not found; install_deps can install it. The iPhone needs Developer Mode and 'Trust this computer'."
+  "it": "Tunti 1.9.58 Beta. Scorrimento dell'iPhone corretto: lo swipe ora usa il servizio HID universale di pymobiledevice3 (quello vecchio non muoveva le liste). Restano lettura dello schermo, tap in pixel, testo, tasti home/lock/volume e avvio delle app; il Developer Disk Image viene montato da solo.",
+  "es": "Tunti 1.9.58 Beta. Desplazamiento del iPhone corregido: el swipe ahora usa el servicio HID universal de pymobiledevice3 (el viejo no movia las listas). Siguen la lectura de pantalla, tap en pixeles, texto, teclas home/lock/volumen y apertura de apps; el Developer Disk Image se monta solo.",
+  "en": "Tunti 1.9.58 Beta. iPhone scrolling fixed: swipe now uses pymobiledevice3's universal HID service (the old one did not move lists). Screen reading, pixel taps, text, home/lock/volume keys and app launch remain; the Developer Disk Image is mounted by itself."
  }
 }
