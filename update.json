@@ -1,13 +1,13 @@
 {
- "version": "1.9.54",
- "url": "https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Setup-1.9.54.exe",
- "size": 1241106533,
- "sha512": "O6bLG4BPqxqQ20+LsCXOZTb09gTdDAPtPmN4jN3eUnvsam7C9JLsIwSjw4CaU1IgVgs4mvFnLzqCUD46CHquVQ==",
- "signature": "IFZL7QYLlC1wZol0bJRPvenmJc_hepW-2Vdk3ozyItETB5-2GKZu_9QD22Rzy4XmwOV59dPs-20dwodeBLvADA",
- "date": "2026-12-04T00:00:15.462Z",
+ "version": "1.9.55",
+ "url": "https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Setup-1.9.55.exe",
+ "size": 1241107416,
+ "sha512": "vO8bscDXnOVAygfaNhw5ReN2GTS9GB5SCBgBVdnUcNkHaOod5LXKOvKKRab+eqLTgQKng5TGaQ8W1qUuAkmGDQ==",
+ "signature": "L0q3RI7curTRqYZ8_5u0GhBieQQtYx1aN7DqO0yLMCn2tRSpa5Bo7r_M9MNwgboGtApoCIVY23fPvn1J7MuaBg",
+ "date": "2026-12-04T01:19:56.074Z",
  "notes": {
-  "it": "Tunti 1.9.54 Beta. Tunti Face ha UN firmware solo: la schermata (UI) e il ponte Bluetooth HID per controllare il telefono stanno nello stesso programma, quindi niente piu' schermo nero. Il ponte si accende solo quando serve (HID:ON) e lascia memoria a WiFi e schermo; la Face mostra la UI anche mentre scrive e tocca sul telefono. esp_phone flash ora e' sicuro: chiede conferma, salva prima una copia completa della flash (4 MB) e scrive solo il firmware completo (UI + ponte), mai il vecchio build HID-only.",
-  "es": "Tunti 1.9.54 Beta. Tunti Face tiene UN solo firmware: la pantalla (UI) y el puente Bluetooth HID para controlar el telefono estan en el mismo programa, asi que se acabo la pantalla negra. El puente se enciende solo cuando hace falta (HID:ON) y deja memoria al WiFi y a la pantalla; la Face muestra la UI tambien mientras escribe y toca en el telefono. esp_phone flash ahora es seguro: pide confirmacion, guarda antes una copia completa de la flash (4 MB) y escribe solo el firmware completo (UI + puente), nunca el viejo build HID-only.",
-  "en": "Tunti 1.9.54 Beta. Tunti Face now runs ONE firmware: the screen (UI) and the Bluetooth HID bridge that controls the phone are the same program, so no more black screen. The bridge starts only when needed (HID:ON) and leaves memory for WiFi and the screen; the Face shows its UI even while it types and taps on the phone. esp_phone flash is safe now: it asks for confirmation, saves a full flash backup (4 MB) first and writes only the complete firmware (UI + bridge), never the old HID-only build."
+  "it": "Tunti 1.9.55 Beta. Accesso automatico al telefono con la cassaforte: quando un'app chiede di entrare (Instagram, Meta, un sito), Tunti cerca l'account salvato per quel sito e compila utente e password da solo (phone {action:'login', site:'instagram'}), svuotando prima i campi. Non dice piu' 'fatto' se l'accesso non e' riuscito: se la password salvata e' vecchia lo dice e chiede di aggiornarla una volta; se serve un codice (2FA) lo chiede all'utente. Appena l'utente inserisce o aggiorna l'account nella cassaforte, i prossimi accessi sono automatici. Nel telefono ora sono disponibili anche login, reel e storie come azioni dirette.",
+  "es": "Tunti 1.9.55 Beta. Acceso automatico al telefono con la caja fuerte: cuando una app pide entrar (Instagram, Meta, un sitio), Tunti busca la cuenta guardada para ese sitio y rellena usuario y contrasena solo (phone {action:'login', site:'instagram'}), vaciando antes los campos. Ya no dice 'hecho' si el acceso no ha funcionado: si la contrasena guardada es vieja lo dice y pide actualizarla una vez; si hace falta un codigo (2FA) lo pide al usuario. En cuanto el usuario guarda o actualiza la cuenta en la caja fuerte, los siguientes accesos son automaticos. En el telefono ahora tambien estan login, reels e historias como acciones directas.",
+  "en": "Tunti 1.9.55 Beta. Automatic phone sign-in with the vault: when an app asks to sign in (Instagram, Meta, a site), Tunti finds the account saved for that site and fills username and password itself (phone {action:'login', site:'instagram'}), clearing the fields first. It no longer says 'done' when the sign-in did not work: if the saved password is old it says so and asks to update it once; if a code is needed (2FA) it hands over to the user. As soon as the user saves or updates the account in the vault, the next sign-ins are automatic. Login, reels and stories are now available as direct actions on the phone too."
  }
 }
