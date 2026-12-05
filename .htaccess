@@ -12,6 +12,9 @@ AddCharset UTF-8 .html .css .js .json .txt
 
 # 1) every http:// address goes to https:// (TLS ends at InfinityFree's proxy: it says so in X-Forwarded-Proto)
 RewriteEngine On
+# 1b) one canonical host: www.tunti.eu -> tunti.eu, so Supabase/Google login always returns to the allowed origin
+RewriteCond %{HTTP_HOST} ^www\.tunti\.eu$ [NC]
+RewriteRule ^ https://tunti.eu%{REQUEST_URI} [L,R=301]
 RewriteCond %{HTTPS} off
 RewriteCond %{HTTP:X-Forwarded-Proto} !https
 RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
