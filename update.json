@@ -1,13 +1,13 @@
 {
- "version": "1.9.59",
- "url": "https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Setup-1.9.59.exe",
- "size": 1241110043,
- "sha512": "e8qFEEhWUhZj6N1yCVu1iBPgwoshidNoLHwrNqWROOok6I318u1AjKT/qlYSbP2jv2kOUbQDT3Zo0pG8X6cPJQ==",
- "signature": "WWt3GDww5IaNlbotjWRDPiYJGN_QWhgc-nyrVEKSPHDjTyFy7YBFvHNy9DPCvshvVDEWFwgq69N3emswjywyDg",
- "date": "2026-12-04T04:36:10.690Z",
+ "version": "1.9.60",
+ "url": "https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Setup-1.9.60.exe",
+ "size": 1697288239,
+ "sha512": "0gZ5S6w8pADUUjqJGitMEK+lODHMT6PgQm1FQRx9Jwt4fRjs83Tu2pBWjzcpf4A8h9Qipgci05zOg0Cdorg7xA==",
+ "signature": "hiyYZ0EQm_7YvMX4VdMU91yVWH6XR4VQIHv-O9N6N_mr4LZIFWuu80xkNwNFpj3mt39oxfE903fx01fZXN75DQ",
+ "date": "2026-12-05T23:33:05.602Z",
  "notes": {
-  "it": "Tunti 1.9.59 Beta. Android dal PC completo: phone_screen ora salva lo screenshot anche su Android (prima il PNG veniva letto come testo e non si vedeva), e aggiunge i tasti (home, back, enter, delete, app_switch) e lo swipe anche su Android. Lettura degli elementi, tap e testo restano. Cosi Tunti PC puo vedere e guidare un Android collegato via USB o Wi-Fi senza il Raspberry.",
-  "es": "Tunti 1.9.59 Beta. Android desde el PC completo: phone_screen ahora guarda la captura tambien en Android (antes el PNG se leia como texto y no se veia), y anade teclas (home, back, enter, delete, app_switch) y swipe tambien en Android. Siguen la lectura de elementos, tap y texto. Asi Tunti PC puede ver y manejar un Android por USB o Wi-Fi sin la Raspberry.",
-  "en": "Tunti 1.9.59 Beta. Android from the PC, complete: phone_screen now saves the screenshot on Android too (before the PNG was read as text and never appeared), and adds keys (home, back, enter, delete, app_switch) and swipe on Android too. Element reading, tap and text remain. So Tunti PC can see and drive an Android over USB or Wi-Fi without the Raspberry."
+  "it": "Immagini locali Z-Image e brevi video Wan 2.2 con installazione facoltativa e rilevamento hardware; opzione Q4. MiniMax M4 tramite Tokenator richiede chiave personale e quota gratuita limitata. I video Wan locali provati sono 480x480 e circa un secondo.",
+  "en": "Local Z-Image images and short Wan 2.2 videos with optional installation and hardware detection; Q4 option. MiniMax M4 through Tokenator requires your own key and has a limited free allowance. Tested local Wan clips are 480x480 and around one second.",
+  "es": "Imagenes locales Z-Image y videos cortos Wan 2.2 con instalacion opcional y deteccion de hardware; opcion Q4. MiniMax M4 mediante Tokenator requiere clave propia y tiene una cuota gratuita limitada. Los clips Wan probados son de 480x480 y aproximadamente un segundo."
  }
 }
