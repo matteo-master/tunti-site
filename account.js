@@ -4,6 +4,7 @@
   var C = window.TUNTI_ACCOUNT || {};
   var URL_ = String(C.supabaseUrl || "").replace(/\/$/, "");
   var KEY = "tunti-session";
+  var OAUTH_ERROR = "";
   var L = { it: 0, en: 1, es: 2 };
   var lang = (function () { try { var s = localStorage.getItem("tunti-lang"); if (s && s in L) return s; } catch (e) {} var n = (navigator.language || "it").slice(0, 2); return n in L ? n : "en"; })();
   var T = {
@@ -85,6 +86,8 @@
   }
   function finishHash() {
     var hp = new URLSearchParams(location.hash.slice(1));
+    var herr = hp.get("error_description") || hp.get("error");
+    if (herr) { OAUTH_ERROR = String(herr).slice(0, 400); history.replaceState(null, "", location.pathname); return Promise.resolve(); }
     if (!hp.get("access_token")) return Promise.resolve();
     var type = hp.get("type");
     history.replaceState(null, "", location.pathname);
@@ -99,13 +102,15 @@
   }
   function finishLogin() {
     var q = new URLSearchParams(location.search);
+    var err = q.get("error_description") || q.get("error");
+    if (err) { OAUTH_ERROR = String(err).slice(0, 400); history.replaceState(null, "", location.pathname); return Promise.resolve(); }
     var code = q.get("code");
     if (!code) return Promise.resolve();
     var v = sessionStorage.getItem("tunti-pkce");
     sessionStorage.removeItem("tunti-pkce");
     history.replaceState(null, "", location.pathname);
-    if (!v) return Promise.resolve();
-    return auth("token?grant_type=pkce", { auth_code: code, code_verifier: v }).then(keep);
+    if (!v) { OAUTH_ERROR = "Sessione di accesso scaduta o browser diverso: riprova a entrare con Google. · Sign-in session expired: please try Google again."; return Promise.resolve(); }
+    return auth("token?grant_type=pkce", { auth_code: code, code_verifier: v }).then(function (j) { OAUTH_ERROR = ""; return keep(j); });
   }
 
   // Paddle (merchant of record) checkout: Paddle.js opens its own secure payment window; card data never touches this site.
@@ -132,7 +137,7 @@
   }
   function render(s, subs, devs, codes) {
     var box = $("acc");
-    if (!URL_ || !C.anonKey) { box.innerHTML = '<p class="sub">' + esc(tx("soon")) + "</p>"; return; }
+    if (!URL_ || !C.anonKey) { box.innerHTML = '<p class="sub">' + esc(tx("soon")) + "</p>"; paintError(); return; }
     if (!s) {
       box.innerHTML = '<div class="auth"><button class="btn" id="gbtn">' + esc(tx("google")) + '</button><p class="auth-or"><span>' + esc(tx("or")) + '</span></p>' +
         '<label class="fld"><span>' + esc(tx("email")) + '</span><input id="em" class="in" type="email" autocomplete="email" placeholder="nome@esempio.com"></label>' +
@@ -146,6 +151,7 @@
       $("pw").onkeydown = function (e) { if (e.key === "Enter") $("pin").onclick(); };
       $("pup").onclick = function () { if (!okIn()) return msg("short"); fetch(URL_ + "/auth/v1/signup?redirect_to=" + encodeURIComponent(location.origin + location.pathname), { method: "POST", headers: { apikey: C.anonKey, "content-type": "application/json" }, body: JSON.stringify({ email: em(), password: pw() }) }).then(function (r) { return r.json(); }).then(function (j) { if (j.access_token) { keep(j); refresh(); } else if (j.msg || j.error_description) { $("pmsg").textContent = j.msg || j.error_description; } else msg("sent"); }).catch(showErr); };
       $("pfg").onclick = function (e) { e.preventDefault(); if (!/@/.test(em())) return msg("short"); fetch(URL_ + "/auth/v1/recover?redirect_to=" + encodeURIComponent(location.origin + location.pathname), { method: "POST", headers: { apikey: C.anonKey, "content-type": "application/json" }, body: JSON.stringify({ email: em() }) }).then(function () { msg("resetSent"); }).catch(showErr); };
+      paintError();
       return;
     }
     var act = (subs || []).filter(function (x) { return ["active", "on_trial", "past_due"].indexOf(x.status) >= 0 || (x.status === "cancelled" && x.ends_at && Date.parse(x.ends_at) > Date.now()); });
@@ -178,8 +184,21 @@
     Array.prototype.forEach.call(box.querySelectorAll("button[data-m]"), function (b) {
       b.onclick = function () { rest(s, "devices?machine_id=eq." + encodeURIComponent(b.getAttribute("data-m")), { method: "DELETE" }).then(refresh).catch(showErr); };
     });
+    paintError();
   }
-  function showErr(e) { $("acc").insertAdjacentHTML("beforeend", '<p class="small">' + esc(tx("err")) + " " + esc(e.message) + "</p>"); }
+  function paintError() {
+    if (!OAUTH_ERROR) return;
+    var box = $("acc");
+    if (!box) return;
+    var old = box.querySelector(".oauth-err");
+    if (old) old.parentNode.removeChild(old);
+    var p = document.createElement("p");
+    p.className = "small oauth-err";
+    p.setAttribute("role", "alert");
+    p.textContent = tx("err") + " " + OAUTH_ERROR;
+    box.appendChild(p);
+  }
+  function showErr(e) { OAUTH_ERROR = String((e && e.message) || e || "").slice(0, 400); paintError(); }
   function refresh() {
     return access().then(function (s) {
       if (!s) return render(null);
@@ -195,5 +214,10 @@
     refresh();
   }
   Array.prototype.forEach.call(document.querySelectorAll(".langs button"), function (b) { b.onclick = function () { setLang(b.getAttribute("data-lang")); }; });
-  (URL_ ? finishHash().then(finishLogin) : Promise.resolve()).catch(showErr).then(function () { setLang(lang); });
+  (function () {
+    var q = new URLSearchParams(location.search);
+    var e = q.get("error_description") || q.get("error");
+    if (e) { OAUTH_ERROR = String(e).slice(0, 400); history.replaceState(null, "", location.pathname); }
+  })();
+  (URL_ ? finishHash().then(finishLogin) : Promise.resolve()).catch(showErr).then(function () { setLang(lang); paintError(); });
 })();
