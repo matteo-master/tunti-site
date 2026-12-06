@@ -1,6 +1,6 @@
 /* Tunti site: language chooser (English, Italiano, Español) on the first visit, remembered afterwards.
    Italian is the text written in index.html; every translated element has data-i18n="key" and T[key] = [English, Español].
-   The release script replaces the version (1.9.60) in this file too. */
+   The release script replaces the version (1.9.61) in this file too. */
 (function () {
   var IG = '<a href="https://www.instagram.com/masterbudz_real/" rel="noopener">@masterbudz_real</a> · <a href="https://www.instagram.com/thenyxqueen/" rel="noopener">@thenyxqueen</a>';
   var T = {
@@ -681,16 +681,16 @@
     "Empieza ahora."
   ],
   "dl.sub": [
-    "Version 1.9.60 Beta. Install it, sign in with your account and pick a plan: the first 7 days are free.",
-    "Versión 1.9.60 Beta. Instálala, entra con tu cuenta y elige un plan: los primeros 7 días son gratis."
+    "Version 1.9.61 Beta. Install it, sign in with your account and pick a plan: the first 7 days are free.",
+    "Versión 1.9.61 Beta. Instálala, entra con tu cuenta y elige un plan: los primeros 7 días son gratis."
   ],
   "dl.pc": [
     "Tunti for PC",
     "Tunti para PC"
   ],
   "dl.pcp": [
-    "Tunti-Setup-1.9.60.exe · Windows 10/11 · 1.70 GB (includes the offline backup engine)",
-    "Tunti-Setup-1.9.60.exe · Windows 10/11 · 1,70 GB (incluye el motor offline de reserva)"
+    "Tunti-Setup-1.9.61.exe · Windows 10/11 · 1.70 GB (includes the offline backup engine)",
+    "Tunti-Setup-1.9.61.exe · Windows 10/11 · 1,70 GB (incluye el motor offline de reserva)"
   ],
   "dl.pcb": [
     "Download for PC",
@@ -701,16 +701,16 @@
     "Tunti para Raspberry Pi 5"
   ],
   "dl.pip": [
-    "Tunti-Raspberry-1.9.60.tar.gz · Raspberry Pi OS 64-bit · the installer downloads the rest",
-    "Tunti-Raspberry-1.9.60.tar.gz · Raspberry Pi OS 64 bits · la instalación descarga el resto"
+    "Tunti-Raspberry-1.9.61.tar.gz · Raspberry Pi OS 64-bit · the installer downloads the rest",
+    "Tunti-Raspberry-1.9.61.tar.gz · Raspberry Pi OS 64 bits · la instalación descarga el resto"
   ],
   "dl.pib": [
     "Download for Raspberry",
     "Descargar para Raspberry"
   ],
   "dl.n1": [
-    "On the Raspberry: <code>tar -xzf Tunti-Raspberry-1.9.60.tar.gz &amp;&amp; cd tunti-raspberry &amp;&amp; bash install.sh</code>. Without a screen, over ssh: <code>curl -LO https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Raspberry-1.9.60.tar.gz</code>",
-    "En la Raspberry: <code>tar -xzf Tunti-Raspberry-1.9.60.tar.gz &amp;&amp; cd tunti-raspberry &amp;&amp; bash install.sh</code>. Sin pantalla, por ssh: <code>curl -LO https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Raspberry-1.9.60.tar.gz</code>"
+    "On the Raspberry: <code>tar -xzf Tunti-Raspberry-1.9.61.tar.gz &amp;&amp; cd tunti-raspberry &amp;&amp; bash install.sh</code>. Without a screen, over ssh: <code>curl -LO https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Raspberry-1.9.61.tar.gz</code>",
+    "En la Raspberry: <code>tar -xzf Tunti-Raspberry-1.9.61.tar.gz &amp;&amp; cd tunti-raspberry &amp;&amp; bash install.sh</code>. Sin pantalla, por ssh: <code>curl -LO https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Raspberry-1.9.61.tar.gz</code>"
   ],
   "dl.n2": [
     "Windows may show a warning because the program is not signed yet: click \"More info\" and then \"Run anyway\". If the download stops, it resumes where it left off.",

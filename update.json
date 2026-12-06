@@ -1,13 +1,13 @@
 {
- "version": "1.9.60",
- "url": "https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Setup-1.9.60.exe",
- "size": 1697288239,
- "sha512": "0gZ5S6w8pADUUjqJGitMEK+lODHMT6PgQm1FQRx9Jwt4fRjs83Tu2pBWjzcpf4A8h9Qipgci05zOg0Cdorg7xA==",
- "signature": "hiyYZ0EQm_7YvMX4VdMU91yVWH6XR4VQIHv-O9N6N_mr4LZIFWuu80xkNwNFpj3mt39oxfE903fx01fZXN75DQ",
- "date": "2026-12-05T23:33:05.602Z",
+ "version": "1.9.61",
+ "url": "https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Setup-1.9.61.exe",
+ "size": 1697289675,
+ "sha512": "Kw6vg89GWZ9IsSb5QhYz7s3gk6Qia2xQkREoA18UW8EJVNGdkEKz5geACUx8GUqNBbr1ObqMZLAZZeA0oTajSg==",
+ "signature": "DZwu58a0OKX3jqV5ZA3ikZLXYFyz8IxC8VY09Xs6cMqV-l8sKcph0uWdKhXPu8nfOzAFA_xwo8NimYH8PegGBQ",
+ "date": "2026-12-06T00:13:55.793Z",
  "notes": {
-  "it": "Immagini locali Z-Image e brevi video Wan 2.2 con installazione facoltativa e rilevamento hardware; opzione Q4. MiniMax M4 tramite Tokenator richiede chiave personale e quota gratuita limitata. I video Wan locali provati sono 480x480 e circa un secondo.",
-  "en": "Local Z-Image images and short Wan 2.2 videos with optional installation and hardware detection; Q4 option. MiniMax M4 through Tokenator requires your own key and has a limited free allowance. Tested local Wan clips are 480x480 and around one second.",
-  "es": "Imagenes locales Z-Image y videos cortos Wan 2.2 con instalacion opcional y deteccion de hardware; opcion Q4. MiniMax M4 mediante Tokenator requiere clave propia y tiene una cuota gratuita limitada. Los clips Wan probados son de 480x480 y aproximadamente un segundo."
+  "it": "Ricerca nelle impostazioni: trova rapidamente una voce e apre la scheda corretta.",
+  "en": "Search settings to quickly find an option and open its tab.",
+  "es": "Busca ajustes para encontrar una opcion y abrir su pestana."
  }
 }
