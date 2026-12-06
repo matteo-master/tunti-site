@@ -206,6 +206,16 @@
         .then(function (r) { render(s, r[0], r[1], r[2]); });
     }).catch(showErr);
   }
+  // Keep the signed-in account view current after an administrator changes a subscription.
+  // Do not redraw the sign-in form while the visitor is typing credentials.
+  var accountRefreshPending = false;
+  function refreshVisibleAccount() {
+    if (document.hidden || !load() || accountRefreshPending) return;
+    accountRefreshPending = true;
+    Promise.resolve(refresh()).finally(function () { accountRefreshPending = false; });
+  }
+  setInterval(refreshVisibleAccount, 30000);
+  document.addEventListener("visibilitychange", refreshVisibleAccount);
   function setLang(l) {
     lang = l; try { localStorage.setItem("tunti-lang", l); } catch (e) {}
     document.documentElement.lang = l;
