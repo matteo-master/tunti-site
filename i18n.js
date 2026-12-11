@@ -20,7 +20,9 @@
     "Pricing",
     "Precios"
   ],
-  "nav.news": [
+  "nav.guide": ["Guide", "Guía"],
+    "guide.cta": ["See the step-by-step guides", "Ver las guías paso a paso"],
+    "nav.news": [
     "What's new",
     "Novedades"
   ],
