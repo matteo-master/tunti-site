@@ -5,6 +5,8 @@
   var URL_ = String(C.supabaseUrl || "").replace(/\/$/, "");
   var KEY = "tunti-session";
   var OAUTH_ERROR = "";
+  var changingPassword = false;
+  var resetView = new URLSearchParams(location.search).get("recupero") === "1";
   var L = { it: 0, en: 1, es: 2 };
   var lang = (function () { try { var s = localStorage.getItem("tunti-lang"); if (s && s in L) return s; } catch (e) {} var n = (navigator.language || "it").slice(0, 2); return n in L ? n : "en"; })();
   var T = {
@@ -17,7 +19,12 @@
     signup: ["Crea account", "Create account", "Crear cuenta"],
     forgot: ["Password dimenticata?", "Forgot password?", "¿Has olvidado la contraseña?"],
     sent: ["Ti abbiamo mandato un'e-mail: apri il link per confermare l'account, poi accedi qui.", "We sent you an e-mail: open the link to confirm your account, then sign in here.", "Te hemos enviado un correo: abre el enlace para confirmar tu cuenta y luego inicia sesión aquí."],
-    resetSent: ["Se l'e-mail è registrata, ti arriva un link per scegliere una nuova password.", "If the e-mail is registered, you will get a link to choose a new password.", "Si el correo está registrado, recibirás un enlace para elegir una contraseña nueva."],
+    resetSent: ["Se possiamo inviare un link a questo indirizzo, lo riceverai via e-mail.", "If we can send a link to this address, you’ll receive it by email.", "Si podemos enviar un enlace a esta dirección, lo recibirás por correo."],
+    resetUnavailable: ["Il recupero non è disponibile adesso. Riprova tra poco.", "Password recovery is unavailable right now. Try again shortly.", "La recuperación no está disponible ahora. Inténtalo de nuevo en unos minutos."],
+    resetSend: ["Invia link di recupero", "Send recovery link", "Enviar enlace de recuperación"],
+    resetEmail: ["Inserisci un indirizzo e-mail valido.", "Enter a valid email address.", "Introduce una dirección de correo válida."],
+    resetShort: ["Scegli una password di almeno 8 caratteri e richiedi un nuovo link.", "Choose a password with at least 8 characters and request a new link.", "Elige una contraseña de al menos 8 caracteres y solicita un enlace nuevo."],
+    resetFailed: ["La password non è stata cambiata. Richiedi un nuovo link e riprova.", "Your password was not changed. Request a new link and try again.", "No se ha cambiado la contraseña. Solicita un enlace nuevo e inténtalo otra vez."],
     newPass: ["Scegli la nuova password", "Choose your new password", "Elige tu nueva contraseña"],
     save: ["Salva", "Save", "Guardar"],
     saved: ["Password cambiata.", "Password changed.", "Contraseña cambiada."],
@@ -92,12 +99,49 @@
     var type = hp.get("type");
     history.replaceState(null, "", location.pathname);
     var j = { access_token: hp.get("access_token"), refresh_token: hp.get("refresh_token"), expires_in: Number(hp.get("expires_in")) || 3600 };
-    return fetch(URL_ + "/auth/v1/user", { headers: { apikey: C.anonKey, authorization: "Bearer " + j.access_token } }).then(function (r) { return r.json(); }).then(function (u) {
-      j.user = u; keep(j);
-      if (type === "recovery") {
-        var p = window.prompt(tx("newPass"));
-        if (p && p.length >= 8) return fetch(URL_ + "/auth/v1/user", { method: "PUT", headers: { apikey: C.anonKey, authorization: "Bearer " + j.access_token, "content-type": "application/json" }, body: JSON.stringify({ password: p }) }).then(function () { alert(tx("saved")); });
-      }
+    var recovery = type === "recovery";
+    changingPassword = recovery;
+    var headers = { apikey: C.anonKey, authorization: "Bearer " + j.access_token };
+    return fetch(URL_ + "/auth/v1/user", { headers: headers }).then(function (r) {
+      if (!r.ok) throw new Error("account validation failed");
+      return r.json();
+    }).then(function (u) {
+      if (!u || typeof u.id !== "string" || !u.id) throw new Error("invalid account response");
+      j.user = u;
+      if (!recovery) { keep(j); return; }
+      return chooseNewPassword(headers);
+    }).catch(function (err) {
+      if (recovery) { alert(tx("resetFailed")); return; }
+      throw err;
+    });
+  }
+  function chooseNewPassword(headers) {
+    changingPassword = true;
+    var box = $("acc");
+    box.innerHTML = '<div class="auth"><h2>' + esc(tx("newPass")) + '</h2><form id="new-pass-form"><label class="fld"><span>' + esc(tx("pass")) + '</span><input id="new-pass" class="in" type="password" autocomplete="new-password" minlength="8" required></label><button class="btn" type="submit" id="new-pass-submit">' + esc(tx("save")) + '</button></form><p id="recovery-status" role="status"></p><a id="recovery-cancel" class="auth-link" href="' + esc(location.pathname) + '">' + esc(tx("signin")) + '</a></div>';
+    return new Promise(function (done) {
+      var pending = false;
+      $("recovery-cancel").onclick = function (e) { e.preventDefault(); if (!pending) done(); };
+      $("new-pass-form").onsubmit = function(e) {
+        e.preventDefault();
+        if (pending) return;
+        var field = $("new-pass"), status = $("recovery-status"), button = $("new-pass-submit");
+        if (field.value.length < 8) { status.textContent = tx("pass"); return; }
+        var body = JSON.stringify({password:field.value});
+        field.value = "";
+        pending = true;
+        button.disabled = true;
+        // On success, require a normal sign-in rather than retaining the recovery session.
+        return fetch(URL_ + "/auth/v1/user", { method:"PUT", headers:Object.assign({"content-type":"application/json"},headers), body:body }).then(function (r) {
+          if (!r.ok) throw new Error("password update rejected");
+          save(null);
+          alert(tx("saved"));
+          done();
+        }).catch(function () {
+          status.textContent = tx("resetFailed");
+          pending = false;
+        });
+      };
     });
   }
   function finishLogin() {
@@ -135,9 +179,32 @@
       P.Checkout.open({ items: [{ priceId: priceId, quantity: 1 }], customer: { email: s.email || "" }, customData: { user_id: s.id || "", email: s.email || "" }, settings: { locale: lang, displayMode: "overlay" } });
     }).catch(showErr);
   }
+  function recoveryForm(email) {
+    $("acc").innerHTML = '<div class="auth"><h2>' + esc(tx("forgot")) + '</h2><form id="reset-form"><label class="fld"><span>' + esc(tx("email")) + '</span><input id="em" class="in" type="email" autocomplete="email" required></label><button class="btn" type="submit" id="reset-submit">' + esc(tx("resetSend")) + '</button></form><p class="auth-msg" id="pmsg" role="status"></p><a class="auth-link" href="' + esc(location.pathname) + '">' + esc(tx("signin")) + '</a></div>';
+    if (email) $("em").value = email;
+    $("reset-form").onsubmit = requestRecovery;
+  }
+  function requestRecovery(e) {
+        e.preventDefault();
+        var email = $("em").value.trim();
+        var line = $("pmsg"), button = $("reset-submit");
+        var msg = function (k) { line.textContent = tx(k); };
+        if (button.disabled) return;
+        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return msg("resetEmail");
+        button.disabled = true;
+        // Check service health without sending the address. Account-specific
+        // responses, even mail failures, must not reveal account existence.
+        return fetch(URL_ + "/auth/v1/health", { headers: { apikey: C.anonKey }, cache: "no-store" }).then(function (health) {
+          if (!health.ok) return msg("resetUnavailable");
+          return fetch(URL_ + "/auth/v1/recover?redirect_to=" + encodeURIComponent(location.origin + location.pathname), { method: "POST", headers: { apikey: C.anonKey, "content-type": "application/json" }, body: JSON.stringify({ email: email }) })
+            .then(function () { msg("resetSent"); }, function () { msg("resetSent"); });
+        }).catch(function () { msg("resetUnavailable"); }).finally(function () { button.disabled = false; });
+      };
+
   function render(s, subs, devs, codes) {
     var box = $("acc");
     if (!URL_ || !C.anonKey) { box.innerHTML = '<p class="sub">' + esc(tx("soon")) + "</p>"; paintError(); return; }
+    if (resetView) return recoveryForm();
     if (!s) {
       box.innerHTML = '<div class="auth"><button class="btn" id="gbtn">' + esc(tx("google")) + '</button><p class="auth-or"><span>' + esc(tx("or")) + '</span></p>' +
         '<label class="fld"><span>' + esc(tx("email")) + '</span><input id="em" class="in" type="email" autocomplete="email" placeholder="nome@esempio.com"></label>' +
@@ -150,7 +217,13 @@
       $("pin").onclick = function () { if (!okIn()) return msg("short"); auth("token?grant_type=password", { email: em(), password: pw() }).then(keep).then(refresh).catch(function () { msg("bad"); }); };
       $("pw").onkeydown = function (e) { if (e.key === "Enter") $("pin").onclick(); };
       $("pup").onclick = function () { if (!okIn()) return msg("short"); fetch(URL_ + "/auth/v1/signup?redirect_to=" + encodeURIComponent(location.origin + location.pathname), { method: "POST", headers: { apikey: C.anonKey, "content-type": "application/json" }, body: JSON.stringify({ email: em(), password: pw() }) }).then(function (r) { return r.json(); }).then(function (j) { if (j.access_token) { keep(j); refresh(); } else if (j.msg || j.error_description) { $("pmsg").textContent = j.msg || j.error_description; } else msg("sent"); }).catch(showErr); };
-      $("pfg").onclick = function (e) { e.preventDefault(); if (!/@/.test(em())) return msg("short"); fetch(URL_ + "/auth/v1/recover?redirect_to=" + encodeURIComponent(location.origin + location.pathname), { method: "POST", headers: { apikey: C.anonKey, "content-type": "application/json" }, body: JSON.stringify({ email: em() }) }).then(function () { msg("resetSent"); }).catch(showErr); };
+      $("pfg").onclick = function(e) {
+        e.preventDefault();
+        var email = em();
+        resetView = true;
+        history.replaceState(null, "", location.pathname + "?recupero=1");
+        recoveryForm(email);
+      };
       paintError();
       return;
     }
@@ -200,6 +273,8 @@
   }
   function showErr(e) { OAUTH_ERROR = String((e && e.message) || e || "").slice(0, 400); paintError(); }
   function refresh() {
+    if (changingPassword) return Promise.resolve();
+    if (resetView) return Promise.resolve(render(null));
     return access().then(function (s) {
       if (!s) return render(null);
       return Promise.all([rest(s, "subscriptions?select=plan,status,renews_at,ends_at,portal_url&order=updated_at.desc"), rest(s, "devices?select=machine_id,name,kind,last_seen&order=last_seen.desc"), rest(s, "licences?select=code_id,kind,revoked&revoked=eq.false").catch(function () { return []; })])
@@ -210,7 +285,7 @@
   // Do not redraw the sign-in form while the visitor is typing credentials.
   var accountRefreshPending = false;
   function refreshVisibleAccount() {
-    if (document.hidden || !load() || accountRefreshPending) return;
+    if (changingPassword || resetView || document.hidden || !load() || accountRefreshPending) return;
     accountRefreshPending = true;
     Promise.resolve(refresh()).finally(function () { accountRefreshPending = false; });
   }
@@ -229,5 +304,5 @@
     var e = q.get("error_description") || q.get("error");
     if (e) { OAUTH_ERROR = String(e).slice(0, 400); history.replaceState(null, "", location.pathname); }
   })();
-  (URL_ ? finishHash().then(finishLogin) : Promise.resolve()).catch(showErr).then(function () { setLang(lang); paintError(); });
+  (URL_ ? finishHash().then(finishLogin) : Promise.resolve()).catch(showErr).then(function () { changingPassword = false; setLang(lang); paintError(); });
 })();
