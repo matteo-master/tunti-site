@@ -1,13 +1,13 @@
 {
- "version": "1.9.61",
- "url": "https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Setup-1.9.61.exe",
- "size": 1697289675,
- "sha512": "Kw6vg89GWZ9IsSb5QhYz7s3gk6Qia2xQkREoA18UW8EJVNGdkEKz5geACUx8GUqNBbr1ObqMZLAZZeA0oTajSg==",
- "signature": "DZwu58a0OKX3jqV5ZA3ikZLXYFyz8IxC8VY09Xs6cMqV-l8sKcph0uWdKhXPu8nfOzAFA_xwo8NimYH8PegGBQ",
- "date": "2026-12-06T00:13:55.793Z",
+ "version": "1.9.62",
+ "url": "https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Setup-1.9.62.exe",
+ "size": 1697367873,
+ "sha512": "YBfTLzfKYNLddD1l0HrbjRtCPufd21UOKAit+zMnpoqqOWcflR8b4bArzjedQUMXG6Peun3ust2oDd6kJuTNKQ==",
+ "signature": "x1kj4MUoUsGa5sQq6PG-1QdXsQMnn8Vz3ORBrgPf6F4DFFzE_KSZIvucvDiY82Vcy_rx6sl-0p8eWHEybNokBg",
+ "date": "2026-12-14",
  "notes": {
-  "it": "Ricerca nelle impostazioni: trova rapidamente una voce e apre la scheda corretta.",
-  "en": "Search settings to quickly find an option and open its tab.",
-  "es": "Busca ajustes para encontrar una opcion y abrir su pestana."
+  "it": "Windows: STL CAD da misure sulla CPU, supporto Sculta installato separatamente, foto trascinabili e ripresa della chat dopo un limite GPU esterno.",
+  "en": "Windows: CPU-based CAD STL from measurements, optional separately installed Sculta, drag-and-drop photos, and chat recovery after an external GPU limit.",
+  "es": "Windows: CAD STL desde medidas con CPU, Sculta opcional instalado por separado, fotos mediante arrastre y recuperación del chat tras un límite externo de GPU."
  }
 }

@@ -683,16 +683,16 @@
     "Empieza ahora."
   ],
   "dl.sub": [
-    "Version 1.9.61 Beta. Install it, sign in with your account and pick a plan: the first 7 days are free.",
-    "Versión 1.9.61 Beta. Instálala, entra con tu cuenta y elige un plan: los primeros 7 días son gratis."
+    "Windows 1.9.62 Beta. Install it, sign in with your account and pick a plan: the first 7 days are free.",
+    "Windows 1.9.62 Beta. Instálala, entra con tu cuenta y elige un plan: los primeros 7 días son gratis."
   ],
   "dl.pc": [
     "Tunti for PC",
     "Tunti para PC"
   ],
   "dl.pcp": [
-    "Tunti-Setup-1.9.61.exe · Windows 10/11 · 1.70 GB (includes the offline backup engine)",
-    "Tunti-Setup-1.9.61.exe · Windows 10/11 · 1,70 GB (incluye el motor offline de reserva)"
+    "Tunti-Setup-1.9.62.exe · Windows 10/11 · 1.70 GB (includes the offline backup engine)",
+    "Tunti-Setup-1.9.62.exe · Windows 10/11 · 1,70 GB (incluye el motor offline de reserva)"
   ],
   "dl.pcb": [
     "Download for PC",
