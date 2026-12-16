@@ -1,8 +1,8 @@
-version: 1.9.61
+version: 1.9.63
 files:
-  - url: Tunti-Setup-1.9.61.exe
-    sha512: Kw6vg89GWZ9IsSb5QhYz7s3gk6Qia2xQkREoA18UW8EJVNGdkEKz5geACUx8GUqNBbr1ObqMZLAZZeA0oTajSg==
-    size: 1697289675
-path: Tunti-Setup-1.9.61.exe
-sha512: Kw6vg89GWZ9IsSb5QhYz7s3gk6Qia2xQkREoA18UW8EJVNGdkEKz5geACUx8GUqNBbr1ObqMZLAZZeA0oTajSg==
-releaseDate: '2026-12-06T00:13:55.793Z'
+  - url: https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Setup-1.9.63.exe
+    sha512: Ki8fsBE1hhBQ1GgU6qvILMt2hnZROqk8S4Ce2Huo5Y4DsZ1tTgTcH1u4r7kgMkdpyUHvRwdxBXf7+1kDRM+ugA==
+    size: 1723865122
+path: https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Setup-1.9.63.exe
+sha512: Ki8fsBE1hhBQ1GgU6qvILMt2hnZROqk8S4Ce2Huo5Y4DsZ1tTgTcH1u4r7kgMkdpyUHvRwdxBXf7+1kDRM+ugA==
+releaseDate: '2026-12-16T04:52:29.917Z'

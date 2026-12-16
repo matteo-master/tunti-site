@@ -683,17 +683,18 @@
     "Empieza ahora."
   ],
   "dl.sub": [
-    "Windows 1.9.62 Beta. Install it, sign in with your account and pick a plan: the first 7 days are free.",
-    "Windows 1.9.62 Beta. Instálala, entra con tu cuenta y elige un plan: los primeros 7 días son gratis."
+    "Windows 1.9.63 Beta. Install it, sign in with your account and pick a plan: the first 7 days are free.",
+    "Windows 1.9.63 Beta. Instálala, entra con tu cuenta y elige un plan: los primeros 7 días son gratis."
   ],
   "dl.pc": [
     "Tunti for PC",
     "Tunti para PC"
   ],
   "dl.pcp": [
-    "Tunti-Setup-1.9.62.exe · Windows 10/11 · 1.70 GB (includes the offline backup engine)",
-    "Tunti-Setup-1.9.62.exe · Windows 10/11 · 1,70 GB (incluye el motor offline de reserva)"
+    "Tunti-Setup-1.9.63.exe · Windows 10/11 · 1.72 GB (includes the offline backup engine)",
+    "Tunti-Setup-1.9.63.exe · Windows 10/11 · 1,72 GB (incluye el motor offline de reserva)"
   ],
+  "dl.winLimit": ["Live microphone conversations and image generation are not available in this Windows release. You can still attach and read images in chat.","En esta versión de Windows no están disponibles Live con micrófono ni la generación de imágenes. Puedes seguir adjuntando y leyendo imágenes en el chat."],
   "dl.pcb": [
     "Download for PC",
     "Descargar para PC"

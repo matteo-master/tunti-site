@@ -1,13 +1,13 @@
 {
- "version": "1.9.62",
- "url": "https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Setup-1.9.62.exe",
- "size": 1697367873,
- "sha512": "YBfTLzfKYNLddD1l0HrbjRtCPufd21UOKAit+zMnpoqqOWcflR8b4bArzjedQUMXG6Peun3ust2oDd6kJuTNKQ==",
- "signature": "x1kj4MUoUsGa5sQq6PG-1QdXsQMnn8Vz3ORBrgPf6F4DFFzE_KSZIvucvDiY82Vcy_rx6sl-0p8eWHEybNokBg",
- "date": "2026-12-14",
+ "version": "1.9.63",
+ "url": "https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Setup-1.9.63.exe",
+ "size": 1723865122,
+ "sha512": "Ki8fsBE1hhBQ1GgU6qvILMt2hnZROqk8S4Ce2Huo5Y4DsZ1tTgTcH1u4r7kgMkdpyUHvRwdxBXf7+1kDRM+ugA==",
+ "signature": "d7iSc8VYt0xoILLcxePZdZUusqoY7kHjNhEBmIugUQbwx0WNjEEH2nP0uSv7wloFb3VwS7RTqz452txxQyxBAA",
+ "date": "2026-12-16",
  "notes": {
-  "it": "Windows: STL CAD da misure sulla CPU, supporto Sculta installato separatamente, foto trascinabili e ripresa della chat dopo un limite GPU esterno.",
-  "en": "Windows: CPU-based CAD STL from measurements, optional separately installed Sculta, drag-and-drop photos, and chat recovery after an external GPU limit.",
-  "es": "Windows: CAD STL desde medidas con CPU, Sculta opcional instalado por separado, fotos mediante arrastre y recuperación del chat tras un límite externo de GPU."
+  "it": "Windows: migliora il richiamo del contesto nella stessa chat. Dopo Stop, Flash accetta subito un nuovo messaggio. Le descrizioni dei file STL indicano quando il modello è procedurale e semplificato. Puoi ancora allegare e leggere immagini in chat. Live con microfono e la generazione di immagini non sono disponibili in questa versione Windows.",
+  "es": "Windows: mejora la recuperación del contexto dentro del mismo chat. Después de pulsar Stop, Flash acepta enseguida el siguiente mensaje. Las descripciones de los STL indican cuándo el modelo es procedural y simplificado. Puedes seguir adjuntando y leyendo imágenes en el chat. Live con micrófono y la generación de imágenes no están disponibles en esta versión de Windows.",
+  "en": "Windows: better context recall within the same chat. After Stop, Flash accepts the next message right away. STL descriptions identify simplified procedural models. Image attachments and reading remain available in chat. Live microphone conversations and image generation are not available in this Windows release."
  }
 }
