@@ -283,8 +283,8 @@
     "«Hazme un juego de terror en un laberinto»"
   ],
   "u8.a": [
-    "It builds the maze with the monster, tests it and gives you the finished game.",
-    "Construye el laberinto con el monstruo, lo prueba y te da el juego terminado."
+    "It builds the maze with the monster and tests it in the Unreal editor.",
+    "Construye el laberinto con el monstruo y lo prueba en el editor de Unreal."
   ],
   "ue.k": [
     "Games in Unreal Engine",
@@ -299,8 +299,8 @@
     "Tunti lo construye en Unreal."
   ],
   "ue.sub": [
-    "Tunti uses Unreal Engine on your PC like a developer: it creates the project, downloads free models and materials, builds the levels, writes the logic, tests the game and prepares the finished version to share.",
-    "Tunti usa Unreal Engine en tu PC como un desarrollador: crea el proyecto, descarga modelos y materiales gratuitos, construye los niveles, escribe la lógica, prueba el juego y te prepara la versión terminada para compartir."
+    "Tunti uses Unreal Engine on your PC like a developer: it creates the project, downloads free models and materials, builds the levels, writes the logic and tests the game in the editor.",
+    "Tunti usa Unreal Engine en tu PC como un desarrollador: crea el proyecto, descarga modelos y materiales gratuitos, construye los niveles, escribe la lógica y prueba el juego en el editor."
   ],
   "ue1.t": [
     "Project",
@@ -335,20 +335,20 @@
     "Arranca el juego y comprueba que funciona, también en multijugador hasta 4 jugadores."
   ],
   "ue5.t": [
-    "Finished game",
-    "Juego terminado"
+    "Version to share",
+    "Versión para compartir"
   ],
   "ue5.p": [
-    "It makes the .exe that runs without Unreal and zips it, ready to send.",
-    "Crea el .exe que funciona sin Unreal y lo comprime en un zip listo para enviar."
+    "It can ask Unreal to build the game's .exe. This is an experimental feature: check the result before you share it.",
+    "Puede pedir a Unreal que cree el .exe del juego. Es una función experimental: comprueba el resultado antes de compartirlo."
   ],
   "ue.x1": [
     "<b>Mazes in one minute.</b> Backrooms, dungeon, hospital or spaceship: things to collect, a monster hunting you through the corridors, the exit and the rules to win or lose.",
     "<b>Laberintos en un minuto.</b> Backrooms, mazmorra, hospital o nave espacial: objetos que recoger, un monstruo que te busca por los pasillos, la salida y las reglas para ganar o perder."
   ],
   "ue.x2": [
-    "<b>It repairs projects.</b> It reads a project that doesn't work, lists the problems (things tilted, under the ground, no light, no start point) and fixes them, making a copy first.",
-    "<b>Repara los proyectos.</b> Lee un proyecto que no va, enumera los problemas (objetos torcidos, bajo tierra, sin luz, sin punto de inicio) y los arregla, haciendo antes una copia."
+    "<b>It checks projects.</b> It reads a project that doesn't work, lists the problems (things tilted, under the ground, no light, no start point) and tries to fix them, making a copy first.",
+    "<b>Revisa los proyectos.</b> Lee un proyecto que no va, enumera los problemas (objetos torcidos, bajo tierra, sin luz, sin punto de inicio) e intenta arreglarlos, haciendo antes una copia."
   ],
   "ue.x3": [
     "<b>Animated characters.</b> It finds animated characters and monsters on FAB, Epic's store, and imports them into the project after you download them with your account.",
@@ -395,16 +395,16 @@
     "Juegos en Unreal Engine"
   ],
   "c3.l": [
-    "<li>Real projects: first and third person, VR, top-down, vehicles</li><li>Free models, textures and skies for every scene</li><li>Levels built with editor scripts</li><li>Complete mazes with a monster that hunts you</li><li>Game tests, also in multiplayer</li><li>Finished game as .exe and zip to share</li>",
-    "<li>Proyectos de verdad: primera y tercera persona, VR, vista cenital, vehículos</li><li>Modelos, texturas y cielos gratuitos para cada escena</li><li>Niveles construidos con scripts del editor</li><li>Laberintos completos con un monstruo que te persigue</li><li>Prueba del juego, también en multijugador</li><li>Juego terminado en .exe y zip para compartir</li>"
+    "<li>Real projects: first and third person, VR, top-down, vehicles</li><li>Free models, textures and skies for every scene</li><li>Levels built with editor scripts</li><li>Complete mazes with a monster that hunts you</li><li>Game tests, also in multiplayer</li><li>Building the game's .exe (experimental feature)</li>",
+    "<li>Proyectos de verdad: primera y tercera persona, VR, vista cenital, vehículos</li><li>Modelos, texturas y cielos gratuitos para cada escena</li><li>Niveles construidos con scripts del editor</li><li>Laberintos completos con un monstruo que te persigue</li><li>Prueba del juego, también en multijugador</li><li>Creación del .exe del juego (función experimental)</li>"
   ],
   "c4.t": [
     "Images, video and 3D",
     "Imágenes, vídeo y 3D"
   ],
   "c4.l": [
-    "<li>Original images made with AI</li><li>Freely licensed photos found for you</li><li>Short video clips from a description <span class=\"pro\">Pro</span></li><li>3D model from a photo, ready to print <span class=\"pro\">Pro</span></li><li>STL files for 3D printing from a description</li><li>Images ready for social media</li>",
-    "<li>Imágenes originales creadas con IA</li><li>Fotos con licencia libre encontradas para ti</li><li>Clips de vídeo cortos a partir de una descripción <span class=\"pro\">Pro</span></li><li>Modelo 3D a partir de una foto, listo para imprimir <span class=\"pro\">Pro</span></li><li>Archivos STL para impresión 3D a partir de una descripción</li><li>Imágenes listas para redes sociales</li>"
+    "<li>Original images made with AI (not in this Windows version)</li><li>Freely licensed photos found for you</li><li>Short video clips from a description <span class=\"pro\">Pro</span></li><li>3D model from a photo, ready to print <span class=\"pro\">Pro</span></li><li>STL files for 3D printing from a description</li><li>Images ready for social media (not in this Windows version)</li>",
+    "<li>Imágenes originales creadas con IA (no en esta versión de Windows)</li><li>Fotos con licencia libre encontradas para ti</li><li>Clips de vídeo cortos a partir de una descripción <span class=\"pro\">Pro</span></li><li>Modelo 3D a partir de una foto, listo para imprimir <span class=\"pro\">Pro</span></li><li>Archivos STL para impresión 3D a partir de una descripción</li><li>Imágenes listas para redes sociales (no en esta versión de Windows)</li>"
   ],
   "c5.t": [
     "Voice and sound",
@@ -683,18 +683,18 @@
     "Empieza ahora."
   ],
   "dl.sub": [
-    "Windows 1.9.63 Beta. Install it, sign in with your account and pick a plan: the first 7 days are free.",
-    "Windows 1.9.63 Beta. Instálala, entra con tu cuenta y elige un plan: los primeros 7 días son gratis."
+    "Windows 1.9.64 Beta. Install it, sign in with your account and pick a plan: the first 7 days are free.",
+    "Windows 1.9.64 Beta. Instálala, entra con tu cuenta y elige un plan: los primeros 7 días son gratis."
   ],
   "dl.pc": [
     "Tunti for PC",
     "Tunti para PC"
   ],
   "dl.pcp": [
-    "Tunti-Setup-1.9.63.exe · Windows 10/11 · 1.72 GB (includes the offline backup engine)",
-    "Tunti-Setup-1.9.63.exe · Windows 10/11 · 1,72 GB (incluye el motor offline de reserva)"
+    "Tunti-Setup-1.9.64.exe · Windows 10/11 · 1.70 GB (includes the offline backup engine)",
+    "Tunti-Setup-1.9.64.exe · Windows 10/11 · 1,70 GB (incluye el motor offline de reserva)"
   ],
-  "dl.winLimit": ["Live microphone conversations and image generation are not available in this Windows release. You can still attach and read images in chat.","En esta versión de Windows no están disponibles Live con micrófono ni la generación de imágenes. Puedes seguir adjuntando y leyendo imágenes en el chat."],
+  "dl.winLimit": ["Image generation is not available in this Windows release. You can still attach and read images in chat.","En esta versión de Windows no está disponible la generación de imágenes. Puedes seguir adjuntando y leyendo imágenes en el chat."],
   "dl.pcb": [
     "Download for PC",
     "Descargar para PC"

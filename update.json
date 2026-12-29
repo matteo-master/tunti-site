@@ -1,13 +1,13 @@
 {
- "version": "1.9.63",
- "url": "https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Setup-1.9.63.exe",
- "size": 1723865122,
- "sha512": "Ki8fsBE1hhBQ1GgU6qvILMt2hnZROqk8S4Ce2Huo5Y4DsZ1tTgTcH1u4r7kgMkdpyUHvRwdxBXf7+1kDRM+ugA==",
- "signature": "d7iSc8VYt0xoILLcxePZdZUusqoY7kHjNhEBmIugUQbwx0WNjEEH2nP0uSv7wloFb3VwS7RTqz452txxQyxBAA",
- "date": "2026-12-16",
+ "version": "1.9.64",
+ "url": "https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Setup-1.9.64.exe",
+ "size": 1697415555,
+ "sha512": "dgZJ+91T13onbOYNOIRXX9tGz4tqjB7opTLhSqIXCjBjHeAODg7q7KTYrpoJEdKeq5fXlz/rZ4H2idDEEehINA==",
+ "signature": "Vhf_OFTp_3Z6yTol6fIVCWwMHO9LK7ES2TZ3QeEhAShud3kwhEKCtMY40jkfNgRURiQ5dhF9tQ5YW9b07rFTAQ",
+ "date": "2026-12-29",
  "notes": {
-  "it": "Windows: migliora il richiamo del contesto nella stessa chat. Dopo Stop, Flash accetta subito un nuovo messaggio. Le descrizioni dei file STL indicano quando il modello è procedurale e semplificato. Puoi ancora allegare e leggere immagini in chat. Live con microfono e la generazione di immagini non sono disponibili in questa versione Windows.",
-  "es": "Windows: mejora la recuperación del contexto dentro del mismo chat. Después de pulsar Stop, Flash acepta enseguida el siguiente mensaje. Las descripciones de los STL indican cuándo el modelo es procedural y simplificado. Puedes seguir adjuntando y leyendo imágenes en el chat. Live con micrófono y la generación de imágenes no están disponibles en esta versión de Windows.",
-  "en": "Windows: better context recall within the same chat. After Stop, Flash accepts the next message right away. STL descriptions identify simplified procedural models. Image attachments and reading remain available in chat. Live microphone conversations and image generation are not available in this Windows release."
+  "it": "Novità: Tunti Dive, la barra in alto con cui Tunti usa il computer insieme a te, con Stop sempre visibile e indicazioni disegnate sullo schermo. Torna Tunti Vivo: parli a voce e Tunti ti risponde a voce. Il microfono e il controllo del PC si autorizzano una volta sola. Le chat lunghe si aprono subito e usano molta meno memoria. Molti strumenti che aspettano altri programmi non bloccano più la finestra. Corretta la lettura di Wikipedia. Chi ha un piano attivo e non apre Tunti da qualche giorno non vede più la richiesta di scegliere il piano. Stop ferma subito il lavoro e tiene il testo già scritto, e Tunti non riprende più da solo la richiesta interrotta. Se cambi finestra mentre scrive o disegna, Tunti si ferma.",
+  "es": "Novedades: Tunti Dive, la barra superior con la que Tunti usa el ordenador contigo, con Stop siempre visible e indicaciones dibujadas en la pantalla. Vuelve Tunti Vivo: hablas y Tunti te responde en voz alta. El micrófono y el control del PC se autorizan una sola vez. Los chats largos se abren enseguida y usan mucha menos memoria. La mayoría de las herramientas que esperan a otros programas ya no bloquean la ventana. Corregida la lectura de Wikipedia. Quien tiene un plan activo y lleva unos días sin abrir Tunti ya no ve la petición de elegir un plan. Stop detiene el trabajo enseguida y conserva el texto ya escrito, y Tunti ya no retoma por su cuenta la petición interrumpida. Si cambias de ventana mientras escribe o dibuja, Tunti se detiene.",
+  "en": "New: Tunti Dive, the bar at the top that lets Tunti use the computer with you, with Stop always in view and pointers drawn on the screen. Tunti Vivo is back: you talk and Tunti answers aloud. The microphone and computer control can be allowed just once. Long chats open at once and use much less memory. Most tools that wait for other programs no longer freeze the window. Reading Wikipedia works again. People with an active plan who have not opened Tunti for some days are no longer asked to choose a plan. Stop ends the work at once and keeps the text already written, and Tunti no longer picks the interrupted request up again by itself. If you switch windows while it types or draws, Tunti stops."
  }
 }
