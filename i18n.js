@@ -695,7 +695,7 @@
     "Tunti-Setup-2.0.0.exe · Windows 10/11 · 1.88 GB (includes the offline backup engine)",
     "Tunti-Setup-2.0.0.exe · Windows 10/11 · 1,88 GB (incluye el motor offline de reserva)"
   ],
-  "dl.winLimit": ["Tunti also creates images, free and online: about one every 45 seconds, and it can take longer at busy times.","Tunti también crea imágenes, gratis y en línea: más o menos una cada 45 segundos, y en momentos de mucho tráfico puede tardar más."],
+  "dl.winLimit": ["Tunti also creates images, free and online, one at a time: sometimes you have to wait, usually up to 45 seconds between one image and the next. A small pollinations.ai mark may appear.","Tunti también crea imágenes, gratis y en línea, de una en una: a veces hay que esperar, normalmente hasta 45 segundos entre una imagen y otra. Puede aparecer una pequeña marca de pollinations.ai."],
   "dl.pcb": [
     "Download for PC",
     "Descargar para PC"
