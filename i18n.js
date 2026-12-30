@@ -695,7 +695,7 @@
     "Tunti-Setup-2.0.0.exe · Windows 10/11 · 1.88 GB (includes the offline backup engine)",
     "Tunti-Setup-2.0.0.exe · Windows 10/11 · 1,88 GB (incluye el motor offline de reserva)"
   ],
-  "dl.winLimit": ["Image generation is not available in this Windows release. You can still attach and read images in chat.","En esta versión de Windows no está disponible la generación de imágenes. Puedes seguir adjuntando y leyendo imágenes en el chat."],
+  "dl.winLimit": ["Tunti also creates images, free and online: about one every 45 seconds, and it can take longer at busy times.","Tunti también crea imágenes, gratis y en línea: más o menos una cada 45 segundos, y en momentos de mucho tráfico puede tardar más."],
   "dl.pcb": [
     "Download for PC",
     "Descargar para PC"
