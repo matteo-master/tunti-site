@@ -9,6 +9,7 @@ main() {
 set -eu
 SITE="${TUNTI_SITE:-https://tunti.eu}"
 BASE="$HOME/.local/share/tunti"; DATA="$HOME/.tunti"; BIN="$HOME/.local/bin"
+[ -n "${XDG_RUNTIME_DIR:-}" ] || [ ! -d "/run/user/$(id -u)/systemd" ] || export XDG_RUNTIME_DIR="/run/user/$(id -u)" # (from cron or "su" systemd is there but not named)
 L="${TUNTI_LANG:-}"; [ -n "$L" ] || L="$(printf %.2s "${LC_ALL:-${LANG:-}}")"
 [ "$(uname -s)" = Darwin ] && [ -z "${TUNTI_LANG:-}" ] && L="$(defaults read -g AppleLocale 2>/dev/null | cut -c1-2 || true)"
 case "$L" in it|es) ;; *) L=en ;; esac
@@ -59,14 +60,17 @@ TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT; trap 'exit 130' INT TERM
 
 # ---- 3. a Raspberry Pi can also be a Tunti Brain: voice, microphone, speaker and camera
 if [ -n "$(p brain_url)" ] && have apt-get; then
-  A="${TUNTI_BRAIN:-}"
+  A="${TUNTI_BRAIN:-}"; [ -f "$HOME/.config/systemd/user/tunti-core.service" ] && A=1 # (already a Brain: it is an update)
   if [ -z "$A" ] && [ -r /dev/tty ] && (: </dev/tty) 2>/dev/null; then
     printf '\n  '; t "Questo Raspberry può diventare un Tunti Brain, con voce, microfono, cassa e camera (circa 2 GB, chiede la password una volta). Installo quello completo? (s/n)" "This Raspberry can become a Tunti Brain, with voice, microphone, speaker and camera (about 2 GB, asks the password once). Install the complete one? (y/n)" "Esta Raspberry puede ser un Tunti Brain, con voz, micrófono, altavoz y cámara (unos 2 GB, pide la contraseña una vez). ¿Instalo el completo? (s/n)"
     printf '  > '; read -r A </dev/tty || A=n
   fi
   case "$A" in s|S|y|Y|1)
     fetch "$(p brain_url)" "$TMP/brain.tar.gz" "$(p brain_sha256)"; tar -xzf "$TMP/brain.tar.gz" -C "$TMP"
-    TUNTI_LANG="$L" bash "$TMP/tunti-raspberry/install.sh" </dev/tty; mkdir -p "$BIN"; ln -sf "$HOME/tunti-core/bin/tunti" "$BIN/tunti"
+    [ -x "$BASE/app/bin/tunti" ] && "$BASE/app/bin/tunti" ferma >/dev/null 2>&1 || true
+    TUNTI_LANG="$L" bash "$TMP/tunti-raspberry/install.sh" </dev/tty
+    [ -x "$BASE/app/bin/tunti" ] && "$BASE/app/bin/tunti" disinstalla >/dev/null 2>&1 || true # (the simple Tunti gives its place to the Brain; the data in ~/.tunti stay)
+    mkdir -p "$BIN"; ln -sf "$HOME/tunti-core/bin/tunti" "$BIN/tunti"
     "$BIN/tunti" collega </dev/tty || true; return ;;
   esac
 fi
@@ -94,6 +98,10 @@ fetch "$(p url)" "$TMP/tunti.tar.gz" "$(p sha256)"; tar -xzf "$TMP/tunti.tar.gz"
 if [ "${NEWNODE:-0}" = 1 ]; then rm -rf "$BASE/node"; mv "$BASE/node.new" "$BASE/node"; fi
 [ -n "$NODE" ] && "$NODE" -v >/dev/null 2>&1 || die "Node.js non disponibile." "Node.js is not available." "Node.js no está disponible."
 rm -rf "$BASE/app.old" "$BASE/app.new"; mv "$TMP/tunti" "$BASE/app.new"; [ -d "$BASE/app" ] && mv "$BASE/app" "$BASE/app.old"; mv "$BASE/app.new" "$BASE/app"
+# the old one must be gone before the new one starts, however it had been started: otherwise it keeps the door and stays there
+for q in $({ ps -axww -o pid=,args= 2>/dev/null || ps -o pid,args; } | F="$BASE/app/core/src/headless.mjs" awk 'index($0, ENVIRON["F"]) { print $1 }'); do
+  i=0; while kill -0 "$q" 2>/dev/null && [ $i -lt 12 ]; do case $i in 0) kill "$q" 2>/dev/null || true ;; 8) kill -9 "$q" 2>/dev/null || true ;; esac; sleep 1; i=$((i+1)); done
+done
 [ "$OS" = android ] && [ -n "${PREFIX:-}" ] && ln -sf "$BASE/app/bin/tunti" "$PREFIX/bin/tunti"
 ln -sf "$BASE/app/bin/tunti" "$BIN/tunti"
 for f in "$HOME/.profile" "$HOME/.bashrc" "$HOME/.zshrc"; do
@@ -135,7 +143,7 @@ elif [ "$OS" = android ]; then
 elif have crontab; then
   { crontab -l 2>/dev/null | grep -v '# tunti$' || true; echo "@reboot \"$BASE/app/bin/tunti\" avvia # tunti"; } | crontab - 2>/dev/null || true
 fi
-export TUNTI_LANG="$L"; if have setsid; then setsid "$BIN/tunti" avvia; else "$BIN/tunti" avvia; fi # (its own session: Ctrl+C while waiting for the account does not stop Tunti)
+export TUNTI_LANG="$L"; if have setsid; then setsid "$BIN/tunti" avvia; else "$BIN/tunti" avvia; fi || true # (its own session: Ctrl+C while waiting for the account does not stop Tunti)
 PORT="$(sed -n 's/.*"port": *\([0-9]*\).*/\1/p' "$DATA/settings.json" 2>/dev/null | head -1)"; PORT="${TUNTI_PORT:-${PORT:-20300}}"
 i=0; until get "http://127.0.0.1:$PORT/api/health" >/dev/null 2>&1; do
   i=$((i+1)); if [ $i -ge 45 ]; then

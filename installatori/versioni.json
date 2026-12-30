@@ -2,8 +2,8 @@
  "universal": {
   "version": "2.0.0",
   "url": "https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Universal-2.0.0.tar.gz",
-  "sha256": "9b73f6c0384f1aa71cc407a7f55307b0727b4ca938d18486389b77348e0241d7",
-  "size": 8321236
+  "sha256": "227fc382e578df3ad5c1b15609e7984726bf99a41fdcd6c9be21cc688b59fb85",
+  "size": 42458213
  },
  "node": {
   "version": "v22.24.0",
@@ -65,7 +65,7 @@
  "raspberry": {
   "version": "2.0.0",
   "url": "https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Raspberry-2.0.0.tar.gz",
-  "sha256": "fefb7dba616f23995d8a9f4eb0c62300157d222b39386162d7126d2b0b0f36a1",
-  "size": 8397533
+  "sha256": "97f7bfe34a329f87c8ab1f2040fd50fdafee4b1480c16933c2e5d153cf9caf64",
+  "size": 42537410
  }
 }
