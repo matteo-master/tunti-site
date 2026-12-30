@@ -684,16 +684,16 @@
     "Empieza ahora."
   ],
   "dl.sub": [
-    "Windows 1.9.66. Install it, sign in with your account and pick a plan: the first 7 days are free.",
-    "Windows 1.9.66. Instálala, entra con tu cuenta y elige un plan: los primeros 7 días son gratis."
+    "Tunti 2.0 for Windows. Install it, sign in with your account and pick a plan: the first 7 days are free.",
+    "Tunti 2.0 para Windows. Instálala, entra con tu cuenta y elige un plan: los primeros 7 días son gratis."
   ],
   "dl.pc": [
     "Tunti for PC",
     "Tunti para PC"
   ],
   "dl.pcp": [
-    "Tunti-Setup-1.9.66.exe · Windows 10/11 · 1.88 GB (includes the offline backup engine)",
-    "Tunti-Setup-1.9.66.exe · Windows 10/11 · 1,88 GB (incluye el motor offline de reserva)"
+    "Tunti-Setup-2.0.0.exe · Windows 10/11 · 1.88 GB (includes the offline backup engine)",
+    "Tunti-Setup-2.0.0.exe · Windows 10/11 · 1,88 GB (incluye el motor offline de reserva)"
   ],
   "dl.winLimit": ["Image generation is not available in this Windows release. You can still attach and read images in chat.","En esta versión de Windows no está disponible la generación de imágenes. Puedes seguir adjuntando y leyendo imágenes en el chat."],
   "dl.pcb": [
