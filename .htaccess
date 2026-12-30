@@ -19,6 +19,11 @@ RewriteCond %{HTTPS} off
 RewriteCond %{HTTP:X-Forwarded-Proto} !https
 RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
+# 1c) one-command install (curl -fsSL https://tunti.eu/install | sh), its page and the page that links a device to the account
+RewriteRule ^install/?$ install.php [L]
+RewriteRule ^(installa|collega)/$ /$1 [L,R=302]
+RewriteRule ^(installa|collega)$ $1.html [L]
+
 # 2) security headers
 <IfModule mod_headers.c>
   Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"

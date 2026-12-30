@@ -1,0 +1,174 @@
+#!/bin/sh
+# Tunti (VOLTALUNA) - installs Tunti on this device: Mac, Linux, Raspberry Pi, Android with Termux.
+#   curl -fsSL https://tunti.eu/install | sh
+# What it does: looks at the machine, asks tunti.eu which Tunti fits it, downloads it and checks its fingerprint (SHA-256),
+# installs it in your home folder (no administrator password), starts it by itself at every login, connects it to your account.
+# To remove it: tunti disinstalla
+# Everything is inside main(), called on the last line: a download cut halfway runs nothing.
+main() {
+set -eu
+SITE="${TUNTI_SITE:-https://tunti.eu}"
+BASE="$HOME/.local/share/tunti"; DATA="$HOME/.tunti"; BIN="$HOME/.local/bin"
+L="${TUNTI_LANG:-}"; [ -n "$L" ] || L="$(printf %.2s "${LC_ALL:-${LANG:-}}")"
+[ "$(uname -s)" = Darwin ] && [ -z "${TUNTI_LANG:-}" ] && L="$(defaults read -g AppleLocale 2>/dev/null | cut -c1-2 || true)"
+case "$L" in it|es) ;; *) L=en ;; esac
+t() { case "$L" in it) printf '%s\n' "$1" ;; es) printf '%s\n' "$3" ;; *) printf '%s\n' "$2" ;; esac; }
+die() { printf '\n✗ ' >&2; t "$@" >&2; exit 1; }
+have() { command -v "$1" >/dev/null 2>&1; }
+get() { if have curl; then curl -fsSL --retry 3 --connect-timeout 20 "$1"; else wget -qO- "$1"; fi; }
+getf() { if have curl; then if [ -t 2 ]; then curl -fL --retry 3 --connect-timeout 20 --progress-bar -o "$2" "$1"; else curl -fsSL --retry 3 --connect-timeout 20 -o "$2" "$1"; fi; else wget -qO "$2" "$1"; fi; }
+sum() { if have sha256sum; then sha256sum "$1"; elif have shasum; then shasum -a 256 "$1"; else openssl dgst -sha256 -r "$1"; fi | cut -c1-64; }
+fetch() { # address, file, expected fingerprint
+  getf "$1" "$2" || die "Download non riuscito: $1" "Download failed: $1" "Descarga fallida: $1"
+  [ -n "$3" ] && [ "$(sum "$2")" = "$3" ] || { rm -f "$2"; die "Il file scaricato non è quello pubblicato da Tunti (impronta diversa). Non installo niente: riprova." "The downloaded file is not the one Tunti published (different fingerprint). Nothing was installed: try again." "El archivo descargado no es el que publicó Tunti (huella distinta). No instalo nada: inténtalo otra vez."; }
+}
+
+# ---- 1. which machine is this?
+OS="$(uname -s)"; ARCH="$(uname -m)"; MODEL=""; RAM=0; LIBC=glibc; OLD=0
+case "$OS" in
+  Darwin) OS=darwin; RAM=$(( $(sysctl -n hw.memsize) / 1048576 )); MODEL="$(sysctl -n hw.model)"; [ "$(sysctl -n hw.optional.arm64 2>/dev/null || echo 0)" = 1 ] && ARCH=arm64
+    [ "$(sw_vers -productVersion | cut -d. -f1)" -ge 12 ] || [ "$(sw_vers -productVersion | cut -d. -f1)" = 11 ] || die "Serve macOS 11 o più recente." "macOS 11 or later is needed." "Hace falta macOS 11 o posterior." ;;
+  Linux)
+    RAM=$(( $(sed -n 's/^MemTotal: *\([0-9]*\).*/\1/p' /proc/meminfo) / 1024 ))
+    if [ -n "${TERMUX_VERSION:-}" ] || [ -d /data/data/com.termux ]; then OS=android; MODEL="$(getprop ro.product.model 2>/dev/null || true)"
+    else
+      OS=linux
+      if [ -r /proc/device-tree/model ]; then MODEL="$(tr -d '\000' </proc/device-tree/model)"; elif [ -r /sys/class/dmi/id/product_name ]; then MODEL="$(cat /sys/class/dmi/id/product_name)"; fi
+      # a 64-bit kernel with 32-bit programs (older Raspberry systems) needs the 32-bit version
+      [ "$(getconf LONG_BIT 2>/dev/null || echo 64)" = 32 ] && [ "$ARCH" = aarch64 ] && ARCH=armv7l
+      if (ldd --version 2>&1 || true) | grep -qi musl || ls /lib/ld-musl-* >/dev/null 2>&1; then LIBC=musl
+      else G="$(getconf GNU_LIBC_VERSION 2>/dev/null | sed 's/.* 2\.//; s/[^0-9].*//')"; [ -n "$G" ] && [ "$G" -lt 28 ] && OLD=1; fi
+    fi ;;
+  MINGW*|MSYS*|CYGWIN*) die "Su Windows apri PowerShell e scrivi: irm $SITE/install | iex" "On Windows open PowerShell and type: irm $SITE/install | iex" "En Windows abre PowerShell y escribe: irm $SITE/install | iex" ;;
+  *) die "Questo sistema ($OS) non è ancora supportato." "This system ($OS) is not supported yet." "Este sistema ($OS) todavía no es compatible." ;;
+esac
+[ "$OS" = android ] || [ "$(id -u)" != 0 ] || [ "${TUNTI_ROOT:-}" = 1 ] || [ -f /.dockerenv ] || die "Lancialo con il tuo utente, senza sudo." "Run it as your own user, without sudo." "Ejecútalo con tu usuario, sin sudo."
+have curl || have wget || die "Serve curl o wget." "curl or wget is needed." "Hace falta curl o wget."
+printf '\n  Tunti\n  '; t "Dispositivo: ${MODEL:-$OS} · $OS $ARCH · $RAM MB di RAM" "Device: ${MODEL:-$OS} · $OS $ARCH · $RAM MB of RAM" "Dispositivo: ${MODEL:-$OS} · $OS $ARCH · $RAM MB de RAM"
+
+# ---- 2. the site chooses the version
+M="$(printf %s "$MODEL" | tr -c 'A-Za-z0-9.' '+' | cut -c1-80)"
+PLAN="$(get "$SITE/install?plan=1&os=$OS&arch=$ARCH&ram=$RAM&libc=$LIBC&old=$OLD&model=$M")" || die "tunti.eu non risponde: controlla la connessione." "tunti.eu does not answer: check the connection." "tunti.eu no responde: comprueba la conexión."
+p() { printf '%s\n' "$PLAN" | sed -n "s/^$1=//p" | head -1; }
+case "$(p profile)" in
+  pc) ;;
+  face) face ; return ;;
+  *) die "La versione per questo dispositivo non è ancora pronta." "The version for this device is not ready yet." "La versión para este dispositivo todavía no está lista." ;;
+esac
+TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT; trap 'exit 130' INT TERM
+
+# ---- 3. a Raspberry Pi can also be a Tunti Brain: voice, microphone, speaker and camera
+if [ -n "$(p brain_url)" ] && have apt-get; then
+  A="${TUNTI_BRAIN:-}"
+  if [ -z "$A" ] && [ -r /dev/tty ] && (: </dev/tty) 2>/dev/null; then
+    printf '\n  '; t "Questo Raspberry può diventare un Tunti Brain, con voce, microfono, cassa e camera (circa 2 GB, chiede la password una volta). Installo quello completo? (s/n)" "This Raspberry can become a Tunti Brain, with voice, microphone, speaker and camera (about 2 GB, asks the password once). Install the complete one? (y/n)" "Esta Raspberry puede ser un Tunti Brain, con voz, micrófono, altavoz y cámara (unos 2 GB, pide la contraseña una vez). ¿Instalo el completo? (s/n)"
+    printf '  > '; read -r A </dev/tty || A=n
+  fi
+  case "$A" in s|S|y|Y|1)
+    fetch "$(p brain_url)" "$TMP/brain.tar.gz" "$(p brain_sha256)"; tar -xzf "$TMP/brain.tar.gz" -C "$TMP"
+    TUNTI_LANG="$L" bash "$TMP/tunti-raspberry/install.sh" </dev/tty; mkdir -p "$BIN"; ln -sf "$HOME/tunti-core/bin/tunti" "$BIN/tunti"
+    "$BIN/tunti" collega </dev/tty || true; return ;;
+  esac
+fi
+
+# ---- 4. the engine that runs Tunti (Node.js), only for Tunti
+mkdir -p "$BASE" "$DATA" "$BIN"; chmod 700 "$DATA"
+FREE="$(df -Pk "$BASE" | awk 'NR==2{print int($4/1024)}')"; [ "${FREE:-9999}" -ge 400 ] || die "Servono 400 MB liberi, qui ce ne sono $FREE." "400 MB of free space are needed, here there are $FREE." "Hacen falta 400 MB libres, aquí hay $FREE."
+if [ "$(p node)" = pkg ]; then
+  have node || { t "  Installo Node.js..." "  Installing Node.js..." "  Instalo Node.js..."; pkg install -y nodejs-lts >/dev/null 2>&1 || true; }
+  NODE="$(command -v node || true)"
+else
+  NODE="$BASE/node/bin/node"
+  if [ "$("$NODE" -v 2>/dev/null || true)" != "$(p node_version)" ]; then
+    t "  1/3 Motore..." "  1/3 Engine..." "  1/3 Motor..."
+    fetch "$(p node)" "$TMP/node.tar.gz" "$(p node_sha256)"; mkdir "$TMP/node"; tar -xzf "$TMP/node.tar.gz" -C "$TMP/node" --strip-components=1
+    rm -rf "$TMP/node/include" "$TMP/node/share"; rm -rf "$BASE/node.new"; mv "$TMP/node" "$BASE/node.new"; NEWNODE=1
+    if [ "$LIBC" = musl ] && ! "$BASE/node.new/bin/node" -v >/dev/null 2>&1; then die "Manca una libreria: come amministratore scrivi «apk add libstdc++», poi riprova." "A library is missing: as administrator type “apk add libstdc++”, then try again." "Falta una biblioteca: como administrador escribe «apk add libstdc++» y vuelve a intentarlo."; fi
+    "$BASE/node.new/bin/node" -v >/dev/null 2>&1 || die "Il motore non parte su questo sistema ($OS $ARCH)." "The engine does not start on this system ($OS $ARCH)." "El motor no arranca en este sistema ($OS $ARCH)."
+  fi
+fi
+# ---- 5. Tunti itself: unpacked aside, checked, then swapped in (the previous version comes back if the new one does not start)
+t "  2/3 Tunti $(p version)..." "  2/3 Tunti $(p version)..." "  2/3 Tunti $(p version)..."
+fetch "$(p url)" "$TMP/tunti.tar.gz" "$(p sha256)"; tar -xzf "$TMP/tunti.tar.gz" -C "$TMP"; [ -f "$TMP/tunti/core/src/headless.mjs" ] || die "Pacchetto incompleto." "Incomplete package." "Paquete incompleto."
+[ -x "$BASE/app/bin/tunti" ] && "$BASE/app/bin/tunti" ferma >/dev/null 2>&1 || true
+if [ "${NEWNODE:-0}" = 1 ]; then rm -rf "$BASE/node"; mv "$BASE/node.new" "$BASE/node"; fi
+[ -n "$NODE" ] && "$NODE" -v >/dev/null 2>&1 || die "Node.js non disponibile." "Node.js is not available." "Node.js no está disponible."
+rm -rf "$BASE/app.old" "$BASE/app.new"; mv "$TMP/tunti" "$BASE/app.new"; [ -d "$BASE/app" ] && mv "$BASE/app" "$BASE/app.old"; mv "$BASE/app.new" "$BASE/app"
+[ "$OS" = android ] && [ -n "${PREFIX:-}" ] && ln -sf "$BASE/app/bin/tunti" "$PREFIX/bin/tunti"
+ln -sf "$BASE/app/bin/tunti" "$BIN/tunti"
+for f in "$HOME/.profile" "$HOME/.bashrc" "$HOME/.zshrc"; do
+  [ "$f" = "$HOME/.zshrc" ] && [ "$OS" != darwin ] && [ ! -f "$f" ] && continue; [ "$f" = "$HOME/.bashrc" ] && [ ! -f "$f" ] && continue
+  grep -q '# tunti$' "$f" 2>/dev/null || printf '\ncase ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) export PATH="$HOME/.local/bin:$PATH" ;; esac # tunti\n' >>"$f"
+done
+
+# ---- 6. it starts by itself at every login
+t "  3/3 Avvio..." "  3/3 Starting..." "  3/3 Arranque..."
+if [ "$OS" = darwin ]; then
+  mkdir -p "$HOME/Library/LaunchAgents" "$DATA/logs"
+  cat >"$HOME/Library/LaunchAgents/eu.tunti.agent.plist" <<EOF
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict><key>Label</key><string>eu.tunti.agent</string>
+<key>ProgramArguments</key><array><string>$BASE/app/bin/tunti</string><string>servizio</string></array>
+<key>EnvironmentVariables</key><dict><key>TUNTI_LANG</key><string>$L</string><key>TUNTI_SERVICE</key><string>1</string><key>PATH</key><string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string></dict>
+<key>RunAtLoad</key><true/><key>KeepAlive</key><true/><key>ThrottleInterval</key><integer>10</integer>
+<key>StandardOutPath</key><string>$DATA/logs/service.log</string><key>StandardErrorPath</key><string>$DATA/logs/service.log</string></dict></plist>
+EOF
+elif [ "$OS" = linux ] && have systemctl && systemctl --user show-environment >/dev/null 2>&1; then
+  mkdir -p "$HOME/.config/systemd/user"
+  cat >"$HOME/.config/systemd/user/tunti.service" <<EOF
+[Unit]
+Description=Tunti
+StartLimitIntervalSec=0
+[Service]
+Environment=TUNTI_LANG=$L TUNTI_SERVICE=1
+ExecStart="$BASE/app/bin/tunti" servizio
+Restart=always
+RestartSec=5
+[Install]
+WantedBy=default.target
+EOF
+  systemctl --user daemon-reload; systemctl --user enable tunti.service >/dev/null 2>&1 || true
+  loginctl enable-linger >/dev/null 2>&1 || true
+elif [ "$OS" = android ]; then
+  mkdir -p "$HOME/.termux/boot"; printf '#!/data/data/com.termux/files/usr/bin/sh\ntermux-wake-lock\ntunti avvia\n' >"$HOME/.termux/boot/tunti"; chmod 700 "$HOME/.termux/boot/tunti"
+elif have crontab; then
+  { crontab -l 2>/dev/null | grep -v '# tunti$' || true; echo "@reboot \"$BASE/app/bin/tunti\" avvia # tunti"; } | crontab - 2>/dev/null || true
+fi
+export TUNTI_LANG="$L"; "$BIN/tunti" avvia
+PORT="$(sed -n 's/.*"port": *\([0-9]*\).*/\1/p' "$DATA/settings.json" 2>/dev/null | head -1)"; PORT="${TUNTI_PORT:-${PORT:-20300}}"
+i=0; until get "http://127.0.0.1:$PORT/api/health" >/dev/null 2>&1; do
+  i=$((i+1)); if [ $i -ge 45 ]; then
+    "$BIN/tunti" ferma >/dev/null 2>&1 || true
+    if [ -d "$BASE/app.old" ]; then rm -rf "$BASE/app"; mv "$BASE/app.old" "$BASE/app"; "$BIN/tunti" avvia; die "La versione nuova non è partita: ho rimesso quella di prima." "The new version did not start: the previous one is back." "La versión nueva no arrancó: he vuelto a poner la anterior."; fi
+    tail -n 5 "$DATA/logs/service.log" 2>/dev/null || true; die "Tunti non è partito. Le ultime righe del registro sono qui sopra." "Tunti did not start. The last lines of its log are above." "Tunti no arrancó. Arriba están las últimas líneas del registro."
+  fi; sleep 1; done
+rm -rf "$BASE/app.old"
+printf '\n✓ '; t "Tunti $(p version) è installato." "Tunti $(p version) is installed." "Tunti $(p version) está instalado."
+"$BIN/tunti" strumenti | sed 's/^/  /'
+
+# ---- 7. the licence: always the account of the person
+"$BIN/tunti" collega || true
+echo; "$BIN/tunti" stato | sed 's/^/  /'
+printf '\n  '; t "Comandi: tunti stato · tunti apri · tunti aggiorna · tunti disinstalla (se il comando non si trova, riapri il terminale)" "Commands: tunti status · tunti open · tunti update · tunti uninstall (if the command is not found, reopen the terminal)" "Comandos: tunti estado · tunti abre · tunti actualiza · tunti desinstala (si no encuentra el comando, vuelve a abrir el terminal)"
+}
+
+# a machine too small for a whole Tunti becomes a screen of the Tunti that runs elsewhere at home (its licence is there)
+face() {
+  printf '\n  '; t "Questo dispositivo è troppo piccolo per un Tunti completo: diventa un Tunti Face, lo schermo del Tunti che hai su un altro dispositivo di casa." "This device is too small for a whole Tunti: it becomes a Tunti Face, the screen of the Tunti you have on another device at home." "Este dispositivo es demasiado pequeño para un Tunti completo: será un Tunti Face, la pantalla del Tunti que tienes en otro dispositivo de casa."
+  U="${TUNTI_LINK:-}"
+  if [ -z "$U" ] && [ -r /dev/tty ] && (: </dev/tty) 2>/dev/null; then printf '  '; t "Sull'altro dispositivo scrivi «tunti stato» e copia qui l'indirizzo «Dal telefono» (http://...):" "On the other device type “tunti status” and copy here the “From your phone” address (http://...):" "En el otro dispositivo escribe «tunti estado» y copia aquí la dirección «Desde el móvil» (http://...):"; printf '  > '; read -r U </dev/tty || U=""; fi
+  case "$U" in http://*[!A-Za-z0-9.:/?=_-]*|https://*[!A-Za-z0-9.:/?=_-]*|"") die "Indirizzo mancante o non valido." "Missing or invalid address." "Dirección ausente o no válida." ;; http://*|https://*) ;; *) die "Indirizzo mancante o non valido." "Missing or invalid address." "Dirección ausente o no válida." ;; esac
+  get "$(printf %s "$U" | sed 's#^\(https*://[^/?]*\).*#\1#')/api/health" 2>/dev/null | grep -q '"app":"Tunti"' || die "A quell'indirizzo non risponde nessun Tunti: controlla che sia acceso e sulla stessa rete." "No Tunti answers at that address: check that it is on and on the same network." "Ningún Tunti responde en esa dirección: comprueba que esté encendido y en la misma red."
+  mkdir -p "$BIN"
+  cat >"$BIN/tunti-face" <<EOF
+#!/bin/sh
+U="$U"
+for b in chromium chromium-browser google-chrome; do command -v \$b >/dev/null 2>&1 && exec \$b --kiosk --app="\$U"; done
+command -v firefox >/dev/null 2>&1 && exec firefox --kiosk "\$U"
+for b in xdg-open open termux-open-url; do command -v \$b >/dev/null 2>&1 && exec \$b "\$U"; done
+echo "\$U"
+EOF
+  chmod 700 "$BIN/tunti-face"; printf '\n✓ '; t "Tunti Face è pronto. Aprilo con: tunti-face  (oppure ~/.local/bin/tunti-face)" "Tunti Face is ready. Open it with: tunti-face  (or ~/.local/bin/tunti-face)" "Tunti Face está listo. Ábrelo con: tunti-face  (o ~/.local/bin/tunti-face)"
+}
+main "$@"

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tunti — Collega un dispositivo</title>
+<meta name="description" content="Collega un dispositivo al tuo account Tunti.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#090C18">
+<link rel="icon" href="assets/brand/favicon-32.png">
+<link rel="stylesheet" href="pages.css?v=1959">
+<link rel="stylesheet" href="installa.css?v=1">
+</head>
+<body data-title-it="Tunti — Collega un dispositivo" data-title-en="Tunti — Connect a device" data-title-es="Tunti — Conecta un dispositivo">
+<div class="aurora" aria-hidden="true"><i></i><i></i></div>
+<header>
+  <div class="nav">
+    <a class="brand" href="index.html"><img src="assets/brand/tunti-mark.svg" alt="" width="32" height="32"><span class="serif">Tunti</span></a>
+    <span class="sp"></span>
+    <a class="back" href="index.html">← Tunti</a>
+    <div class="langs" role="group" aria-label="Lingua / Language / Idioma"><button data-lang="it">IT</button><button data-lang="en">EN</button><button data-lang="es">ES</button></div>
+  </div>
+</header>
+<main><div class="wrap">
+<section class="top">
+  <h1 class="serif"><span data-l="it">Collega un dispositivo</span><span data-l="en">Connect a device</span><span data-l="es">Conecta un dispositivo</span></h1>
+  <p class="sub"><span data-l="it">Tunti lavora solo con il tuo account. Controlla il codice e accedi: il dispositivo si attiva da solo.</span><span data-l="en">Tunti works only with your account. Check the code and sign in: the device activates by itself.</span><span data-l="es">Tunti solo funciona con tu cuenta. Comprueba el código e inicia sesión: el dispositivo se activa solo.</span></p>
+</section>
+<section class="doc pair" id="pair">
+  <form id="askForm" hidden>
+    <label class="fld"><span><span data-l="it">Codice mostrato dal dispositivo</span><span data-l="en">Code shown by the device</span><span data-l="es">Código que muestra el dispositivo</span></span><input class="in big" id="codeIn" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD-EFGH"></label>
+    <button class="btn" type="submit"><span data-l="it">Continua</span><span data-l="en">Continue</span><span data-l="es">Continuar</span></button>
+  </form>
+  <div id="found" class="card" hidden>
+    <p class="small"><span data-l="it">Dispositivo da collegare</span><span data-l="en">Device to connect</span><span data-l="es">Dispositivo que se va a conectar</span></p>
+    <h2 id="devName" class="dev"></h2>
+    <p class="small" id="devSys"></p>
+    <p class="paircode" id="codeOut"></p>
+    <p><span data-l="it">Il codice qui sopra è lo stesso che vedi sul dispositivo? Continua solo se l'installazione l'hai avviata tu: chi usa quel dispositivo userà il tuo account.</span><span data-l="en">Is the code above the same one you see on the device? Continue only if you started the installation yourself: whoever uses that device will be using your account.</span><span data-l="es">¿El código de arriba es el mismo que ves en el dispositivo? Continúa solo si has iniciado tú la instalación: quien use ese dispositivo usará tu cuenta.</span></p>
+    <button class="btn" id="goG"><span data-l="it">Sì, collega con Google</span><span data-l="en">Yes, connect with Google</span><span data-l="es">Sí, conectar con Google</span></button>
+    <p class="small"><span data-l="it">Hai un account con e-mail e password? Sul dispositivo scrivi <code>tunti collega email</code>.</span><span data-l="en">Is your account an e-mail and password one? On the device type <code>tunti link email</code>.</span><span data-l="es">¿Tu cuenta es de correo y contraseña? En el dispositivo escribe <code>tunti conecta email</code>.</span></p>
+  </div>
+  <div id="done" class="card" hidden><h2 class="dev"><span data-l="it">Dispositivo collegato</span><span data-l="en">Device connected</span><span data-l="es">Dispositivo conectado</span></h2><p><span data-l="it">Puoi chiudere questa pagina: entro qualche secondo Tunti si attiva sul dispositivo.</span><span data-l="en">You can close this page: Tunti activates on the device within a few seconds.</span><span data-l="es">Puedes cerrar esta página: en unos segundos Tunti se activa en el dispositivo.</span></p><p><a href="account.html"><span data-l="it">Vedi i tuoi dispositivi e il piano</span><span data-l="en">See your devices and plan</span><span data-l="es">Ver tus dispositivos y el plan</span></a></p></div>
+  <p id="bad" class="note" role="alert" hidden><span data-l="it">Questo codice non è valido o è scaduto (dura 10 minuti). Sul dispositivo scrivi <code>tunti collega</code> per averne uno nuovo.</span><span data-l="en">This code is not valid or has expired (it lasts 10 minutes). On the device type <code>tunti link</code> to get a new one.</span><span data-l="es">Este código no es válido o ha caducado (dura 10 minutos). En el dispositivo escribe <code>tunti conecta</code> para obtener uno nuevo.</span></p>
+</section>
+</div></main>
+<script src="pages.js?v=1959"></script>
+<script src="account-config.js?v=1961"></script>
+<script src="collega.js?v=1"></script>
+</body>
+</html>

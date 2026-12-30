@@ -20,6 +20,7 @@
     "Pricing",
     "Precios"
   ],
+  "nav.install": ["Install", "Instalar"],
   "nav.guide": ["Guide", "Guía"],
     "guide.cta": ["See the step-by-step guides", "Ver las guías paso a paso"],
     "nav.news": [
@@ -39,8 +40,8 @@
     "Descargar"
   ],
   "hero.pill": [
-    "For Windows 10/11 and Raspberry Pi 5",
-    "Para Windows 10/11 y Raspberry Pi 5"
+    "For Windows, Mac, Linux and Raspberry Pi",
+    "Para Windows, Mac, Linux y Raspberry Pi"
   ],
   "hero.l1": [
     "You ask.",
@@ -699,22 +700,9 @@
     "Download for PC",
     "Descargar para PC"
   ],
-  "dl.pi": [
-    "Tunti for Raspberry Pi 5",
-    "Tunti para Raspberry Pi 5"
-  ],
-  "dl.pip": [
-    "Tunti-Raspberry-1.9.61.tar.gz · Raspberry Pi OS 64-bit · the installer downloads the rest",
-    "Tunti-Raspberry-1.9.61.tar.gz · Raspberry Pi OS 64 bits · la instalación descarga el resto"
-  ],
-  "dl.pib": [
-    "Download for Raspberry",
-    "Descargar para Raspberry"
-  ],
-  "dl.n1": [
-    "On the Raspberry: <code>tar -xzf Tunti-Raspberry-1.9.61.tar.gz &amp;&amp; cd tunti-raspberry &amp;&amp; bash install.sh</code>. Without a screen, over ssh: <code>curl -LO https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Raspberry-1.9.61.tar.gz</code>",
-    "En la Raspberry: <code>tar -xzf Tunti-Raspberry-1.9.61.tar.gz &amp;&amp; cd tunti-raspberry &amp;&amp; bash install.sh</code>. Sin pantalla, por ssh: <code>curl -LO https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Raspberry-1.9.61.tar.gz</code>"
-  ],
+  "dl.any": ["Mac, Linux, Raspberry Pi and more", "Mac, Linux, Raspberry Pi y más"],
+  "dl.anyp": ["One command: tunti.eu recognises the device and installs the right version. Beta.", "Un solo comando: tunti.eu reconoce el dispositivo e instala la versión adecuada. Beta."],
+  "dl.anyb": ["How to install", "Cómo se instala"],
   "dl.n2": [
     "Windows may show a warning because the program is not signed yet: click \"More info\" and then \"Run anyway\". If the download stops, it resumes where it left off.",
     "Windows puede mostrar un aviso porque el programa aún no está firmado: pulsa \"Más información\" y luego \"Ejecutar de todas formas\". Si la descarga se corta, continúa donde se quedó."

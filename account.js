@@ -153,6 +153,12 @@
     var v = sessionStorage.getItem("tunti-pkce");
     sessionStorage.removeItem("tunti-pkce");
     history.replaceState(null, "", location.pathname);
+    // this sign-in was for a device waiting on tunti.eu/collega: its one-time code goes to that device, this browser stays as it was
+    var pair = null; try { pair = JSON.parse(localStorage.getItem("tunti-pair") || "null"); localStorage.removeItem("tunti-pair"); } catch (e) {}
+    if (!v && pair && pair.code && Date.now() - pair.at < 600000) {
+      return fetch("collega-api.php?a=complete", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ code: pair.code, auth_code: code }) }).then(function (r) { return r.json(); })
+        .catch(function () { return {}; }).then(function (j) { location.replace("collega.html?fatto=" + (j.ok ? 1 : 0)); return new Promise(function () {}); });
+    }
     if (!v) { OAUTH_ERROR = "Sessione di accesso scaduta o browser diverso: riprova a entrare con Google. · Sign-in session expired: please try Google again."; return Promise.resolve(); }
     return auth("token?grant_type=pkce", { auth_code: code, code_verifier: v }).then(function (j) { OAUTH_ERROR = ""; return keep(j); });
   }

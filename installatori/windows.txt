@@ -1,0 +1,56 @@
+# Tunti (VOLTALUNA) - installs Tunti on Windows 10/11.
+#   irm https://tunti.eu/install | iex
+# It reads the published version, downloads it (it resumes if interrupted), checks its fingerprint (SHA-512) and installs it.
+& {
+  $ErrorActionPreference = 'Stop'
+  $ProgressPreference = 'SilentlyContinue'
+  $site = if ($env:TUNTI_SITE) { $env:TUNTI_SITE } else { 'https://tunti.eu' }
+  $lang = (Get-Culture).TwoLetterISOLanguageName
+  function T($it, $en, $es) { switch ($lang) { 'it' { $it } 'es' { $es } default { $en } } }
+  function Say-Stop($m) { Write-Host ''; Write-Host ('X ' + $m) -ForegroundColor Red }
+  # PowerShell also exists on Mac and Linux: there the other installer is the right one
+  if ($PSVersionTable.PSVersion.Major -ge 6 -and -not $IsWindows) { & sh -c "curl -fsSL '$site/install?os=unix' | sh"; return }
+  try { [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor 3072 } catch {}
+  $os = Get-CimInstance Win32_OperatingSystem
+  $pc = Get-CimInstance Win32_ComputerSystem
+  $ram = [math]::Round($pc.TotalPhysicalMemory / 1GB, 1)
+  Write-Host ''
+  Write-Host '  Tunti' -ForegroundColor Magenta
+  Write-Host ('  ' + $pc.Manufacturer + ' ' + $pc.Model + ' - ' + $os.Caption + ' - ' + $env:PROCESSOR_ARCHITECTURE + ' - ' + $ram + ' GB RAM')
+  if (-not [Environment]::Is64BitOperatingSystem -or [int]$os.BuildNumber -lt 17763) { Say-Stop (T 'Serve Windows 10 (1809 o successivo) oppure 11, a 64 bit.' '64-bit Windows 10 (1809 or later) or 11 is needed.' 'Hace falta Windows 10 (1809 o posterior) u 11, de 64 bits.'); return }
+  try { $u = Invoke-RestMethod -UseBasicParsing -Uri "$site/update.json" } catch { Say-Stop (T 'tunti.eu non risponde: controlla la connessione.' 'tunti.eu does not answer: check the connection.' 'tunti.eu no responde: comprueba la conexión.'); return }
+  if ($u.version -notmatch '^\d+\.\d+\.\d+$' -or $u.url -notmatch '^https://') { Say-Stop 'update.json'; return }
+
+  # already here? then it only opens (or updates when the published one is newer)
+  function Find-Entry { Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*', 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*' -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName -match '^Tunti( \d|$)' } | Select-Object -First 1 }
+  function Find-Tunti { foreach ($d in @($here.InstallLocation, "$env:LOCALAPPDATA\Programs\Tunti", "$env:ProgramFiles\Tunti")) { if ($d -and (Test-Path "$d\Tunti.exe")) { return "$d\Tunti.exe" } } }
+  $here = Find-Entry
+  $exe = Find-Tunti
+  $old = $here.DisplayVersion -as [version]
+  if ($exe -and $old -and $old -ge [version]$u.version) { Write-Host ('  ' + (T "Tunti $old c'è già: lo apro." "Tunti $old is already here: opening it." "Tunti $old ya está: lo abro.")); Start-Process $exe; return }
+  if ($exe -and (Get-Process Tunti -ErrorAction SilentlyContinue)) { Say-Stop (T 'Tunti è aperto: chiudilo e rilancia il comando.' 'Tunti is open: close it and run the command again.' 'Tunti está abierto: ciérralo y vuelve a lanzar el comando.'); return }
+
+  $dir = Join-Path $env:TEMP 'tunti-install'; New-Item -ItemType Directory -Force $dir | Out-Null
+  $file = Join-Path $dir ('Tunti-Setup-' + $u.version + '.exe')
+  $size = [long]$u.size; $gb = [math]::Round($size / 1GB, 2); $need = [math]::Ceiling($size / 1GB) + 6
+  $have = if (Test-Path $file) { (Get-Item $file).Length } else { 0 }
+  if ((Get-PSDrive ($env:TEMP.Substring(0, 1))).Free -lt $size - $have + 6GB) { Say-Stop (T "Serve più spazio sul disco: circa $need GB liberi." "More disk space is needed: about $need GB free." "Hace falta más espacio en el disco: unos $need GB libres."); return }
+  if ($have -ne $size) {
+    Write-Host ('  ' + (T "1/3 Scarico Tunti $($u.version) ($gb GB)..." "1/3 Downloading Tunti $($u.version) ($gb GB)..." "1/3 Descargo Tunti $($u.version) ($gb GB)..."))
+    if ($have -gt $size) { Remove-Item -LiteralPath $file }
+    & "$env:SystemRoot\System32\curl.exe" -fL --retry 5 --retry-delay 3 -C - --progress-bar -o $file $u.url
+    if ($LASTEXITCODE -ne 0) { Say-Stop (T 'Il download si è interrotto: rilancia il comando, riprende da dove era arrivato.' 'The download stopped: run the command again, it resumes where it was.' 'La descarga se interrumpió: vuelve a lanzar el comando, continúa donde estaba.'); return }
+  }
+  Write-Host ('  ' + (T '2/3 Controllo che sia quello pubblicato da Tunti...' '2/3 Checking it is the one Tunti published...' '2/3 Compruebo que es el publicado por Tunti...'))
+  $s = [IO.File]::OpenRead($file); try { $print = [Convert]::ToBase64String([Security.Cryptography.SHA512]::Create().ComputeHash($s)) } finally { $s.Dispose() }
+  if ($print -cne $u.sha512) { Remove-Item -LiteralPath $file; Say-Stop (T 'Il file scaricato non è quello pubblicato (impronta diversa). Non installo niente: riprova.' 'The downloaded file is not the published one (different fingerprint). Nothing was installed: try again.' 'El archivo descargado no es el publicado (huella distinta). No instalo nada: inténtalo otra vez.'); return }
+  Write-Host ('  ' + (T '3/3 Installo...' '3/3 Installing...' '3/3 Instalo...'))
+  $p = Start-Process -FilePath $file -ArgumentList '/S' -PassThru -Wait
+  $here = Find-Entry
+  $exe = Find-Tunti
+  if ($p.ExitCode -ne 0 -or -not $exe) { Say-Stop ((T "L'installazione non è riuscita. Il file è qui, puoi aprirlo a mano: " 'The installation failed. The file is here, you can open it yourself: ' 'La instalación ha fallado. El archivo está aquí, puedes abrirlo a mano: ') + $file); return }
+  Remove-Item -LiteralPath $file -ErrorAction SilentlyContinue
+  Write-Host ''
+  Write-Host ('  OK ' + (T "Tunti $($u.version) è installato. Si apre adesso: accedi con il tuo account Tunti per attivarlo." "Tunti $($u.version) is installed. It opens now: sign in with your Tunti account to activate it." "Tunti $($u.version) está instalado. Se abre ahora: inicia sesión con tu cuenta de Tunti para activarlo.")) -ForegroundColor Green
+  Start-Process $exe
+}

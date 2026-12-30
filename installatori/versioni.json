@@ -1,0 +1,71 @@
+{
+ "universal": {
+  "version": "1.9.66",
+  "url": "https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Universal-1.9.66.tar.gz",
+  "sha256": "e465bc6f4b638c42b28ea2f340d10fd2a4db8322de33109e4c78cd27e3d8d26a",
+  "size": 8321132
+ },
+ "node": {
+  "version": "v22.24.0",
+  "files": {
+   "linux-x64": {
+    "url": "https://nodejs.org/dist/v22.24.0/node-v22.24.0-linux-x64.tar.gz",
+    "sha256": "041b90ba23e6cdf953295aa9eb437e4eba1e161eb492d52b63c1860ae428a463"
+   },
+   "linux-arm64": {
+    "url": "https://nodejs.org/dist/v22.24.0/node-v22.24.0-linux-arm64.tar.gz",
+    "sha256": "c43161714546e5d65752727747aa2cec49248b03429bc26d406a8c1b097cee85"
+   },
+   "linux-armv7l": {
+    "url": "https://nodejs.org/dist/v22.24.0/node-v22.24.0-linux-armv7l.tar.gz",
+    "sha256": "3346a150f211a3213997c5c7343d025fb530323974a9e12c904cbf15d57e5d2e"
+   },
+   "linux-ppc64le": {
+    "url": "https://nodejs.org/dist/v22.24.0/node-v22.24.0-linux-ppc64le.tar.gz",
+    "sha256": "85b8f0e7759489f1ad0c8cfb450bb6d3758c4da097894e3f6af89a8fef3c0eb9"
+   },
+   "linux-s390x": {
+    "url": "https://nodejs.org/dist/v22.24.0/node-v22.24.0-linux-s390x.tar.gz",
+    "sha256": "764eb5c7bb56174674cc8a304edabad7a4fc933aa2701efafb7f42a8ef04a88a"
+   },
+   "darwin-x64": {
+    "url": "https://nodejs.org/dist/v22.24.0/node-v22.24.0-darwin-x64.tar.gz",
+    "sha256": "c31d8e8e0312aa534472f9bbc08745cc00df11ec32038a29a52c34a486478741"
+   },
+   "darwin-arm64": {
+    "url": "https://nodejs.org/dist/v22.24.0/node-v22.24.0-darwin-arm64.tar.gz",
+    "sha256": "3c50870c74752340f1413be9b5005f1b1d71dbbe8e1a890a9425568614a75b5b"
+   },
+   "linux-x64-musl": {
+    "url": "https://unofficial-builds.nodejs.org/download/release/v22.24.0/node-v22.24.0-linux-x64-musl.tar.gz",
+    "sha256": "4dc8f91eccdc680afdffcd17c3bd4e4cbc87c3790e2d92973f4dbbe0de06c069"
+   },
+   "linux-arm64-musl": {
+    "url": "https://unofficial-builds.nodejs.org/download/release/v22.24.0/node-v22.24.0-linux-arm64-musl.tar.gz",
+    "sha256": "60bb95ef0d6f6af7335841377060ff4a2f100450620fc06dd61b2578de506903"
+   },
+   "linux-armv6l": {
+    "url": "https://unofficial-builds.nodejs.org/download/release/v22.24.0/node-v22.24.0-linux-armv6l.tar.gz",
+    "sha256": "27b088ff25073acc6e751c645c0b4fd34c705a911e1b6dc6c7cb8b5ba9bdc925"
+   },
+   "linux-riscv64": {
+    "url": "https://unofficial-builds.nodejs.org/download/release/v22.24.0/node-v22.24.0-linux-riscv64.tar.gz",
+    "sha256": "2a4ebe2a9b9990c344a0ffd190072270b8c8ed6f5823e633a77ad16575b8e83d"
+   },
+   "linux-loong64": {
+    "url": "https://unofficial-builds.nodejs.org/download/release/v22.24.0/node-v22.24.0-linux-loong64.tar.gz",
+    "sha256": "c4902c2a6ce100abbbc94905d50808e92028ec395018ceeea1c32308b0b11607"
+   },
+   "linux-x64-glibc-217": {
+    "url": "https://unofficial-builds.nodejs.org/download/release/v22.24.0/node-v22.24.0-linux-x64-glibc-217.tar.gz",
+    "sha256": "bf5f74ef5669e7d2c2d17ce8ed8940dbf3ac4ff808f1a3a3eef7185d1210de4c"
+   }
+  }
+ },
+ "raspberry": {
+  "version": "1.9.66",
+  "url": "https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Raspberry-1.9.66.tar.gz",
+  "sha256": "c634bec107a107d70325e51dce2680be7ddc5b27e22cf261ac8c027a6c194780",
+  "size": 8397303
+ }
+}

@@ -51,6 +51,8 @@ header.hide{transform:translateY(-100%)}
 .nav-r{display:flex;align-items:center;gap:10px}
 .langbtn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line2);background:rgba(255,255,255,.04);color:var(--text);font:600 13px/1 inherit;cursor:pointer}
 .langbtn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6}
+.links a{white-space:nowrap}
+@media(max-width:1090px){.links{gap:15px;font-size:13.5px}.links a[href="#unreal"],.links a[href="novita.html"]{display:none}}
 @media(max-width:900px){.links{display:none}}
 @media(max-width:520px){.nav-r .btn-ghost{display:none}.nav{padding:0 16px}}
 

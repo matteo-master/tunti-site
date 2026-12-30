@@ -1,0 +1,27 @@
+/* Tunti - installation and device pages, on top of pages.css */
+[hidden]{display:none!important}
+.top .kicker+h1{margin-top:4px}
+.in.big,.doc .paircode{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:30px;letter-spacing:.12em;text-align:center}
+.doc .paircode{color:var(--lilac);margin:14px 0;font-variant-numeric:tabular-nums}
+.pair{max-width:560px}
+.pair .btn{margin-top:18px;background:var(--lilac);color:#151026}
+.dev{margin:2px 0 4px!important;font-size:24px!important}
+.cmd{display:flex;align-items:center;gap:12px;background:#05070f;border:1px solid var(--line2);border-radius:16px;padding:14px 14px 14px 18px;margin:12px 0}
+.cmd code{flex:1;min-width:0;font-family:ui-monospace,Consolas,Menlo,monospace;font-size:16px;color:var(--text);background:none;border:0;padding:0;overflow-wrap:anywhere}
+.cmd button{flex:none;border:0;border-radius:999px;background:var(--lilac);color:#151026;font:inherit;font-size:14px;font-weight:650;padding:10px 18px;cursor:pointer}
+.cmd button:active{transform:scale(.97)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 6px}
+.tabs button{background:none;border:1px solid var(--line2);color:var(--muted);border-radius:999px;font:inherit;font-size:14.5px;font-weight:600;padding:9px 17px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:rgba(240,233,255,.1);border-color:var(--lilac);color:var(--text)}
+.panel{border:1px solid var(--line);border-radius:var(--r);background:var(--panel);padding:22px 24px}
+.panel h2{margin-top:0!important}
+.panel p:last-child{margin-bottom:0}
+.steps{counter-reset:s;list-style:none;padding:0!important;display:grid;gap:14px;margin:18px 0}
+.steps li{counter-increment:s;display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:start}
+.steps li::before{content:counter(s);width:30px;height:30px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;color:var(--lilac);font-weight:650;font-size:14px}
+.tablewrap{overflow-x:auto}
+.can{width:100%;border-collapse:collapse;font-size:15px;min-width:560px}
+.can th,.can td{text-align:left;padding:11px 12px 11px 0;border-bottom:1px solid var(--line);vertical-align:top;color:#d5d9f5}
+.can th{color:var(--muted);font-weight:600;font-size:13.5px}
+@media (max-width:600px){.cmd{flex-direction:column;align-items:stretch;padding:14px}.cmd code{font-size:14.5px}.panel{padding:18px 16px}}
+.tabs{margin-bottom:14px}
