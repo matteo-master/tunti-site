@@ -65,7 +65,7 @@
  "raspberry": {
   "version": "1.9.66",
   "url": "https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Raspberry-1.9.66.tar.gz",
-  "sha256": "c634bec107a107d70325e51dce2680be7ddc5b27e22cf261ac8c027a6c194780",
-  "size": 8397303
+  "sha256": "fe556f2b5e7bf4500c5d811453e83af4ce5fa259339db424d143841b5e293f30",
+  "size": 8397289
  }
 }
