@@ -684,16 +684,16 @@
     "Empieza ahora."
   ],
   "dl.sub": [
-    "Tunti 2.0 for Windows. Install it, sign in with your account and pick a plan: the first 7 days are free.",
-    "Tunti 2.0 para Windows. Instálala, entra con tu cuenta y elige un plan: los primeros 7 días son gratis."
+    "Tunti 2.0.1 for Windows. Install it, sign in with your account and pick a plan: the first 7 days are free.",
+    "Tunti 2.0.1 para Windows. Instálala, entra con tu cuenta y elige un plan: los primeros 7 días son gratis."
   ],
   "dl.pc": [
     "Tunti for PC",
     "Tunti para PC"
   ],
   "dl.pcp": [
-    "Tunti-Setup-2.0.0.exe · Windows 10/11 · 1.73 GB (includes the offline backup engine)",
-    "Tunti-Setup-2.0.0.exe · Windows 10/11 · 1,73 GB (incluye el motor offline de reserva)"
+    "Tunti-Setup-2.0.1.exe · Windows 10/11 · 1.73 GB (includes the offline backup engine)",
+    "Tunti-Setup-2.0.1.exe · Windows 10/11 · 1,73 GB (incluye el motor offline de reserva)"
   ],
   "dl.winLimit": ["Tunti also creates images, free and online, one at a time: sometimes you have to wait, usually up to 45 seconds between one image and the next. A small pollinations.ai mark may appear.","Tunti también crea imágenes, gratis y en línea, de una en una: a veces hay que esperar, normalmente hasta 45 segundos entre una imagen y otra. Puede aparecer una pequeña marca de pollinations.ai."],
   "dl.pcb": [
