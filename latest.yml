@@ -1,8 +1,8 @@
-version: 1.9.64
+version: 1.9.65
 files:
-  - url: https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Setup-1.9.64.exe
-    sha512: dgZJ+91T13onbOYNOIRXX9tGz4tqjB7opTLhSqIXCjBjHeAODg7q7KTYrpoJEdKeq5fXlz/rZ4H2idDEEehINA==
-    size: 1697415555
-path: https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Setup-1.9.64.exe
-sha512: dgZJ+91T13onbOYNOIRXX9tGz4tqjB7opTLhSqIXCjBjHeAODg7q7KTYrpoJEdKeq5fXlz/rZ4H2idDEEehINA==
-releaseDate: '2026-12-29T16:14:12.940Z'
+  - url: https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Setup-1.9.65.exe
+    sha512: xh/a6NVGbEF6l28sEfGAJhVl1RR4tvKsnSHPec8vNbdaqI+ZTVskbx+FUaHiQ0abfJRz+7JyEXUm88N/jJ2G0w==
+    size: 1877788054
+path: https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Setup-1.9.65.exe
+sha512: xh/a6NVGbEF6l28sEfGAJhVl1RR4tvKsnSHPec8vNbdaqI+ZTVskbx+FUaHiQ0abfJRz+7JyEXUm88N/jJ2G0w==
+releaseDate: '2026-12-30T05:29:35.910Z'
