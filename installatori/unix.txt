@@ -135,7 +135,7 @@ elif [ "$OS" = android ]; then
 elif have crontab; then
   { crontab -l 2>/dev/null | grep -v '# tunti$' || true; echo "@reboot \"$BASE/app/bin/tunti\" avvia # tunti"; } | crontab - 2>/dev/null || true
 fi
-export TUNTI_LANG="$L"; "$BIN/tunti" avvia
+export TUNTI_LANG="$L"; if have setsid; then setsid "$BIN/tunti" avvia; else "$BIN/tunti" avvia; fi # (its own session: Ctrl+C while waiting for the account does not stop Tunti)
 PORT="$(sed -n 's/.*"port": *\([0-9]*\).*/\1/p' "$DATA/settings.json" 2>/dev/null | head -1)"; PORT="${TUNTI_PORT:-${PORT:-20300}}"
 i=0; until get "http://127.0.0.1:$PORT/api/health" >/dev/null 2>&1; do
   i=$((i+1)); if [ $i -ge 45 ]; then
