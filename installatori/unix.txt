@@ -7,6 +7,7 @@
 # Everything is inside main(), called on the last line: a download cut halfway runs nothing.
 main() {
 set -eu
+PATH0=":$PATH:" # (what the terminal of the person already finds)
 SITE="${TUNTI_SITE:-https://tunti.eu}"
 BASE="$HOME/.local/share/tunti"; DATA="$HOME/.tunti"; BIN="$HOME/.local/bin"
 [ -n "${XDG_RUNTIME_DIR:-}" ] || [ ! -d "/run/user/$(id -u)/systemd" ] || export XDG_RUNTIME_DIR="/run/user/$(id -u)" # (from cron or "su" systemd is there but not named)
@@ -155,10 +156,88 @@ rm -rf "$BASE/app.old"
 printf '\n✓ '; t "Tunti $(p version) è installato." "Tunti $(p version) is installed." "Tunti $(p version) está instalado."
 "$BIN/tunti" strumenti | sed 's/^/  /'
 
-# ---- 7. the licence: always the account of the person
+# ---- 7. the icon that opens the chat
+WHERE=""; [ "$OS" = android ] || icon || true
+
+# ---- 8. the licence: always the account of the person; then the chat opens by itself
 "$BIN/tunti" collega || true
-echo; "$BIN/tunti" stato | sed 's/^/  /'
-printf '\n  '; t "Comandi: tunti stato · tunti apri · tunti aggiorna · tunti disinstalla (se il comando non si trova, riapri il terminale)" "Commands: tunti status · tunti open · tunti update · tunti uninstall (if the command is not found, reopen the terminal)" "Comandos: tunti estado · tunti abre · tunti actualiza · tunti desinstala (si no encuentra el comando, vuelve a abrir el terminal)"
+if [ "$OS" != android ] && [ -t 1 ] && [ -z "${SSH_CONNECTION:-}" ]; then sh "$BASE/tunti-app" --wait || true; else echo; "$BIN/tunti" stato | sed 's/^/  /'; fi
+[ -z "$WHERE" ] || { printf '\n  '; t "Per aprire Tunti: icona «Tunti» $WHERE." "To open Tunti: the “Tunti” icon $WHERE." "Para abrir Tunti: el icono «Tunti» $WHERE."; }
+C=tunti; case "$PATH0" in *":$BIN:"*) ;; *) [ "$OS" = android ] || C="~/.local/bin/tunti" ;; esac # (a terminal that was already open does not know the short name yet)
+printf '  '; t "Comandi: $C stato · $C apri · $C aggiorna · $C disinstalla" "Commands: $C status · $C open · $C update · $C uninstall" "Comandos: $C estado · $C abre · $C actualiza · $C desinstala"
+}
+
+# Mac: Tunti.app in Applications. Linux: the applications menu. On both also on the desktop, only the first time (who removes it does not find it again).
+icon() {
+  cat >"$BASE/tunti-app" <<'EOF'
+#!/bin/sh
+# What the Tunti icon does: starts Tunti if it is off, connects the account if needed, opens the chat in the browser.
+# With --wait (end of the installation) it also says what it is waiting for.
+T="$HOME/.local/share/tunti/app/bin/tunti"; [ -x "$T" ] || exit 1
+L="${TUNTI_LANG:-}"; [ -n "$L" ] || L="$(printf %.2s "${LC_ALL:-${LANG:-}}")"
+[ "$(uname -s)" = Darwin ] && [ -z "${TUNTI_LANG:-}" ] && L="$(defaults read -g AppleLocale 2>/dev/null | cut -c1-2)"
+case "$L" in it|es) ;; *) L=en ;; esac; export TUNTI_LANG="$L"
+SAY=0; [ "${1:-}" = --wait ] && SAY=1
+t() { [ $SAY = 0 ] || case "$L" in it) printf '%s\n' "$1" ;; es) printf '%s\n' "$3" ;; *) printf '%s\n' "$2" ;; esac; }
+page() { if [ "$(uname -s)" = Darwin ]; then open "$1"; else xdg-open "$1"; fi >/dev/null 2>&1; }
+chat() { o="$("$T" apri 2>/dev/null)"; case "$o" in http*) page "$o" || { [ $SAY = 0 ] || echo "  $o"; } ;; esac; }
+state() { # on = it works, login = no account yet, plan = account without an active plan (or without a free device)
+  o="$("$T" stato 2>/dev/null)" || { echo off; return; }
+  if printf '%s' "$o" | grep -Eq '^(Licenza|Licence|Licencia): (attiva|active|activa) '; then echo on
+  elif printf '%s' "$o" | grep -Eq '^(Licenza|Licence|Licencia): .*tunti (collega|link|conecta)'; then echo login; else echo plan; fi
+}
+"$T" avvia >/dev/null 2>&1; S="$(state)"
+if [ "$S" = login ]; then
+  [ $SAY = 0 ] || exit 0 # (the installer has just asked: the icon asks again)
+  U="$("$T" collega 2>/dev/null | sed -n '/collega?c=/{s/^ *//;p;q;}')"; [ -z "$U" ] || page "$U"
+elif [ "$S" = plan ]; then
+  page https://tunti.eu/account.html
+  printf '\n  ' | { [ $SAY = 0 ] || cat; }; t "Manca solo un piano attivo: ti ho aperto la pagina https://tunti.eu/account.html. Appena è attivo me ne accorgo da solo e apro la chat. Se chiudi questa finestra, poi apri l'icona di Tunti." "Only an active plan is missing: I opened https://tunti.eu/account.html for you. As soon as it is active I notice by myself and open the chat. If you close this window, open the Tunti icon afterwards." "Solo falta un plan activo: te he abierto la página https://tunti.eu/account.html. En cuanto esté activo me doy cuenta solo y abro el chat. Si cierras esta ventana, abre después el icono de Tunti."
+fi
+i=0; while [ "$S" != on ] && [ $i -lt 90 ]; do sleep 10; i=$((i+1)); S="$(state)"; done
+[ "$S" = on ] || exit 0
+chat; [ $SAY = 0 ] || printf '\n✓ '; t "Tunti è pronto: la chat è aperta nel browser." "Tunti is ready: the chat is open in the browser." "Tunti está listo: el chat está abierto en el navegador."
+EOF
+  chmod 700 "$BASE/tunti-app"
+  # the uninstaller takes the icon away too
+  if ! grep -q tunti-icons "$BASE/app/bin/tunti"; then
+    sed 's|^    rm -f "\$PL" "\$HOME/.local/bin/tunti";|    if [ -f "$B/tunti-icons" ]; then while IFS= read -r f; do case "$f" in */Tunti.app\|*/Tunti\|*/tunti.desktop\|*/tunti.png) rm -rf "$f" ;; esac; done <"$B/tunti-icons"; fi\n&|' "$BASE/app/bin/tunti" >"$TMP/t" && sh -n "$TMP/t" && cat "$TMP/t" >"$BASE/app/bin/tunti"
+  fi
+  LIST="$BASE/tunti-icons"; FIRST=1; [ -f "$LIST" ] && FIRST=0
+  if [ "$OS" = darwin ]; then
+    A=/Applications; [ -w "$A" ] || { A="$HOME/Applications"; mkdir -p "$A"; }; A="$A/Tunti.app"
+    [ ! -e "$A" ] || grep -q eu.tunti.icon "$A/Contents/Info.plist" 2>/dev/null || return 0 # (another Tunti.app that is not ours)
+    N="$TMP/Tunti.app/Contents"; mkdir -p "$N/MacOS" "$N/Resources"; get "$SITE/installatori/tunti.icns" >"$N/Resources/Tunti.icns" || true
+    printf '#!/bin/sh\nexec /bin/sh "$HOME/.local/share/tunti/tunti-app"\n' >"$N/MacOS/Tunti"; chmod 755 "$N/MacOS/Tunti"
+    cat >"$N/Info.plist" <<'EOF'
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict><key>CFBundleIdentifier</key><string>eu.tunti.icon</string><key>CFBundleName</key><string>Tunti</string>
+<key>CFBundleExecutable</key><string>Tunti</string><key>CFBundleIconFile</key><string>Tunti</string><key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleShortVersionString</key><string>1.0</string><key>CFBundleVersion</key><string>1</string><key>LSMinimumSystemVersion</key><string>11.0</string>
+<key>LSUIElement</key><true/><key>LSRequiresNativeExecution</key><true/><key>LSArchitecturePriority</key><array><string>arm64</string><string>x86_64</string></array></dict></plist>
+EOF
+    codesign --force --sign - "$TMP/Tunti.app" >/dev/null 2>&1 || true
+    rm -rf "$A"; mv "$TMP/Tunti.app" "$A" || return 0; echo "$A" >"$TMP/l"
+    /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f "$A" >/dev/null 2>&1 || true
+    WHERE="$(t "nelle Applicazioni" "in Applications" "en Aplicaciones")"
+    K="$HOME/Desktop/Tunti"
+    if [ $FIRST = 1 ] && [ -t 1 ]; then
+      printf '\n  '; t "Metto l'icona di Tunti sulla Scrivania. Se il Mac chiede il permesso, scegli «Consenti»." "Putting the Tunti icon on the Desktop. If the Mac asks for permission, choose “Allow”." "Pongo el icono de Tunti en el Escritorio. Si el Mac pide permiso, elige «Permitir»."
+      [ -e "$K" ] || ln -s "$A" "$K" 2>/dev/null || true
+    fi
+  else
+    [ -n "${DISPLAY:-}${WAYLAND_DISPLAY:-}" ] || ls /usr/share/xsessions/*.desktop /usr/share/wayland-sessions/*.desktop >/dev/null 2>&1 || return 0 # (no desktop here)
+    S="${XDG_DATA_HOME:-$HOME/.local/share}"; I="$S/icons/hicolor/256x256/apps"; A="$S/applications/tunti.desktop"; mkdir -p "$I" "$S/applications"
+    get "$SITE/installatori/tunti.png" >"$I/tunti.png" || true
+    { echo '[Desktop Entry]'; echo Type=Application; echo Name=Tunti; echo "Comment=$(t "L'agente AI che lavora sul tuo computer" "The AI agent that works on your computer" "El agente de IA que trabaja en tu ordenador")"; echo "Exec=sh \"$BASE/tunti-app\""; echo "Icon=$I/tunti.png"; echo Terminal=false; echo 'Categories=Utility;'; } >"$A"
+    chmod 700 "$A"; { echo "$A"; echo "$I/tunti.png"; } >"$TMP/l"; have update-desktop-database && update-desktop-database "$S/applications" >/dev/null 2>&1 || true
+    WHERE="$(t "nel menu delle applicazioni" "in the applications menu" "en el menú de aplicaciones")"
+    D="$(xdg-user-dir DESKTOP 2>/dev/null || true)"; [ -n "$D" ] && [ "$D" != "$HOME" ] || D="$HOME/Desktop"; K="$D/tunti.desktop"
+    if [ $FIRST = 1 ] && [ -d "$D" ]; then cp "$A" "$K" 2>/dev/null && chmod 700 "$K" && { have gio && gio set "$K" metadata::trusted true >/dev/null 2>&1 || true; }; fi
+  fi
+  if [ -e "$K" ]; then echo "$K" >>"$TMP/l"; WHERE="$WHERE$(t " e sulla Scrivania" " and on the Desktop" " y en el Escritorio")"; fi
+  cat "$TMP/l" >"$LIST"
 }
 
 # a machine too small for a whole Tunti becomes a screen of the Tunti that runs elsewhere at home (its licence is there)
