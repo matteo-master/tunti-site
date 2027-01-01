@@ -9,7 +9,7 @@
     b.onkeydown = function (e) { var d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (d) { e.preventDefault(); open(tabs[(i + d + tabs.length) % tabs.length].getAttribute("data-tab"), true); } };
   });
   var u = navigator.userAgent, h = location.hash.slice(1);
-  var mine = /android/i.test(u) ? "android" : /iphone|ipad|ipod/i.test(u) || (/macintosh/i.test(u) && navigator.maxTouchPoints > 1) ? "altro" : /mac os x/i.test(u) ? "mac" : /linux|cros/i.test(u) ? (/aarch64|armv/i.test(u) ? "raspberry" : "linux") : "windows";
+  var mine = /android/i.test(u) ? "android" : /iphone|ipod/i.test(u) ? "iphone" : /ipad/i.test(u) || (/macintosh/i.test(u) && navigator.maxTouchPoints > 1) ? "altro" : /mac os x/i.test(u) ? "mac" : /linux|cros/i.test(u) ? (/aarch64|armv/i.test(u) ? "raspberry" : "linux") : "windows";
   open(document.getElementById("p-" + h) ? h : mine);
   var DONE = { it: "Copiato", en: "Copied", es: "Copiado" };
   [].forEach.call(document.querySelectorAll("[data-copy]"), function (b) {
