@@ -95,10 +95,12 @@ fi
 # ---- 5. Tunti itself: unpacked aside, checked, then swapped in (the previous version comes back if the new one does not start)
 t "  2/3 Tunti $(p version)..." "  2/3 Tunti $(p version)..." "  2/3 Tunti $(p version)..."
 fetch "$(p url)" "$TMP/tunti.tar.gz" "$(p sha256)"; tar -xzf "$TMP/tunti.tar.gz" -C "$TMP"; [ -f "$TMP/tunti/core/src/headless.mjs" ] || die "Pacchetto incompleto." "Incomplete package." "Paquete incompleto."
+# beside the old one BEFORE stopping it: with a full disk the Tunti that is there just goes on
+rm -rf "$BASE/app.new"; mv "$TMP/tunti" "$BASE/app.new" || { rm -rf "$BASE/app.new"; die "Spazio finito: Tunti è rimasto com'era. Libera 400 MB e riprova." "The disk is full: Tunti is as it was. Free 400 MB and try again." "Disco lleno: Tunti sigue como estaba. Libera 400 MB y vuelve a intentarlo."; }
 [ -x "$BASE/app/bin/tunti" ] && "$BASE/app/bin/tunti" ferma >/dev/null 2>&1 || true
 if [ "${NEWNODE:-0}" = 1 ]; then rm -rf "$BASE/node"; mv "$BASE/node.new" "$BASE/node"; fi
 [ -n "$NODE" ] && "$NODE" -v >/dev/null 2>&1 || die "Node.js non disponibile." "Node.js is not available." "Node.js no está disponible."
-rm -rf "$BASE/app.old" "$BASE/app.new"; mv "$TMP/tunti" "$BASE/app.new"; [ -d "$BASE/app" ] && mv "$BASE/app" "$BASE/app.old"; mv "$BASE/app.new" "$BASE/app"
+rm -rf "$BASE/app.old"; [ -d "$BASE/app" ] && mv "$BASE/app" "$BASE/app.old"; mv "$BASE/app.new" "$BASE/app"
 # the old one must be gone before the new one starts, however it had been started: otherwise it keeps the door and stays there
 for q in $({ ps -axww -o pid=,args= 2>/dev/null || ps -o pid,args; } | F="$BASE/app/core/src/headless.mjs" awk 'index($0, ENVIRON["F"]) { print $1 }'); do
   i=0; while kill -0 "$q" 2>/dev/null && [ $i -lt 12 ]; do case $i in 0) kill "$q" 2>/dev/null || true ;; 8) kill -9 "$q" 2>/dev/null || true ;; esac; sleep 1; i=$((i+1)); done
