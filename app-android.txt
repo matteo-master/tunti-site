@@ -1,4 +1,4 @@
-code=14
+code=15
 version=2.1.1
-url=https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Android-2.1.1.apk
-sha256=7b888e0664b8c4dfe7f904720d82eb5a624a183a00f099da54fece45aa7fdf67
+url=https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Android-2.1.1-15.apk
+sha256=a2d3684129fbb52f034dbf8de7f0ab2318ed45db912575b44bd1da19e426406a
