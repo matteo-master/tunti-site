@@ -1,29 +1,29 @@
 {
- "version": "2.2.0",
- "url": "https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Setup-2.2.0.exe",
- "size": 1732713783,
- "sha512": "hiPVKAmrHHqiLgrSvWl1h5PqwZAZmFhJquFqyxFiksOUGfWdvevDpuFUKPyCS+8OnRO5V5+i/KDzTjooPk5D/A==",
- "signature": "WekJhDJ4fi-fp7q-mb56qbUuTvoM_zpp1heixdl9dm1zI79avf2OXiVN5ofOJtxPrra18obeqQU5oYBCSCqGDA",
- "date": "2027-01-01T09:16:54.530Z",
+ "version": "2.3.0",
+ "url": "https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Setup-2.3.0.exe",
+ "size": 1732713840,
+ "sha512": "SglIDnUJhHkB+ca5F2u77FDybaQ4JxZ0UK+rxKiQ1p9BgFLGbDx3HJ6108YZ6M1YI6HYW5TEUdgkcDP1mLbqxA==",
+ "signature": "-1a4pqylzX-ZaUrJgKEDKQllq8eZRle6zKhVtmhlRwkCKrSmzffwmr9eBpmqaFzb9rsb3gP6HL7ln7Uo6tUgCg",
+ "date": "2027-01-01T23:10:43.928Z",
  "notes": {
-  "it": "Nella chat c'è un menu per scegliere quale AI risponde: «Automatico» resta la scelta consigliata, oppure scegli tu un'AI online gratuita o un modello sul tuo PC. In Impostazioni trovi il nuovo Model Hub: cerca modelli aperti, ti mostra quelli adatti al tuo PC, li scarica e li usa in Tunti, anche senza internet. Gli aggiornamenti ora si installano da soli quando nessuno sta usando Tunti e il PC è fermo da qualche minuto.",
-  "es": "En el chat hay un menú para elegir qué IA responde: «Automático» sigue siendo la opción recomendada, o eliges tú una IA gratuita en línea o un modelo en tu PC. En Ajustes está el nuevo Model Hub: busca modelos abiertos, te muestra los adecuados para tu PC, los descarga y los usa en Tunti, también sin internet. Las actualizaciones ahora se instalan solas cuando nadie usa Tunti y el PC lleva unos minutos sin uso.",
-  "en": "The chat has a menu to choose which AI answers: «Automatic» is still the recommended choice, or pick a free online AI or a model on your PC. Settings has the new Model Hub: it searches open models, shows the ones that suit your PC, downloads them and uses them in Tunti, also without internet. Updates now install by themselves when nobody is using Tunti and the PC has been idle for a few minutes."
+  "it": "Nuovo: Addestramento. Dai a un modello i tuoi esempi e impara il tuo modo di rispondere e le risposte che si ripetono, solo sul tuo dispositivo. I modelli piccoli possono ancora sbagliare i fatti: provalo prima di usarlo. Serve una scheda NVIDIA da 4 GB oppure un processore veloce con 12 GB di memoria.",
+  "es": "Nuevo: Entrenamiento. Dale a un modelo tus ejemplos y aprende tu forma de responder y las respuestas que se repiten, solo en tu dispositivo. Los modelos pequeños todavía pueden equivocarse en los datos: pruébalo antes de usarlo. Hace falta una tarjeta NVIDIA de 4 GB o un procesador rápido con 12 GB de memoria.",
+  "en": "New: Training. Give a model your examples and it learns your way of answering and the answers that come back often, only on your device. Small models can still get facts wrong: try it before you use it. It takes an NVIDIA card of 4 GB, or a fast processor with 12 GB of memory."
  },
  "packages": {
   "universal": {
-   "version": "2.2.0",
-   "url": "https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Universal-2.2.0.tar.gz",
-   "size": 44126697,
-   "sha512": "MXN/E31x8Wj9y1KHe73Py1kpvp9TwHyIBtepqKVRFbPkzrUCx3n/sxL/uptbYg9u8cxZAnbG0efkp2H18wLwgQ==",
-   "signature": "9tYavx11YhfiwY_aHpY8aaxGFN6A19k-orIVjVDKpTc9WjF8xnZUdiY0V88qianhjD5H4THshswQXZ_NTgzYCA"
+   "version": "2.3.0",
+   "url": "https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Universal-2.3.0.tar.gz",
+   "size": 44348199,
+   "sha512": "2OeB74XmJJYM2lysZzYaw0pE31iKnrWfzuShEa09zOVNU6BkW01WMJ4FGVE10slUmPezc3NWeKWPxbVjw3jZiA==",
+   "signature": "j_NahoHNeRrvH9OxWvpMjVsULrLeLfaHNHpZEVlq4G2tzP6KXgkpNFZSgtGgtnbJQ1qNwC4ZpJymIttRKLJKCA"
   },
   "raspberry": {
-   "version": "2.2.0",
-   "url": "https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Raspberry-2.2.0.tar.gz",
-   "size": 44186137,
-   "sha512": "vZ7CganGyh5KwgIHz+DdNCvaJfWo9fYp/N7/xNx+YcxPA83vPcMlX2nsqxfuVyQLBXIJZ3Ju4CVFFVcMiktEOQ==",
-   "signature": "-nQCXsD_s1dUHEZL9_ToyQQD_J46ByKlszlwtOaFAWUXBmCsTb8dgQyFpNfH47tg1lH2b_KuvYbxSsW4pV8VDA"
+   "version": "2.3.0",
+   "url": "https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Raspberry-2.3.0.tar.gz",
+   "size": 44406875,
+   "sha512": "pM75Zq38rt4psAGjEUB6OPbHcqbUtDCUHkYuJZjGTLOKvDkYCQy+p81Eg5jv0wHaawLrP/wGUbBxkuKw11ZyJw==",
+   "signature": "4M9tpJRefJ7Jum1MPvfcIm5mlif5nP_X6IKGpbzh9NaLFrJNyt5-JboCwHcC0ycIbbVm_I0Zh4NqioQT4eevBA"
   }
  }
 }

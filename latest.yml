@@ -1,8 +1,8 @@
-version: 2.2.0
+version: 2.3.0
 files:
-  - url: Tunti-Setup-2.2.0.exe
-    sha512: hiPVKAmrHHqiLgrSvWl1h5PqwZAZmFhJquFqyxFiksOUGfWdvevDpuFUKPyCS+8OnRO5V5+i/KDzTjooPk5D/A==
-    size: 1732713783
-path: Tunti-Setup-2.2.0.exe
-sha512: hiPVKAmrHHqiLgrSvWl1h5PqwZAZmFhJquFqyxFiksOUGfWdvevDpuFUKPyCS+8OnRO5V5+i/KDzTjooPk5D/A==
-releaseDate: '2027-01-01T09:16:54.530Z'
+  - url: Tunti-Setup-2.3.0.exe
+    sha512: SglIDnUJhHkB+ca5F2u77FDybaQ4JxZ0UK+rxKiQ1p9BgFLGbDx3HJ6108YZ6M1YI6HYW5TEUdgkcDP1mLbqxA==
+    size: 1732713840
+path: Tunti-Setup-2.3.0.exe
+sha512: SglIDnUJhHkB+ca5F2u77FDybaQ4JxZ0UK+rxKiQ1p9BgFLGbDx3HJ6108YZ6M1YI6HYW5TEUdgkcDP1mLbqxA==
+releaseDate: '2027-01-01T23:10:43.928Z'
