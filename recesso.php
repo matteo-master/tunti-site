@@ -7,6 +7,13 @@ header('Content-Type: application/json; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
 header('Cache-Control: no-store');
 function out($a, $status = 200) { http_response_code($status); echo json_encode($a, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); exit; }
+// for us only: how many requests are kept, with reference and time and no personal data (the e-mails can end up in spam, this cannot)
+if (isset($_SERVER['HTTP_X_TUNTI_STATO'])) {
+    if (!hash_equals('b62756cc39b44389b61fb7b32364b8bc55b163a45ed2636db0101a90d5d1e66c', hash('sha256', (string)$_SERVER['HTTP_X_TUNTI_STATO']))) out(['ok' => false, 'error' => 'key'], 403);
+    $list = [];
+    foreach (glob(dirname(rtrim((string)($_SERVER['DOCUMENT_ROOT'] ?? __DIR__), '/')) . '/tunti-recesso/R*.txt') ?: [] as $f) $list[] = ['ref' => basename($f, '.txt'), 'at' => gmdate('c', (int)filemtime($f))];
+    out(['ok' => true, 'count' => count($list), 'requests' => array_slice($list, -50)]);
+}
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') out(['ok' => false, 'error' => 'method'], 405);
 $origin = (string)($_SERVER['HTTP_ORIGIN'] ?? '');
 if ($origin === '' || parse_url($origin, PHP_URL_HOST) !== explode(':', (string)($_SERVER['HTTP_HOST'] ?? ''))[0]) out(['ok' => false, 'error' => 'origin'], 403);
