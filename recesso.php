@@ -15,6 +15,16 @@ if (isset($_SERVER['HTTP_X_TUNTI_STATO'])) {
     out(['ok' => true, 'count' => count($list), 'requests' => array_slice($list, -50)]);
 }
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') out(['ok' => false, 'error' => 'method'], 405);
+// the service that sends the e-mails asks here for their words, once, with the token it has just been given
+if (isset($_SERVER['HTTP_X_TUNTI_POSTA'])) {
+    $b = json_decode((string)file_get_contents('php://input', false, null, 0, 500), true);
+    $ref = (string)($b['ref'] ?? '');
+    $f = dirname(rtrim((string)($_SERVER['DOCUMENT_ROOT'] ?? __DIR__), '/')) . '/tunti-recesso/t-' . $ref . '.json';
+    $t = preg_match('/^R\d{6}-[0-9A-F]{6}$/', $ref) && is_file($f) ? json_decode((string)file_get_contents($f), true) : null;
+    if (!is_array($t) || $t['until'] < time() || !hash_equals((string)$t['key'], hash('sha256', (string)$_SERVER['HTTP_X_TUNTI_POSTA']))) out(['ok' => false, 'error' => 'token'], 403);
+    @unlink($f);
+    out(['ok' => true, 'mails' => $t['mails']]);
+}
 $origin = (string)($_SERVER['HTTP_ORIGIN'] ?? '');
 if ($origin === '' || parse_url($origin, PHP_URL_HOST) !== explode(':', (string)($_SERVER['HTTP_HOST'] ?? ''))[0]) out(['ok' => false, 'error' => 'origin'], 403);
 $b = json_decode((string)file_get_contents('php://input', false, null, 0, 4000), true);
@@ -64,6 +74,19 @@ function send($to, $subject, $body, $reply) {
     if (!function_exists('mail')) return false;
     return @mail($to, '=?UTF-8?B?' . base64_encode($subject) . '?=', $body, implode("\r\n", ['Reply-To: ' . $reply, 'MIME-Version: 1.0', 'Content-Type: text/plain; charset=UTF-8', 'Content-Transfer-Encoding: 8bit', 'Auto-Submitted: auto-generated']));
 }
-$us = send($OWNER, 'RECESSO ' . $ref . ' · Tunti ' . $plan, $text, $email);
-$you = send($email, $T[0] . ' ' . $ref, $text, $OWNER);
+$ownerSubject = 'RECESSO ' . $ref . ' · Tunti ' . $plan; $subject = $T[0] . ' ' . $ref;
+// first from auth.tunti.eu, which may send mail (Supabase function recesso-mail); if it does not answer, from the server itself
+function service($dir, $ref, $mails) {
+    if (!function_exists('curl_init')) return null;
+    $token = bin2hex(random_bytes(24)); $f = "$dir/t-$ref.json";
+    if (@file_put_contents($f, json_encode(['key' => hash('sha256', $token), 'until' => time() + 120, 'mails' => $mails], JSON_UNESCAPED_UNICODE), LOCK_EX) === false) return null;
+    @chmod($f, 0600);
+    $c = curl_init(getenv('TUNTI_POSTA') ?: 'https://tmrzoyhoqdvtpirbralg.supabase.co/functions/v1/recesso-mail');
+    curl_setopt_array($c, [CURLOPT_POST => true, CURLOPT_RETURNTRANSFER => true, CURLOPT_CONNECTTIMEOUT => 5, CURLOPT_TIMEOUT => 25, CURLOPT_HTTPHEADER => ['Content-Type: application/json'], CURLOPT_POSTFIELDS => json_encode(['ref' => $ref, 'token' => $token])]);
+    $r = json_decode((string)curl_exec($c), true); curl_close($c); @unlink($f);
+    return is_array($r) && is_array($r['sent'] ?? null) ? $r['sent'] : null;
+}
+$sent = service($dir, $ref, [['to' => $email, 'subject' => $subject, 'text' => $text, 'reply' => $OWNER], ['to' => $OWNER, 'subject' => $ownerSubject, 'text' => $text, 'reply' => $email]]);
+$you = ($sent[0] ?? false) === true || send($email, $subject, $text, $OWNER);
+$us = ($sent[1] ?? false) === true || send($OWNER, $ownerSubject, $text, $email);
 out(['ok' => true, 'ref' => $ref, 'at' => $at, 'text' => $text, 'mailed' => $you, 'told' => $us]);
