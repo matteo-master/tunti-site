@@ -1,0 +1,62 @@
+<?php
+// Tunti - online withdrawal (Dir. (EU) 2023/2673: art. 54-bis Codice del consumo, art. 106 bis TRLGDCU).
+// The person writes a name, the e-mail of the purchase and the plan, then confirms: here the request gets a date,
+// a time and a reference, is kept in a private folder outside the site, and is sent by e-mail to them and to us.
+// The refund itself is made by us on Gumroad: nothing here touches payments.
+header('Content-Type: application/json; charset=utf-8');
+header('X-Content-Type-Options: nosniff');
+header('Cache-Control: no-store');
+function out($a, $status = 200) { http_response_code($status); echo json_encode($a, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); exit; }
+if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') out(['ok' => false, 'error' => 'method'], 405);
+$origin = (string)($_SERVER['HTTP_ORIGIN'] ?? '');
+if ($origin === '' || parse_url($origin, PHP_URL_HOST) !== explode(':', (string)($_SERVER['HTTP_HOST'] ?? ''))[0]) out(['ok' => false, 'error' => 'origin'], 403);
+$b = json_decode((string)file_get_contents('php://input', false, null, 0, 4000), true);
+if (!is_array($b)) out(['ok' => false, 'error' => 'bad request'], 400);
+
+$OWNER = 'tuntiintelligence@gmail.com';
+$dir = dirname(rtrim((string)($_SERVER['DOCUMENT_ROOT'] ?? __DIR__), '/')) . '/tunti-recesso';
+if (!is_dir($dir) && !@mkdir($dir, 0700, true)) out(['ok' => false, 'error' => 'storage'], 500);
+
+function clean($s, $n) { $s = preg_replace('/[\x00-\x1F\x7F<>]+/u', ' ', (string)$s); return trim(mb_substr((string)$s, 0, $n)); }
+// how many requests one address or one e-mail may make (only a hash that changes every day is kept)
+function limit($dir, $what, $who, $max) {
+    foreach (glob($dir . '/l-*') ?: [] as $f) if (@filemtime($f) < time() - 2 * 86400) @unlink($f);
+    $h = fopen($dir . '/l-' . $what . '-' . substr(hash('sha256', date('Ymd') . __DIR__ . $who), 0, 24), 'c+'); if (!$h) return;
+    flock($h, LOCK_EX); $n = (int)stream_get_contents($h);
+    if ($n >= $max) { fclose($h); out(['ok' => false, 'error' => 'too many requests'], 429); }
+    ftruncate($h, 0); rewind($h); fwrite($h, (string)($n + 1)); fclose($h);
+}
+// a name is a name: no links, so this form cannot be used to send advertising to somebody else
+$name = clean($b['name'] ?? '', 80);
+$email = strtolower(clean($b['email'] ?? '', 160));
+$plan = ($b['plan'] ?? '') === 'pro' ? 'Pro' : 'Base';
+$order = preg_replace('/[^A-Za-z0-9_=\-]/', '', clean($b['order'] ?? '', 60));
+$lang = in_array($b['lang'] ?? '', ['it', 'en', 'es'], true) ? $b['lang'] : 'en';
+if (mb_strlen($name) < 2 || preg_match('~https?:|www\.|://|@~i', $name)) out(['ok' => false, 'error' => 'name'], 400);
+if (!filter_var($email, FILTER_VALIDATE_EMAIL)) out(['ok' => false, 'error' => 'email'], 400);
+limit($dir, 'ip', (string)($_SERVER['REMOTE_ADDR'] ?? ''), 10);
+limit($dir, 'mail', $email, 3);
+
+$when = new DateTime('now', new DateTimeZone('Europe/Madrid'));
+$ref = 'R' . $when->format('ymd') . '-' . strtoupper(bin2hex(random_bytes(3)));
+$at = $when->format('d/m/Y H:i:s') . ' (Europe/Madrid)';
+$T = [
+    'it' => ['Recesso dal contratto Tunti: ricevuta', 'Abbiamo ricevuto il tuo recesso dal contratto.', 'Nome', 'E-mail dell\'acquisto', 'Piano', 'Ordine', 'Ricevuto il', 'Riferimento', 'Ti rimborsiamo entro 14 giorni con lo stesso metodo di pagamento. Se non hai chiesto tu il recesso, rispondi a questa e-mail.'],
+    'en' => ['Withdrawal from the Tunti contract: receipt', 'We have received your withdrawal from the contract.', 'Name', 'E-mail of the purchase', 'Plan', 'Order', 'Received on', 'Reference', 'We will refund you within 14 days using the same payment method. If you did not ask for this, reply to this e-mail.'],
+    'es' => ['Desistimiento del contrato de Tunti: acuse de recibo', 'Hemos recibido tu desistimiento del contrato.', 'Nombre', 'Correo de la compra', 'Plan', 'Pedido', 'Recibido el', 'Referencia', 'Te devolvemos el dinero en un plazo de 14 días con el mismo medio de pago. Si no lo has pedido tú, responde a este correo.'],
+][$lang];
+$text = $T[1] . "\n\n" . $T[2] . ': ' . $name . "\n" . $T[3] . ': ' . $email . "\n" . $T[4] . ': Tunti ' . $plan . "\n"
+    . ($order !== '' ? $T[5] . ': ' . $order . "\n" : '') . $T[6] . ': ' . $at . "\n" . $T[7] . ': ' . $ref . "\n\n" . $T[8]
+    . "\n\nVOLTALUNA · https://tunti.eu/termini.html · " . $OWNER . "\n";
+$file = "$dir/$ref.txt";
+if (@file_put_contents($file, $text, LOCK_EX) === false) out(['ok' => false, 'error' => 'storage'], 500);
+@chmod($file, 0600);
+
+// the domain does not send mail of its own (SPF "-all"): the server's own sender is used, answers come to us
+function send($to, $subject, $body, $reply) {
+    if (!function_exists('mail')) return false;
+    return @mail($to, '=?UTF-8?B?' . base64_encode($subject) . '?=', $body, implode("\r\n", ['Reply-To: ' . $reply, 'MIME-Version: 1.0', 'Content-Type: text/plain; charset=UTF-8', 'Content-Transfer-Encoding: 8bit', 'Auto-Submitted: auto-generated']));
+}
+$us = send($OWNER, 'RECESSO ' . $ref . ' · Tunti ' . $plan, $text, $email);
+$you = send($email, $T[0] . ' ' . $ref, $text, $OWNER);
+out(['ok' => true, 'ref' => $ref, 'at' => $at, 'text' => $text, 'mailed' => $you, 'told' => $us]);

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tunti — Recedere dal contratto</title>
+<meta name="description" content="Recedere dal contratto Tunti entro 14 giorni, dal sito.">
+<meta name="theme-color" content="#090C18">
+<link rel="icon" href="assets/brand/favicon-32.png">
+<link rel="stylesheet" href="pages.css?v=1960">
+</head>
+<body data-title-it="Tunti — Recedere dal contratto" data-title-en="Tunti — Withdraw from contract" data-title-es="Tunti — Desistir del contrato">
+<div class="aurora" aria-hidden="true"><i></i><i></i></div>
+<header>
+  <div class="nav">
+    <a class="brand" href="index.html"><img src="assets/brand/tunti-mark.svg" alt="" width="32" height="32"><span class="serif">Tunti</span></a>
+    <span class="sp"></span>
+    <a class="back" href="index.html">← Tunti</a>
+    <div class="langs" role="group" aria-label="Lingua / Language / Idioma"><button data-lang="it">IT</button><button data-lang="en">EN</button><button data-lang="es">ES</button></div>
+  </div>
+</header>
+<main><div class="wrap">
+<section class="top">
+  <h1 class="serif"><span data-l="it">Recedere dal contratto qui</span><span data-l="en">Withdraw from contract here</span><span data-l="es">Desistir del contrato aquí</span></h1>
+  <p class="sub"><span data-l="it">Hai 14 giorni da quando ti abboni per ripensarci, senza dare spiegazioni. Con la prova gratuita vuol dire fino a 7 giorni dopo il primo pagamento.</span><span data-l="en">You have 14 days from when you subscribe to change your mind, without giving a reason. With the free trial, that means up to 7 days after the first payment.</span><span data-l="es">Tienes 14 días desde que te suscribes para arrepentirte, sin dar explicaciones. Con la prueba gratuita, eso significa hasta 7 días después del primer pago.</span></p>
+</section>
+<section class="doc">
+  <form id="write" class="auth">
+    <label class="fld"><span><span data-l="it">Nome e cognome</span><span data-l="en">Full name</span><span data-l="es">Nombre y apellidos</span></span><input class="in" id="name" required minlength="2" maxlength="80" autocomplete="name"></label>
+    <label class="fld"><span><span data-l="it">E-mail usata per l'acquisto</span><span data-l="en">E-mail used for the purchase</span><span data-l="es">Correo usado en la compra</span></span><input class="in" id="email" type="email" required maxlength="160" autocomplete="email"></label>
+    <label class="fld"><span><span data-l="it">Piano</span><span data-l="en">Plan</span><span data-l="es">Plan</span></span><select class="in" id="plan"><option value="base">Tunti Base</option><option value="pro">Tunti Pro</option></select></label>
+    <label class="fld"><span><span data-l="it">Numero d'ordine, se ce l'hai</span><span data-l="en">Order number, if you have it</span><span data-l="es">Número de pedido, si lo tienes</span></span><input class="in" id="order" maxlength="60" autocomplete="off"></label>
+    <div class="auth-row"><button class="btn" type="submit"><span data-l="it">Continua</span><span data-l="en">Continue</span><span data-l="es">Continuar</span></button></div>
+    <p class="small"><span data-l="it">Vuoi solo fermare il rinnovo? Basta la <a href="account.html">pagina account</a>: Tunti funziona fino alla fine del mese pagato.</span><span data-l="en">Just want to stop the renewal? Use your <a href="account.html">account page</a>: Tunti works until the end of the month you paid for.</span><span data-l="es">¿Solo quieres parar la renovación? Usa tu <a href="account.html">página de cuenta</a>: Tunti funciona hasta el final del mes pagado.</span></p>
+  </form>
+  <div id="check" class="auth" hidden>
+    <h2><span data-l="it">Controlla e conferma</span><span data-l="en">Check and confirm</span><span data-l="es">Comprueba y confirma</span></h2>
+    <p><span data-l="it">Comunico che recedo dal contratto per questo abbonamento:</span><span data-l="en">I give notice that I withdraw from the contract for this subscription:</span><span data-l="es">Comunico que desisto del contrato de esta suscripción:</span></p>
+    <ul><li id="cName"></li><li id="cEmail"></li><li id="cPlan"></li><li id="cOrderRow"><span id="cOrder"></span></li></ul>
+    <p><span data-l="it">L'abbonamento si chiude e ti rimborsiamo entro 14 giorni.</span><span data-l="en">The subscription ends and we refund you within 14 days.</span><span data-l="es">La suscripción termina y te devolvemos el dinero en un plazo de 14 días.</span></p>
+    <div class="auth-row"><button class="btn" id="confirm" type="button"><span data-l="it">Conferma recesso</span><span data-l="en">Confirm withdrawal</span><span data-l="es">Confirmar desistimiento</span></button><button class="btn btn-line" id="back" type="button"><span data-l="it">Torna indietro</span><span data-l="en">Go back</span><span data-l="es">Volver</span></button></div>
+  </div>
+  <div id="done" class="auth" hidden>
+    <h2><span data-l="it">Recesso ricevuto</span><span data-l="en">Withdrawal received</span><span data-l="es">Desistimiento recibido</span></h2>
+    <p id="rMail"><span data-l="it">Ti abbiamo mandato la ricevuta per e-mail. Se non la vedi, guarda nello spam.</span><span data-l="en">We have sent you the receipt by e-mail. If you cannot see it, check your spam.</span><span data-l="es">Te hemos enviado el acuse de recibo por correo. Si no lo ves, mira en el correo no deseado.</span></p>
+    <pre id="rText" class="in code" style="white-space:pre-wrap;word-break:normal;overflow-wrap:anywhere"></pre>
+    <p id="rTell"><span data-l="it">Per sicurezza mandaci la ricevuta anche <a id="rSend" href="#">per e-mail</a>.</span><span data-l="en">To be safe, also send us the receipt by e-mail: tuntiintelligence@gmail.com.</span><span data-l="es">Por seguridad, envíanos también el acuse por correo: tuntiintelligence@gmail.com.</span></p>
+    <div class="auth-row"><button class="btn" id="save" type="button"><span data-l="it">Salva la ricevuta</span><span data-l="en">Save the receipt</span><span data-l="es">Guardar el acuse</span></button></div>
+  </div>
+  <p id="bad" class="note" role="alert" hidden><span data-l="it">Qualcosa non ha funzionato. Controlla nome ed e-mail e riprova, oppure <a id="badSend" href="mailto:tuntiintelligence@gmail.com">scrivici</a>: vale lo stesso.</span><span data-l="en">Something went wrong. Check your name and e-mail and try again, or write to tuntiintelligence@gmail.com: it counts just the same.</span><span data-l="es">Algo ha fallado. Revisa el nombre y el correo y prueba otra vez, o escribe a tuntiintelligence@gmail.com: vale igual.</span></p>
+</section>
+</div></main>
+<footer>
+  <div class="wrap">
+    <span>© 2027 VOLTALUNA · Barcelona · <a href="https://www.instagram.com/tuntiintelligence/" rel="noopener">Instagram</a> · <a href="https://www.tiktok.com/@tuntiintelligence" rel="noopener">TikTok</a></span>
+    <span><a href="index.html">Tunti</a><a href="account.html?v=1959">Account</a><a href="sicurezza.html">Sicurezza</a><a href="termini.html">Termini</a><a href="privacy.html">Privacy</a><a href="recesso.html"><span data-l="it">Recedere dal contratto qui</span><span data-l="en">Withdraw from contract here</span><span data-l="es">Desistir del contrato aquí</span></a></span>
+  </div>
+</footer>
+<script src="pages.js?v=1959"></script>
+<script src="recesso.js?v=1"></script>
+</body>
+</html>

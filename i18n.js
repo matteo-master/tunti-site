@@ -739,6 +739,10 @@
     "Security",
     "Seguridad"
   ],
+  "foot.recesso": [
+    "Withdraw from contract here",
+    "Desistir del contrato aquí"
+  ],
   "foot.terms": [
     "Terms",
     "Términos"
