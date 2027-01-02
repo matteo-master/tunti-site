@@ -12,18 +12,18 @@
  },
  "packages": {
   "universal": {
-   "version": "2.3.0",
-   "url": "https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Universal-2.3.0.tar.gz",
-   "size": 44348199,
-   "sha512": "2OeB74XmJJYM2lysZzYaw0pE31iKnrWfzuShEa09zOVNU6BkW01WMJ4FGVE10slUmPezc3NWeKWPxbVjw3jZiA==",
-   "signature": "j_NahoHNeRrvH9OxWvpMjVsULrLeLfaHNHpZEVlq4G2tzP6KXgkpNFZSgtGgtnbJQ1qNwC4ZpJymIttRKLJKCA"
+   "version": "2.3.1",
+   "url": "https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Universal-2.3.1.tar.gz",
+   "size": 44349940,
+   "sha512": "zH5RswDyC936IprbpStYdNaRJMlgpwX6D5SQfN9kcA5NLma6BIHOOgzmJgXw6HNhiew4PPvVb6+7ENbfQXyOoA==",
+   "signature": "fc-iHak3WrTjasz0nIE8PdV9fSocYstJZO-uS6lpo1xU7L1aIY4TNuvvG7B33My5BpMrBbhmvoMrIa_5gEQ3Cw"
   },
   "raspberry": {
-   "version": "2.3.0",
-   "url": "https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Raspberry-2.3.0.tar.gz",
-   "size": 44406875,
-   "sha512": "pM75Zq38rt4psAGjEUB6OPbHcqbUtDCUHkYuJZjGTLOKvDkYCQy+p81Eg5jv0wHaawLrP/wGUbBxkuKw11ZyJw==",
-   "signature": "4M9tpJRefJ7Jum1MPvfcIm5mlif5nP_X6IKGpbzh9NaLFrJNyt5-JboCwHcC0ycIbbVm_I0Zh4NqioQT4eevBA"
+   "version": "2.3.1",
+   "url": "https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Raspberry-2.3.1.tar.gz",
+   "size": 44409532,
+   "sha512": "NHBLcwGh55hIRm/gbqkZICngUlWvDdaBMLc39jGjZhwbaT+X+KfARPwLUShRI6MgGGktH59US7ui7XkLAp6WnQ==",
+   "signature": "uiKcWmVPfIf1-BkLfge8CUZvRr0jWQu8gfXldFr_zt-2fMWYktlRohgDiYFTjkEVB48aRQg6-K0b9pODxilcAg"
   }
  }
 }
