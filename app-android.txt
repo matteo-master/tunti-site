@@ -1,4 +1,4 @@
-code=19
-version=2.3.1
-url=https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Android-2.3.1.apk
-sha256=ef39893ff667ca5cedbdb2c470a707943805400cec95f482281b90afa9ac601b
+code=20
+version=2.3.2
+url=https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Android-2.3.2.apk
+sha256=58e6f71b7b020eb13036881172d0388a0f48f5880a0cec752d8d0859334c9846

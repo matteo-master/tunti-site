@@ -1,29 +1,29 @@
 {
- "version": "2.3.0",
- "url": "https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Setup-2.3.0.exe",
- "size": 1732713840,
- "sha512": "SglIDnUJhHkB+ca5F2u77FDybaQ4JxZ0UK+rxKiQ1p9BgFLGbDx3HJ6108YZ6M1YI6HYW5TEUdgkcDP1mLbqxA==",
- "signature": "-1a4pqylzX-ZaUrJgKEDKQllq8eZRle6zKhVtmhlRwkCKrSmzffwmr9eBpmqaFzb9rsb3gP6HL7ln7Uo6tUgCg",
- "date": "2027-01-01T23:10:43.928Z",
+ "version": "2.3.2",
+ "url": "https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Setup-2.3.2.exe",
+ "size": 1732722351,
+ "sha512": "MFx5Sm2FnA8PD+8lIxPOnk4KOY5KjwRC5YeCUAgK47e5lB8uXQPqWpVzfhN4EYOj+IA2TRuKesli0jPA9hks4g==",
+ "signature": "9wT3tbgcn6Mb8DKZobSOFtIWfXp0Lnfkg2dvncnd-VtDXoh_R5JMaHBbEJ_3A1LJEIOdVhLwbADq6x0RynWrDA",
+ "date": "2027-01-02T02:03:59.630Z",
  "notes": {
-  "it": "Nuovo: Addestramento. Dai a un modello i tuoi esempi e impara il tuo modo di rispondere e le risposte che si ripetono, solo sul tuo dispositivo. I modelli piccoli possono ancora sbagliare i fatti: provalo prima di usarlo. Serve una scheda NVIDIA da 4 GB oppure un processore veloce con 12 GB di memoria.",
-  "es": "Nuevo: Entrenamiento. Dale a un modelo tus ejemplos y aprende tu forma de responder y las respuestas que se repiten, solo en tu dispositivo. Los modelos pequeños todavía pueden equivocarse en los datos: pruébalo antes de usarlo. Hace falta una tarjeta NVIDIA de 4 GB o un procesador rápido con 12 GB de memoria.",
-  "en": "New: Training. Give a model your examples and it learns your way of answering and the answers that come back often, only on your device. Small models can still get facts wrong: try it before you use it. It takes an NVIDIA card of 4 GB, or a fast processor with 12 GB of memory."
+  "it": "Se l'account non è collegato, se il piano è finito o se manca la rete, Tunti ora ti dice cosa è successo e cosa fare. L'ora e la data arrivano subito. Se un'AI gratuita è occupata, Tunti aspetta meno e passa a un'altra. La preparazione della scheda per il Raspberry è stata corretta.",
+  "es": "Si la cuenta no está conectada, si el plan ha terminado o si no hay red, Tunti ahora te dice qué ha pasado y qué hacer. La hora y la fecha llegan al momento. Si una IA gratuita está ocupada, Tunti espera menos y pasa a otra. Se ha corregido la preparación de la tarjeta para la Raspberry.",
+  "en": "If the account is not connected, the plan has ended or the network is missing, Tunti now tells you what happened and what to do. The time and the date come at once. If a free AI is busy, Tunti waits less and moves to another. The preparation of the card for the Raspberry has been fixed."
  },
  "packages": {
   "universal": {
-   "version": "2.3.1",
-   "url": "https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Universal-2.3.1.tar.gz",
-   "size": 44349940,
-   "sha512": "zH5RswDyC936IprbpStYdNaRJMlgpwX6D5SQfN9kcA5NLma6BIHOOgzmJgXw6HNhiew4PPvVb6+7ENbfQXyOoA==",
-   "signature": "fc-iHak3WrTjasz0nIE8PdV9fSocYstJZO-uS6lpo1xU7L1aIY4TNuvvG7B33My5BpMrBbhmvoMrIa_5gEQ3Cw"
+   "version": "2.3.2",
+   "url": "https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Universal-2.3.2.tar.gz",
+   "size": 44374400,
+   "sha512": "BId30FHwO8fosgItAh0nr9qLH98uw3HR+wqFK6v7ApxZPKkb862/ZR3L87f4gBfnKwkMfPcWMZjXcYFaDLFVPA==",
+   "signature": "oYspHW4oDJsRWZ-vISAxZQqCfUl2hvlU7exvJhHC4mf-P02Sh3KHICmdwxWQBVceGwgYPYD_j4-ea0PJmfHrCA"
   },
   "raspberry": {
-   "version": "2.3.1",
-   "url": "https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Raspberry-2.3.1.tar.gz",
-   "size": 44409532,
-   "sha512": "NHBLcwGh55hIRm/gbqkZICngUlWvDdaBMLc39jGjZhwbaT+X+KfARPwLUShRI6MgGGktH59US7ui7XkLAp6WnQ==",
-   "signature": "uiKcWmVPfIf1-BkLfge8CUZvRr0jWQu8gfXldFr_zt-2fMWYktlRohgDiYFTjkEVB48aRQg6-K0b9pODxilcAg"
+   "version": "2.3.2",
+   "url": "https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Raspberry-2.3.2.tar.gz",
+   "size": 44433716,
+   "sha512": "R6oHtbMSLku3SlJJwBCT55FKTvvqSMqDKMjcJuBR+a7Q3uHKKVOpjzeVoicPUEcbXqgCF8EXVYEQuOt921tTxA==",
+   "signature": "WQlSL56HvtMpDnNd1VLWuyFdv4PBR-5Bx1V9s-jj_dBFhvTwc-ANOW8wdx4SnypvgVMSOUGj7EkM1iMDGI23CA"
   }
  }
 }

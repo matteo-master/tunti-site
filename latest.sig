@@ -1,5 +1,5 @@
 {
- "version": "2.3.0",
- "sha512": "SglIDnUJhHkB+ca5F2u77FDybaQ4JxZ0UK+rxKiQ1p9BgFLGbDx3HJ6108YZ6M1YI6HYW5TEUdgkcDP1mLbqxA==",
- "signature": "-1a4pqylzX-ZaUrJgKEDKQllq8eZRle6zKhVtmhlRwkCKrSmzffwmr9eBpmqaFzb9rsb3gP6HL7ln7Uo6tUgCg"
+ "version": "2.3.2",
+ "sha512": "MFx5Sm2FnA8PD+8lIxPOnk4KOY5KjwRC5YeCUAgK47e5lB8uXQPqWpVzfhN4EYOj+IA2TRuKesli0jPA9hks4g==",
+ "signature": "9wT3tbgcn6Mb8DKZobSOFtIWfXp0Lnfkg2dvncnd-VtDXoh_R5JMaHBbEJ_3A1LJEIOdVhLwbADq6x0RynWrDA"
 }
