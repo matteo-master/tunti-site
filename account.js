@@ -8,10 +8,30 @@
   var changingPassword = false;
   var resetView = new URLSearchParams(location.search).get("recupero") === "1";
   var L = { it: 0, en: 1, es: 2 };
+  // The plan picked on the home page (?piano=base|pro): kept in this browser, because coming back from Google or from the e-mail loses the address.
+  var PICK = (function () {
+    var p = new URLSearchParams(location.search).get("piano");
+    try {
+      if (p === "base" || p === "pro") localStorage.setItem("tunti-piano", JSON.stringify({ p: p, at: Date.now() }));
+      else { var k = JSON.parse(localStorage.getItem("tunti-piano") || "null"); p = k && Date.now() - k.at < 172800000 ? k.p : ""; }
+    } catch (e) {}
+    return p === "base" || p === "pro" ? p : "";
+  })();
+  function paintTop(signedIn, hasPlan) { var t = PICK && !hasPlan; $("tTitle").textContent = tx(t ? "titleTry" : "title"); $("tSub").textContent = signedIn ? "" : tx(t ? "subTry" : "sub"); }
   var lang = (function () { try { var s = localStorage.getItem("tunti-lang"); if (s && s in L) return s; } catch (e) {} var n = (navigator.language || "it").slice(0, 2); return n in L ? n : "en"; })();
   var T = {
+    getB: ["Scarica Tunti", "Download Tunti", "Descargar Tunti"],
+    getP: ["Scarica Tunti sul computer e accedi con questo stesso account: si attiva da solo. Sei dal telefono? Da lì puoi mandarti il link.", "Download Tunti on your computer and sign in with this same account: it activates by itself. On your phone? You can send yourself the link from there.", "Descarga Tunti en el ordenador y entra con esta misma cuenta: se activa solo. ¿Estás en el móvil? Desde ahí puedes enviarte el enlace."],
+    getT: ["Ora installa Tunti", "Now install Tunti", "Ahora instala Tunti"],
+    whatP: ["Fino a 3 dispositivi, controllo del telefono, Unreal Engine, video e 3D.", "Up to 3 devices, phone control, Unreal Engine, video and 3D.", "Hasta 3 dispositivos, control del móvil, Unreal Engine, vídeo y 3D."],
+    whatB: ["Tunti completo su 1 computer.", "Complete Tunti on 1 computer.", "Tunti completo en 1 ordenador."],
+    chosen: ["Il piano che hai scelto", "The plan you chose", "El plan que has elegido"],
+    welcome: ["Ultimo passo: scegli il piano", "Last step: pick your plan", "Último paso: elige tu plan"],
+    isNew: ["Sei nuovo? Scrivi la tua e-mail, scegli una password e premi «Crea account».", "New here? Type your e-mail, choose a password and press “Create account”.", "¿Eres nuevo? Escribe tu correo, elige una contraseña y pulsa «Crear cuenta»."],
+    subTry: ["Entra con Google o crea un account con la tua e-mail. Poi inserisci la carta: oggi paghi 0 €.", "Sign in with Google or create an account with your e-mail. Then add your card: you pay €0 today.", "Entra con Google o crea una cuenta con tu correo. Después añade la tarjeta: hoy pagas 0 €."],
+    titleTry: ["Attiva i 7 giorni gratis", "Start your 7 free days", "Activa tus 7 días gratis"],
     title: ["Il tuo profilo Tunti", "Your Tunti profile", "Tu perfil de Tunti"],
-    sub: ["Accedi con Google o con e-mail e password: qui vedi lo stato della licenza, il piano e i dispositivi.", "Sign in with Google or with e-mail and password: here you see your licence state, your plan and your devices.", "Inicia sesión con Google o con correo y contraseña: aquí ves el estado de tu licencia, tu plan y tus dispositivos."],
+    sub: ["Accedi con Google o con e-mail e password: qui attivi la prova e vedi il piano e i dispositivi.", "Sign in with Google or with e-mail and password: here you start the trial and see your plan and devices.", "Entra con Google o con correo y contraseña: aquí activas la prueba y ves tu plan y tus dispositivos."],
     or: ["oppure con e-mail e password", "or with e-mail and password", "o con correo y contraseña"],
     email: ["E-mail", "E-mail", "Correo"],
     pass: ["Password (almeno 8 caratteri)", "Password (at least 8 characters)", "Contraseña (al menos 8 caracteres)"],
@@ -40,22 +60,22 @@
     soon: ["Gli account aprono a breve: il sistema è pronto e in fase di attivazione.", "Accounts open soon: the system is ready and being switched on.", "Las cuentas abren pronto: el sistema está listo y en activación."],
     who: ["Accesso fatto come", "Signed in as", "Sesión iniciada como"],
     out: ["Esci", "Sign out", "Cerrar sesión"],
-    noplan: ["Nessun piano attivo. Inizia la prova gratis di 7 giorni: inserisci la carta, per 7 giorni paghi 0 €, poi parte il mese se non disdici.", "No active plan. Start the 7-day free trial: add your card, you pay €0 for 7 days, then the month starts unless you cancel.", "Ningún plan activo. Empieza la prueba gratis de 7 días: añade tu tarjeta, pagas 0 € durante 7 días y luego empieza el mes si no cancelas."],
+    noplan: ["Scegli un piano e inserisci la carta su Gumroad: oggi paghi 0 €. Dopo 7 giorni parte il mese, se non disdici prima.", "Pick a plan and add your card on Gumroad: you pay €0 today. After 7 days the month starts, unless you cancel before.", "Elige un plan y añade la tarjeta en Gumroad: hoy pagas 0 €. Después de 7 días empieza el mes, si no cancelas antes."],
     plan: ["Il tuo piano", "Your plan", "Tu plan"],
     renews: ["si rinnova il", "renews on", "se renueva el"],
     trial: ["prova gratuita: il primo addebito è il", "free trial: the first charge is on", "prueba gratuita: el primer cobro es el"],
     ends: ["attivo fino al", "active until", "activo hasta el"],
     pastdue: ["pagamento non riuscito: aggiorna la carta", "payment failed: update your card", "pago fallido: actualiza la tarjeta"],
     manage: ["Gestisci abbonamento (carta, piano, disdetta)", "Manage subscription (card, plan, cancel)", "Gestionar suscripción (tarjeta, plan, cancelar)"],
-    buyB: ["Base · 7 giorni gratis, poi 4,99 €/mese", "Base · 7 days free, then €4.99/month", "Base · 7 días gratis, luego 4,99 €/mes"],
-    buyP: ["Pro · 7 giorni gratis, poi 14,99 €/mese", "Pro · 7 days free, then €14.99/month", "Pro · 7 días gratis, luego 14,99 €/mes"],
+    buyB: ["Base · 7 giorni gratis, poi 4,99\u00a0€/mese", "Base · 7 days free, then €4.99/month", "Base · 7 días gratis, luego 4,99\u00a0€/mes"],
+    buyP: ["Pro · 7 giorni gratis, poi 14,99\u00a0€/mese", "Pro · 7 days free, then €14.99/month", "Pro · 7 días gratis, luego 14,99\u00a0€/mes"],
     devs: ["Dispositivi che usano Tunti", "Devices using Tunti", "Dispositivos que usan Tunti"],
     nodev: ["Nessun dispositivo ancora: apri Tunti sul PC e accedi.", "No device yet: open Tunti on your PC and sign in.", "Ningún dispositivo aún: abre Tunti en tu PC e inicia sesión."],
     remove: ["Rimuovi", "Remove", "Quitar"],
     seen: ["ultimo uso", "last used", "último uso"],
-    after: ["Dopo il pagamento torna in Tunti e premi \"Ho pagato: ricontrolla\".", "After paying, go back to Tunti and press \"I have paid: check again\".", "Tras pagar, vuelve a Tunti y pulsa \"Ya he pagado: comprobar\"."],
+    after: ["Dopo il pagamento torna su questa pagina: il piano compare da solo, di solito in meno di un minuto.", "After paying, come back to this page: your plan appears by itself, usually in less than a minute.", "Después de pagar, vuelve a esta página: el plan aparece solo, normalmente en menos de un minuto."],
     err: ["Qualcosa non è andato:", "Something went wrong:", "Algo ha fallado:"],
-    gum: ["Pagamento sicuro con carta o PayPal tramite Gumroad (IVA inclusa). Usa la stessa e-mail di questo account Google: il piano compare qui dopo il pagamento.", "Secure payment by card or PayPal through Gumroad (VAT included). Use the same e-mail as this Google account: your plan appears here after paying.", "Pago seguro con tarjeta o PayPal a través de Gumroad (IVA incluido). Usa el mismo correo que esta cuenta de Google: el código aparece aquí tras pagar."],
+    gum: ["Pagamento sicuro con carta tramite Gumroad, IVA inclusa. Lascia la stessa e-mail di questo account: serve ad attivare il piano.", "Secure payment by card through Gumroad, VAT included. Keep the same e-mail as this account: it is what activates the plan.", "Pago seguro con tarjeta a través de Gumroad, IVA incluido. Deja el mismo correo de esta cuenta: sirve para activar el plan."],
     copied: ["Copiato", "Copied", "Copiado"]
   };
   var tx = function (k) { return T[k][L[lang]]; };
@@ -212,10 +232,11 @@
     if (!URL_ || !C.anonKey) { box.innerHTML = '<p class="sub">' + esc(tx("soon")) + "</p>"; paintError(); return; }
     if (resetView) return recoveryForm();
     if (!s) {
+      paintTop(false, false);
       box.innerHTML = '<div class="auth"><button class="btn" id="gbtn">' + esc(tx("google")) + '</button><p class="auth-or"><span>' + esc(tx("or")) + '</span></p>' +
         '<label class="fld"><span>' + esc(tx("email")) + '</span><input id="em" class="in" type="email" autocomplete="email" placeholder="nome@esempio.com"></label>' +
         '<label class="fld"><span>' + esc(tx("pass")) + '</span><input id="pw" class="in" type="password" autocomplete="current-password" placeholder="••••••••"></label>' +
-        '<div class="auth-row"><button class="btn" id="pin">' + esc(tx("signin")) + '</button><button class="btn btn-line" id="pup">' + esc(tx("signup")) + '</button></div><a href="#" id="pfg" class="auth-link">' + esc(tx("forgot")) + '</a><p class="auth-msg" id="pmsg" aria-live="polite"></p></div>';
+        '<div class="auth-row"><button class="btn" id="pin">' + esc(tx("signin")) + '</button><button class="btn btn-line" id="pup">' + esc(tx("signup")) + '</button></div><p class="small">' + esc(tx("isNew")) + '</p><a href="#" id="pfg" class="auth-link">' + esc(tx("forgot")) + '</a><p class="auth-msg" id="pmsg" aria-live="polite"></p></div>';
       $("gbtn").onclick = login;
       var em = function () { return $("em").value.trim(); }, pw = function () { return $("pw").value; };
       var okIn = function () { return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em()) && pw().length >= 8; };
@@ -237,7 +258,9 @@
     var h = '<p class="who">' + esc(tx("who")) + " <b>" + esc(s.email) + '</b> · <a href="#" id="out">' + esc(tx("out")) + "</a></p>";
     var last = (subs || [])[0];
     var endedAt = !act.length && last ? (last.ends_at || last.renews_at || null) : null;
-    h += '<div class="card"><h3>' + esc(tx("lic")) + ': <span style="color:' + (act.length ? "#7dff00" : "#ff6b6b") + '">' + esc(act.length ? tx("licOn") : tx("licOff")) + "</span></h3>" +
+    paintTop(true, act.length > 0);
+    // someone who never had a plan sees the next step, not a red "blocked"
+    if (act.length || last) h += '<div class="card"><h3>' + esc(tx("lic")) + ': <span style="color:' + (act.length ? "#7dff00" : "#ff6b6b") + '">' + esc(act.length ? tx("licOn") : tx("licOff")) + "</span></h3>" +
       (act.length ? "" : '<p>' + (endedAt ? esc(tx("licEnded")) + " " + esc(day(endedAt)) + ". " : "") + esc(tx("renewNow")) + "</p>") +
       (act.length ? '<p class="small">' + esc(tx("auto")) + "</p>" : "") + "</div>";
     if (act.length) {
@@ -246,14 +269,19 @@
         (x.status === "past_due" ? esc(tx("pastdue")) : x.status === "cancelled" ? esc(tx("ends")) + " " + esc(day(x.ends_at)) : x.status === "on_trial" && x.renews_at ? esc(tx("trial")) + " " + esc(day(x.renews_at)) : x.renews_at ? esc(tx("renews")) + " " + esc(day(x.renews_at)) : "") + "</p>" +
         (x.portal_url ? '<a class="btn" href="' + esc(x.portal_url) + '" rel="noopener">' + esc(tx("manage")) + "</a>" : "") + "</div>";
     } else {
-      h += '<div class="card"><p>' + esc(tx("noplan")) + '</p><div class="row">' +
-        // Paddle only once its live account is approved; Gumroad works now (card or PayPal)
-        (paddleLive && C.priceBase ? '<button class="btn" id="buyB">' + esc(tx("buyB")) + "</button>" : C.gumroadBase ? '<a class="btn" href="' + esc(gumLink(C.gumroadBase, s)) + '" rel="noopener">' + esc(tx("buyB")) + "</a>" : "") +
-        (paddleLive && C.pricePro ? '<button class="btn" id="buyP">' + esc(tx("buyP")) + "</button>" : C.gumroadPro ? '<a class="btn" href="' + esc(gumLink(C.gumroadPro, s)) + '" rel="noopener">' + esc(tx("buyP")) + "</a>" : "") +
+      // Paddle only once its live account is approved; Gumroad works now (card)
+      var offer = function (id, first) {
+        var pro = id === "pro", cls = first ? "btn" : "btn btn-line", label = esc(tx(pro ? "buyP" : "buyB")), gum = pro ? C.gumroadPro : C.gumroadBase;
+        var b = paddleLive && (pro ? C.pricePro : C.priceBase) ? '<button class="' + cls + '" id="' + (pro ? "buyP" : "buyB") + '">' + label + "</button>" : gum ? '<a class="' + cls + '" href="' + esc(gumLink(gum, s)) + '" rel="noopener">' + label + "</a>" : "";
+        return b && '<div class="offer' + (PICK === id ? " picked" : "") + '">' + (PICK === id ? '<span class="offer-tag">' + esc(tx("chosen")) + "</span>" : "") + b + '<p class="small">' + esc(tx(pro ? "whatP" : "whatB")) + "</p></div>";
+      };
+      h += '<div class="card">' + (last ? "" : "<h3>" + esc(tx("welcome")) + "</h3>") + "<p>" + esc(tx("noplan")) + "</p>" +
+        (PICK === "base" ? offer("base", true) + offer("pro") : PICK === "pro" ? offer("pro", true) + offer("base") : offer("base", true) + offer("pro", true)) +
         (!paddleLive && (C.gumroadBase || C.gumroadPro) ? '<p class="small">' + esc(tx("gum")) + "</p>" : "") +
-        '</div><p class="small">' + esc(tx("after")) + "</p></div>";
+        '<p class="small">' + esc(tx("after")) + "</p></div>";
     }
-    h += '<div class="card"><h3>' + esc(tx("devs")) + "</h3>" + ((devs || []).length ? "<ul class=\"devs\">" + devs.map(function (d) {
+    if (act.length && !(devs || []).length) h += '<div class="card"><h3>' + esc(tx("getT")) + "</h3><p>" + esc(tx("getP")) + '</p><a class="btn" href="index.html#scarica">' + esc(tx("getB")) + "</a></div>";
+    if (act.length || (devs || []).length) h += '<div class="card"><h3>' + esc(tx("devs")) + "</h3>" + ((devs || []).length ? "<ul class=\"devs\">" + devs.map(function (d) {
       return "<li><span>" + esc(d.name || "PC") + " · " + esc(d.kind) + " · " + esc(tx("seen")) + " " + esc(day(d.last_seen)) + '</span><button class="mini" data-m="' + esc(d.machine_id) + '">' + esc(tx("remove")) + "</button></li>";
     }).join("") + "</ul>" : "<p>" + esc(tx("nodev")) + "</p>") + "</div>";
     box.innerHTML = h;
@@ -300,7 +328,7 @@
   function setLang(l) {
     lang = l; try { localStorage.setItem("tunti-lang", l); } catch (e) {}
     document.documentElement.lang = l;
-    $("tTitle").textContent = tx("title"); $("tSub").textContent = tx("sub");
+    paintTop(!!load(), false);
     Array.prototype.forEach.call(document.querySelectorAll(".langs button"), function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === l)); });
     refresh();
   }

@@ -12,10 +12,15 @@
 <meta property="og:url" content="https://tunti.eu/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#080B16">
+<link rel="alternate" hreflang="it" href="https://tunti.eu/?lang=it">
+<link rel="alternate" hreflang="en" href="https://tunti.eu/?lang=en">
+<link rel="alternate" hreflang="es" href="https://tunti.eu/?lang=es">
+<link rel="alternate" hreflang="x-default" href="https://tunti.eu/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Tunti","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11","url":"https://tunti.eu/","image":"https://tunti.eu/assets/brand/og-cover.jpg","description":"Agente AI che lavora sul computer: apre i programmi, crea siti, documenti e immagini, sistema i file.","inLanguage":["it","en","es"],"publisher":{"@type":"Organization","name":"VOLTALUNA","url":"https://tunti.eu/"},"offers":[{"@type":"Offer","name":"Tunti Base","price":"4.99","priceCurrency":"EUR"},{"@type":"Offer","name":"Tunti Pro","price":"14.99","priceCurrency":"EUR"}]}</script>
 <link rel="preload" href="assets/brand/fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="assets/brand/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/brand/tunti-aurora-512.jpg">
-<link rel="stylesheet" href="home.css?v=installa1">
+<link rel="stylesheet" href="home.css?v=prova1">
 </head>
 <body>
 <div class="progress" id="progress" aria-hidden="true"></div>
@@ -49,7 +54,7 @@
     <div class="nav-r">
       <button class="langbtn" id="langBtn" aria-label="Lingua / Language / Idioma"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><b>IT</b></button>
       <a href="account.html?v=1961" class="btn btn-ghost btn-sm" id="profileBtn" data-i18n="nav.login">Accedi</a>
-      <a href="#scarica" class="btn btn-primary btn-sm magnet" data-i18n="nav.dl">Scarica</a>
+      <a href="#scarica" class="btn btn-primary btn-sm magnet only-pc" data-i18n="nav.dl">Scarica</a><a href="#piani" class="btn btn-primary btn-sm only-touch" data-i18n="nav.try">Provalo</a>
     </div>
   </div>
 </header>
@@ -65,10 +70,11 @@
     </h1>
     <p class="lead up u1" data-i18n="hero.lead">Tunti è un'intelligenza artificiale che <b>lavora sul tuo computer al posto tuo</b>. Non ti spiega come si fa: apre i programmi, crea, sistema e ti consegna il lavoro finito.</p>
     <div class="cta up u2">
-      <a href="#scarica" class="btn btn-primary btn-lg magnet"><span data-i18n="hero.cta1">Scarica Tunti gratis</span> <span class="arrow down">↓</span></a>
-      <a href="#differenza" class="btn btn-ghost btn-lg magnet" data-i18n="hero.cta2">Perché è diverso</a>
+      <a href="#scarica" class="btn btn-primary btn-lg magnet only-pc"><span data-i18n="hero.cta1">Provalo gratis 7 giorni</span> <span class="arrow down">↓</span></a>
+      <a href="#piani" class="btn btn-primary btn-lg only-touch"><span data-i18n="hero.cta1">Provalo gratis 7 giorni</span> <span class="arrow down">↓</span></a>
+      <a href="#prove" class="btn btn-ghost btn-lg magnet" data-i18n="hero.cta2">Guarda cosa crea</a>
     </div>
-    <div class="hero-note up u3"><span data-i18n="hero.n1">7 giorni gratis</span><span data-i18n="hero.n2">Poi da 4,99&nbsp;€/mese</span><span data-i18n="hero.n3">Nessuna chiave API</span></div>
+    <div class="hero-note up u3"><span data-i18n="hero.n1">7 giorni gratis</span><span data-i18n="hero.n2">Poi da 4,99&nbsp;€/mese</span><span data-i18n="hero.n3">Disdici quando vuoi</span></div>
 
     <div class="stage up u4">
       <div class="demo" id="demoWin" aria-label="Esempio di Tunti al lavoro">
@@ -85,10 +91,28 @@
   </div>
 </section>
 
+<!-- 1b. PROOF: things really made with Tunti's tools -->
+<section id="prove" class="proof">
+  <div class="wrap">
+    <div class="center">
+      <span class="kicker rv" data-i18n="ex.k">Fatto con Tunti</span>
+      <h2 class="rv" style="--d:.08s"><span data-i18n="ex.t1">Tu scrivi una frase.</span> <span class="grad" data-i18n="ex.t2">Questo è il risultato.</span></h2>
+      <p class="sub rv" style="--d:.14s" data-i18n="ex.sub">Esempi usciti davvero dagli strumenti di Tunti.</p>
+    </div>
+    <div class="shots">
+      <figure class="shot tall rv" data-only="it"><video src="assets/prove/tunti-sito.mp4" poster="assets/prove/video.webp" width="540" height="960" controls playsinline preload="none"></video><figcaption><b>Ciao, sono Tunti</b><span>Mi presento in 30 secondi, con l'audio.</span></figcaption></figure>
+      <figure class="shot rv"><img src="assets/prove/sito.webp" width="960" height="640" loading="lazy" decoding="async" alt=""><figcaption><b data-i18n="ex1.q">«Fammi un sito per noleggiare scooter»</b><span data-i18n="ex1.a">Sito completo per computer e telefono, in una cartella tua. Anche la foto l'ha creata Tunti.</span></figcaption></figure>
+      <figure class="shot rv"><img src="assets/prove/3d.webp" width="960" height="640" loading="lazy" decoding="async" alt=""><figcaption><b data-i18n="ex2.q">«Un'auto sportiva in 3D da smontare»</b><span data-i18n="ex2.a">Modello da girare, con 86 pezzi e vista esplosa.</span></figcaption></figure>
+      <figure class="shot rv"><img src="assets/prove/stampa.webp" width="960" height="640" loading="lazy" decoding="async" alt=""><figcaption><b data-i18n="ex3.q">«Un porta telefono per la scrivania»</b><span data-i18n="ex3.a">File STL pronto per la stampante 3D.</span></figcaption></figure>
+      <figure class="shot rv"><img src="assets/prove/unreal.webp" width="960" height="640" loading="lazy" decoding="async" alt=""><figcaption><b data-i18n="ex4.q">«Un gioco horror in un labirinto»</b><span data-i18n="ex4.a">Livello giocabile in Unreal Engine, con il mostro. Piano Pro.</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
 <div class="strip">
-  <p data-i18n="strip">Sceglie da solo tra più di 20 modelli AI gratuiti</p>
+  <p data-i18n="strip">Sceglie da solo tra diversi modelli AI gratuiti</p>
   <div class="marquee"><div class="track" id="track">
-    <span class="chip"><b>DeepSeek</b> V4.1 Flash</span><span class="chip"><b>NVIDIA</b> Nemotron 3 Ultra</span><span class="chip"><b>GLM</b> 5.3 Flash</span><span class="chip"><b>MiMo</b> V2.6 Flash</span><span class="chip"><b>Mistral</b> Codestral</span><span class="chip"><b>Big Pickle</b></span><span class="chip"><b>Nemotron</b> 3.5 Super VL</span><span class="chip"><b>gpt-oss</b> 20B</span><span class="chip"><b>Cohere</b> North Mini Code</span><span class="chip"><b>Beam</b></span><span class="chip"><b>Flint</b> 40B</span><span class="chip"><b>MiniCPM</b>-V 4.7</span><span class="chip"><b>Kokoro</b> voice</span><span class="chip"><b>FLUX</b> images</span>
+    <span class="chip"><b>NVIDIA</b> Nemotron 3.5 Lightning</span><span class="chip"><b>Reflection</b> Beam 1.0</span><span class="chip"><b>INTELLECT</b>-4</span><span class="chip"><b>Upstage</b> Solar Mini 4.5</span><span class="chip"><b>Particle</b>-1</span><span class="chip"><b>Flint</b> 1.1</span><span class="chip"><b>Nemotron</b> 3.5 Super VL</span><span class="chip"><b>MiniCPM</b>-V 4.7</span><span class="chip"><b>gpt-oss</b> 20B</span><span class="chip"><b>Mistral</b> Codestral</span><span class="chip"><b>Kokoro</b> voice</span><span class="chip"><b>Pollinations</b> images</span>
   </div></div>
 </div>
 
@@ -244,7 +268,7 @@
       <article class="cap rv" style="--d:.12s"><div class="cap-h"><div class="ic"><svg viewBox="0 0 24 24"><rect x="2.5" y="7" width="19" height="11" rx="5.5"/><path d="M7 10.5v4M5 12.5h4"/><circle cx="16" cy="11.5" r="1"/><circle cx="18" cy="13.5" r="1"/></svg></div><h3 data-i18n="c3.t">Giochi in Unreal Engine</h3><span class="pro">Pro</span></div>
         <ul data-i18n="c3.l"><li>Progetti veri: prima e terza persona, VR, vista dall'alto, veicoli</li><li>Modelli, texture e cieli gratuiti per ogni scena</li><li>Livelli costruiti con script dell'editor</li><li>Labirinti completi con il mostro che ti insegue</li><li>Prova del gioco anche in multigiocatore</li><li>Creazione del file .exe del gioco (funzione sperimentale)</li></ul></article>
       <article class="cap rv"><div class="cap-h"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 16l4-4 4 4 4-6 4 6"/><rect x="3" y="4" width="18" height="16" rx="2"/></svg></div><h3 data-i18n="c4.t">Immagini, video e 3D</h3></div>
-        <ul data-i18n="c4.l"><li>Immagini originali create con l'AI (non in questa versione Windows)</li><li>Foto con licenza libera trovate per te</li><li>Brevi clip video da una descrizione <span class="pro">Pro</span></li><li>Modello 3D da una foto, pronto da stampare <span class="pro">Pro</span></li><li>File STL per la stampa 3D da una descrizione</li><li>Immagini pronte per i social (non in questa versione Windows)</li></ul></article>
+        <ul data-i18n="c4.l"><li>Immagini originali create con l'AI, gratis e online</li><li>Foto con licenza libera trovate per te</li><li>Brevi clip video da una descrizione <span class="pro">Pro</span></li><li>Modello 3D da una foto, pronto da stampare <span class="pro">Pro</span></li><li>File STL per la stampa 3D da una descrizione</li><li>Immagini pronte per i social</li></ul></article>
       <article class="cap rv" style="--d:.06s"><div class="cap-h"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 12h2M7 8v8M11 5v14M15 9v6M19 7v10"/></svg></div><h3 data-i18n="c5.t">Voce e suoni</h3></div>
         <ul data-i18n="c5.l"><li>Live: parli a voce e ti risponde ad alta voce, con una voce naturale</li><li>Dettatura e scelta di microfono e casse</li><li>Ascolta file audio e video e dice cosa si sente</li><li>Crea effetti sonori e set completi per giochi, siti e video</li><li>Misura volume, ritmo e tonalità</li><li>Legge un testo ad alta voce, anche con la voce di una registrazione <span class="pro">Pro</span></li></ul></article>
       <article class="cap rv" style="--d:.12s"><div class="cap-h"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/></svg></div><h3 data-i18n="c6.t">Guarda con te</h3><span class="pro">Pro</span></div>
@@ -256,11 +280,11 @@
       <article class="cap rv" style="--d:.12s"><div class="cap-h"><div class="ic"><svg viewBox="0 0 24 24"><rect x="6.75" y="2.75" width="10.5" height="18.5" rx="2.75"/><path d="M10.6 5.3h2.8"/></svg></div><h3 data-i18n="c9.t">Il tuo telefono</h3><span class="pro">Pro</span></div>
         <ul data-i18n="c9.l"><li>Controlla iPhone e Android collegati con il cavo</li><li>Legge lo schermo, apre le app, tocca e scrive</li><li>Manda un messaggio in chat in un solo passaggio</li><li>Pubblica post e aggiorna il profilo su Instagram (Android)</li><li>Dal telefono parli con il Tunti del PC: foto, file, voce e chiamata Live</li></ul></article>
       <article class="cap rv"><div class="cap-h"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 7v5l3 2"/><path d="M17 3h4v4"/></svg></div><h3 data-i18n="c10.t">Memoria e abilità</h3></div>
-        <ul data-i18n="c10.l"><li>Memoria permanente: ricorda te e i tuoi progetti</li><li>Ritrova qualsiasi cosa detta in qualsiasi chat</li><li>Chat senza limiti: riassume da solo le parti vecchie</li><li>Impara le tecniche che funzionano e le riusa</li><li>Segue le lezioni che gli insegni tu, come vuoi tu</li><li>Biblioteca di centinaia di guide esperte: programmazione, test, sicurezza, database, design, Unreal</li><li>Installa nuove guide da GitHub</li></ul></article>
+        <ul data-i18n="c10.l"><li>Memoria permanente: ricorda te e i tuoi progetti</li><li>Ritrova qualsiasi cosa detta in qualsiasi chat</li><li>Chat lunghe: riassume da solo le parti vecchie</li><li>Impara le tecniche che funzionano e le riusa</li><li>Segue le lezioni che gli insegni tu, come vuoi tu</li><li>Biblioteca di centinaia di guide esperte: programmazione, test, sicurezza, database, design, Unreal</li><li>Installa nuove guide da GitHub</li></ul></article>
       <article class="cap rv" style="--d:.06s"><div class="cap-h"><div class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><h3 data-i18n="c11.t">Cassaforte e account</h3></div>
         <ul data-i18n="c11.l"><li>Cassaforte cifrata per password e dati personali</li><li>L'AI non vede mai i valori: li scrive solo la tastiera</li><li>Password forti create per ogni nuovo account</li><li>Crea indirizzi e-mail nuovi e legge le mail di conferma</li><li>Funziona solo dopo il tuo consenso esplicito</li></ul></article>
       <article class="cap rv" style="--d:.12s"><div class="cap-h"><div class="ic"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg></div><h3 data-i18n="c12.t">Il cervello</h3></div>
-        <ul data-i18n="c12.l"><li>Sceglie da solo tra più di 20 modelli AI gratuiti</li><li>Se uno è occupato passa al successivo in un istante</li><li>Nessuna chiave API, nessun credito da comprare</li><li>Motore di riserva che funziona anche senza internet</li><li>Collega i tuoi servizi dal pulsante + se vuoi</li><li>Risponde nella tua lingua: italiano, inglese, spagnolo</li></ul></article>
+        <ul data-i18n="c12.l"><li>Sceglie da solo tra diversi modelli AI gratuiti</li><li>Se uno è occupato passa al successivo in un istante</li><li>Nessuna chiave API, nessun credito da comprare</li><li>Motore di riserva che funziona anche senza internet</li><li>Collega i tuoi servizi dal pulsante + se vuoi</li><li>Risponde nella tua lingua: italiano, inglese, spagnolo</li></ul></article>
       <article class="cap rv"><div class="cap-h"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3.75" y="5.25" width="16.5" height="13.5" rx="2"/><rect x="9" y="9.25" width="6" height="5.5" rx="1"/><path d="M6.5 5.25V3.5M9.5 5.25V3.5M12.5 5.25V3.5M15.5 5.25V3.5"/></svg></div><h3 data-i18n="c13.t">Tunti in casa</h3><span class="pro">Pro</span></div>
         <ul data-i18n="c13.l"><li>Tunti Brain: un Raspberry Pi 5 sempre acceso che ti ascolta e ti risponde</li><li>Lo chiami per nome, ti risponde con una voce naturale e vede con la camera</li><li>Si collega da solo a una cassa Bluetooth</li><li>Il PC prepara la scheda SD con tutto già installato</li><li>Tunti Face: uno schermo touch sulla scrivania con la faccia di Tunti e il tasto STOP</li></ul></article>
       <article class="cap rv" style="--d:.06s"><div class="cap-h"><div class="ic"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg></div><h3 data-i18n="c14.t">Lavora in modo ordinato</h3></div>
@@ -274,18 +298,18 @@
   <div class="wrap">
     <div class="center">
       <span class="kicker rv" data-i18n="start.k">Come si inizia</span>
-      <h2 class="rv" style="--d:.08s"><span data-i18n="start.t1">Pronto in due minuti.</span><br><span class="grad" data-i18n="start.t2">Senza niente da configurare.</span></h2>
+      <h2 class="rv" style="--d:.08s"><span data-i18n="start.t1">Tre passi e parte.</span><br><span class="grad" data-i18n="start.t2">Senza niente da configurare.</span></h2>
     </div>
     <div class="steps" id="steps">
       <div class="line"><i id="stepsLine"></i></div>
-      <div class="step"><div class="n">1</div><h3 data-i18n="s1.t">Scarica</h3><p data-i18n="s1.p">Installi Tunti su Windows come un programma qualsiasi. Si aggiorna da solo.</p></div>
-      <div class="step"><div class="n">2</div><h3 data-i18n="s2.t">Accedi</h3><p data-i18n="s2.p">Entri con Google e scegli un piano: Tunti si attiva da solo e i primi 7 giorni sono gratis.</p></div>
-      <div class="step"><div class="n">3</div><h3 data-i18n="s3.t">Chiedi</h3><p data-i18n="s3.p">Scrivi o parla. Tunti fa il lavoro e ti mostra ogni passo mentre lo fa.</p></div>
+      <div class="step"><div class="n">1</div><h3 data-i18n="s1.t">Scarica</h3><p data-i18n="s1.p">Installi Tunti sul computer come un programma qualsiasi. Il file è grande, 1,73 GB: con una linea normale bastano pochi minuti.</p></div>
+      <div class="step"><div class="n">2</div><h3 data-i18n="s2.t">Attiva la prova</h3><p data-i18n="s2.p">Entri con Google o con la tua e-mail, scegli un piano e inserisci la carta. Oggi paghi 0&nbsp;€, e per 7 giorni puoi disdire senza spendere nulla.</p></div>
+      <div class="step"><div class="n">3</div><h3 data-i18n="s3.t">Chiedi</h3><p data-i18n="s3.p">Apri Tunti, accedi con lo stesso account e scrivi o parla. Fa il lavoro e ti mostra ogni passo.</p></div>
     </div>
     <div class="nums">
-      <div class="num rv"><b><span data-count="20">20</span>+</b><span data-i18n="n1">modelli AI gratuiti, scelti da solo</span></div>
+      <div class="num rv"><b><span data-count="10">10</span>+</b><span data-i18n="n1">modelli AI gratuiti, scelti da solo</span></div>
       <div class="num rv" style="--d:.08s"><b>0</b><span data-i18n="n2">chiavi API e crediti da comprare</span></div>
-      <div class="num rv" style="--d:.16s"><b>∞</b><span data-i18n="n3">memoria e conversazioni senza limite</span></div>
+      <div class="num rv" style="--d:.16s"><b>7</b><span data-i18n="n3">giorni per provarlo a 0&nbsp;€</span></div>
       <div class="num rv" style="--d:.24s"><b data-count="2000" data-fmt="1">2.000</b><span data-i18n="n4">passi per un solo compito</span></div>
     </div>
   </div>
@@ -299,7 +323,7 @@
       <h2 class="rv" style="--d:.08s"><span data-i18n="dev.t1">Sul PC, sul telefono,</span> <span class="grad" data-i18n="dev.t2">in casa.</span></h2>
     </div>
     <div class="grid3">
-      <div class="card tilt rv"><div class="ic"><svg viewBox="0 0 24 24"><rect x="4.25" y="5" width="15.5" height="10.5" rx="1.75"/><path d="M2.75 18.75h18.5"/></svg></div><h3 data-i18n="d1.t">PC Windows</h3><p data-i18n="d1.p">L'agente completo: usa il computer, programma, crea e ricorda tutto.</p></div>
+      <div class="card tilt rv"><div class="ic"><svg viewBox="0 0 24 24"><rect x="4.25" y="5" width="15.5" height="10.5" rx="1.75"/><path d="M2.75 18.75h18.5"/></svg></div><h3 data-i18n="d1.t">Computer</h3><p data-i18n="d1.p">L'agente completo su Windows 10 e 11: usa il computer, programma, crea e ricorda. Mac e Linux sono in Beta.</p></div>
       <div class="card tilt rv" style="--d:.08s"><div class="ic"><svg viewBox="0 0 24 24"><rect x="6.75" y="2.75" width="10.5" height="18.5" rx="2.75"/><path d="M10.6 5.3h2.8"/></svg></div><h3 data-i18n="d2.t">Telefono</h3><p data-i18n="d2.p">Parli con il Tunti del tuo PC da qualsiasi stanza: foto, file e voce.</p></div>
       <div class="card tilt rv" style="--d:.16s"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3.75" y="5.25" width="16.5" height="13.5" rx="2"/><rect x="9" y="9.25" width="6" height="5.5" rx="1"/><path d="M6.5 5.25V3.5M9.5 5.25V3.5M12.5 5.25V3.5M15.5 5.25V3.5"/></svg></div><h3 data-i18n="d3.t">Raspberry Pi 5</h3><p data-i18n="d3.p">Un assistente di casa sempre acceso: lo chiami per nome e ti risponde con una voce naturale.</p></div>
     </div>
@@ -314,8 +338,8 @@
     </div>
     <div class="grid3">
       <div class="card tilt rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h3 data-i18n="t1.t">Ti chiede il permesso</h3><p data-i18n="t1.p">Prima di controllare lo schermo te lo chiede, e puoi fermarlo in qualsiasi momento.</p></div>
-      <div class="card tilt rv" style="--d:.08s"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 19h16"/></svg></div><h3 data-i18n="t2.t">Aggiornamenti firmati</h3><p data-i18n="t2.p">Ogni nuova versione è firmata e verificata prima dell'installazione, e te lo chiede prima.</p></div>
-      <div class="card tilt rv" style="--d:.16s"><div class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><h3 data-i18n="t3.t">Pagamenti protetti</h3><p data-i18n="t3.p">Paghi con Paddle o Gumroad: i dati della carta non passano mai da noi. <a href="sicurezza.html" style="color:var(--green)">→</a></p></div>
+      <div class="card tilt rv" style="--d:.08s"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 19h16"/></svg></div><h3 data-i18n="t2.t">Aggiornamenti firmati</h3><p data-i18n="t2.p">Si aggiorna da solo. Ogni nuova versione è firmata da noi e viene controllata prima di installarsi.</p></div>
+      <div class="card tilt rv" style="--d:.16s"><div class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><h3 data-i18n="t3.t">Pagamenti protetti</h3><p data-i18n="t3.p">Paghi con carta su Gumroad: i dati della carta non passano mai da noi. <a href="sicurezza.html" style="color:var(--green)">→</a></p></div>
     </div>
   </div>
 </section>
@@ -326,17 +350,17 @@
     <div class="center">
       <span class="kicker rv" data-i18n="pr.k">Prezzi</span>
       <h2 class="rv" style="--d:.08s"><span data-i18n="pr.t1">7 giorni gratis.</span> <span class="grad" data-i18n="pr.t2">Poi scegli tu.</span></h2>
-      <p class="sub rv" style="--d:.14s" data-i18n="pr.sub">Accedi con Google, scegli il piano e inserisci la carta: per 7 giorni paghi 0&nbsp;€. Disdici quando vuoi con due clic.</p>
+      <p class="sub rv" style="--d:.14s" data-i18n="pr.sub">Scegli il piano, entra con Google o con la tua e-mail e inserisci la carta: per 7 giorni paghi 0&nbsp;€. Disdici quando vuoi con due clic.</p>
     </div>
     <div class="plans">
       <div class="plan rv"><div class="tag" data-i18n="p1.tag">Per iniziare</div><h3>Tunti Base</h3><div class="price">4,99&nbsp;€ <span data-i18n="p.per">/ mese</span></div>
-        <ul><li data-i18n="p1.a">Tunti completo su 1 PC</li><li data-i18n="p1.b">Tutti i modelli AI gratuiti inclusi</li><li data-i18n="p1.c">Memoria infinita e aggiornamenti automatici</li><li data-i18n="p.free">I primi 7 giorni sono gratis</li></ul>
-        <a class="btn btn-ghost magnet" href="account.html?v=1961" data-i18n="p.cta">Inizia la prova gratis</a></div>
+        <ul><li data-i18n="p1.a">Tunti completo su 1 PC</li><li data-i18n="p1.b">Tutti i modelli AI gratuiti inclusi</li><li data-i18n="p1.c">Memoria permanente e aggiornamenti automatici</li><li data-i18n="p.free">I primi 7 giorni sono gratis</li></ul>
+        <a class="btn btn-ghost magnet" href="account.html?piano=base" data-i18n="p.cta">Inizia la prova gratis</a><p class="plan-note" data-i18n="p.note">Oggi paghi 0&nbsp;€. Dopo 7 giorni parte il mese e si rinnova da solo: se disdici prima, non spendi nulla.</p></div>
       <div class="plan feat rv" style="--d:.1s"><div class="tag" data-i18n="p2.tag">Consigliato</div><h3>Tunti Pro</h3><div class="price">14,99&nbsp;€ <span data-i18n="p.per">/ mese</span></div>
         <ul><li data-i18n="p2.a">Fino a 3 dispositivi (PC e Tunti Brain)</li><li data-i18n="p2.b">Controllo del telefono, Unreal Engine, video e 3D</li><li data-i18n="p2.c">Tutto quello di Base</li><li data-i18n="p.free">I primi 7 giorni sono gratis</li></ul>
-        <a class="btn btn-primary magnet" href="account.html?v=1961" data-i18n="p.cta">Inizia la prova gratis</a></div>
+        <a class="btn btn-primary magnet" href="account.html?piano=pro" data-i18n="p.cta">Inizia la prova gratis</a><p class="plan-note" data-i18n="p.note">Oggi paghi 0&nbsp;€. Dopo 7 giorni parte il mese e si rinnova da solo: se disdici prima, non spendi nulla.</p></div>
     </div>
-    <p class="sub plan-foot rv" data-i18n="pr.foot">Pagamento sicuro con carta o PayPal, IVA inclusa. Dopo il pagamento accedi in Tunti con lo stesso account: si attiva da solo, senza codici da copiare.</p>
+    <p class="sub plan-foot rv" data-i18n="pr.foot">Pagamento sicuro con carta, IVA inclusa. Poi accedi in Tunti con lo stesso account: si attiva da solo, senza codici da copiare.</p>
   </div>
 </section>
 
@@ -346,20 +370,30 @@
     <div class="center">
       <span class="kicker rv" data-i18n="dl.k">Scarica</span>
       <h2 class="rv" style="--d:.08s" data-i18n="dl.t">Inizia adesso.</h2>
-      <p class="sub rv" style="--d:.14s" data-i18n="dl.sub">Tunti 2.3.2 per Windows. Installi, accedi con il tuo account e scegli un piano: i primi 7 giorni sono gratis.</p>
+      <p class="sub rv" style="--d:.14s" data-i18n="dl.sub">Tunti 2.3.2 per Windows. Scaricalo, e mentre aspetti attiva i 7 giorni gratis.</p>
     </div>
     <div class="dl rv">
       <div class="dl-in">
-        <div class="dl-row">
+        <div class="dl-touch only-touch">
+          <h4 data-i18n="dl.t1">Sei dal telefono?</h4>
+          <p data-i18n="dl.t2">Tunti si installa sul computer. Mandati il link e aprilo da lì: intanto puoi già attivare la prova da qui.</p>
+          <div class="dl-touch-b"><button type="button" class="btn btn-primary" id="sendLink" data-i18n="dl.t3">Mandami il link</button><a class="btn btn-ghost" href="#piani" data-i18n="dl.t4">Attiva la prova</a></div>
+          <p class="dl-msg" id="sendMsg" role="status"></p>
+        </div>
+        <div class="dl-row only-pc">
           <div><h4 data-i18n="dl.pc">Tunti per PC</h4><p data-i18n="dl.pcp">Tunti-Setup-2.3.2.exe · Windows 10/11 · 1,73 GB (include il motore offline di riserva)</p><div class="hash" id="pcHash">SHA-256: CA18BF7AEFD68B72F71F2D1855382E146E73616EE7950315F19FE8A5FFFF6FC1</div></div>
-          <a class="btn btn-primary magnet" href="https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Setup-2.3.2.exe?download=true"><span data-i18n="dl.pcb">Scarica per PC</span> <span class="arrow down">↓</span></a>
+          <a class="btn btn-primary magnet" href="https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Setup-2.3.2.exe?download=true" id="dlPc"><span data-i18n="dl.pcb">Scarica per PC</span> <span class="arrow down">↓</span></a>
+        </div>
+        <div class="dl-row dl-next only-pc" id="dlNext">
+          <div><h4 data-i18n="dl.nx1">Mentre scarica: attiva i 7 giorni gratis</h4><p data-i18n="dl.nx2">Senza un piano Tunti non parte. Crei l'account, scegli Base o Pro e inserisci la carta: oggi paghi 0&nbsp;€.</p></div>
+          <a class="btn btn-primary magnet" href="#piani"><span data-i18n="dl.t4">Attiva la prova</span> <span class="arrow">→</span></a>
         </div>
         <div class="dl-row">
           <div><h4 data-i18n="dl.any">Mac, Linux, Raspberry Pi e altri</h4><p data-i18n="dl.anyp">Un solo comando: tunti.eu riconosce il dispositivo e installa la versione giusta. Beta.</p><div class="hash"><code>curl -fsSL https://tunti.eu/install | sh</code></div></div>
           <a class="btn btn-ghost magnet" href="installa.html"><span data-i18n="dl.anyb">Come si installa</span> <span class="arrow">→</span></a>
         </div>
         <div class="note" data-i18n="dl.winLimit">Tunti crea anche immagini, gratis e online, una alla volta: a volte bisogna aspettare, di solito fino a 45 secondi tra un'immagine e l'altra. Può comparire un piccolo marchio pollinations.ai.</div>
-        <div class="note warn" data-i18n="dl.n2">Windows può mostrare un avviso perché il programma non è ancora firmato: clicca "Maggiori informazioni" e poi "Esegui comunque". Se il download si interrompe, riprende da dove era arrivato.</div>
+        <div class="note warn only-pc" data-i18n="dl.n2">Windows può mostrare un avviso perché il programma non ha ancora una firma Microsoft: clicca "Maggiori informazioni" e poi "Esegui comunque". Se il download si interrompe, riprende da dove era arrivato.</div>
       </div>
     </div>
   </div>
@@ -372,10 +406,13 @@
     <div class="faq rv">
       <details><summary data-i18n="f1.q">In cosa è diverso da una chat AI?</summary><p data-i18n="f1.a">Una chat ti scrive cosa fare. Tunti lo fa: apre i programmi, usa mouse e tastiera, crea i file e controlla che il risultato sia giusto. E si ricorda di te da una conversazione all'altra.</p></details>
       <details><summary data-i18n="f2.q">Serve un account o una chiave API?</summary><p data-i18n="f2.a">Serve solo il tuo account (Google, oppure e-mail e password) con un piano attivo: Tunti si attiva da solo, senza codici da copiare. Chiavi API no: Tunti usa modelli AI gratuiti, e se vuoi puoi collegare i tuoi servizi dal pulsante +.</p></details>
-      <details><summary data-i18n="f3.q">Come funziona la prova gratis?</summary><p data-i18n="f3.a">Accedi con Google nella pagina account, scegli Base o Pro e inserisci la carta: per 7 giorni paghi 0&nbsp;€. Due giorni prima della fine ricevi un promemoria. Se disdici prima, non paghi nulla; altrimenti parte l'abbonamento mensile.</p></details>
-      <details><summary data-i18n="f4.q">C'è un limite di messaggi?</summary><p data-i18n="f4.a">No. Le conversazioni non hanno limite: Tunti riassume da solo le parti vecchie e salva le cose importanti nella memoria permanente.</p></details>
+      <details><summary data-i18n="f3.q">Come funziona la prova gratis?</summary><p data-i18n="f3.a">Scegli Base o Pro, entra con Google o con la tua e-mail e inserisci la carta: per 7 giorni paghi 0&nbsp;€. Due giorni prima della fine ricevi un promemoria. Se disdici prima, non paghi nulla; altrimenti parte l'abbonamento mensile.</p></details>
+      <details><summary data-i18n="f4.q">C'è un limite di messaggi?</summary><p data-i18n="f4.a">Noi non mettiamo un tetto ai messaggi. Le AI gratuite che Tunti usa hanno però limiti loro: nei momenti pieni Tunti passa a un'altra AI e la risposta può tardare. Nelle chat lunghe riassume da solo le parti vecchie e tiene le cose importanti nella memoria.</p></details>
+      <details><summary data-i18n="f7.q">Come si disdice?</summary><p data-i18n="f7.a">Dalla <a href="account.html">pagina account</a> con «Gestisci abbonamento», oppure dal link nella ricevuta. Tunti continua a funzionare fino alla fine del periodo già pagato.</p></details>
+      <details><summary data-i18n="f8.q">Che computer serve?</summary><p data-i18n="f8.a">Windows 10 o 11 a 64 bit, circa 8 GB liberi sul disco e internet. Mac, Linux e Raspberry Pi funzionano, ma sono in Beta: si installano con <a href="installa.html">un comando</a>.</p></details>
+      <details><summary data-i18n="f9.q">Dove finisce quello che scrivo?</summary><p data-i18n="f9.a">Noi non riceviamo le tue chat. Per rispondere, però, Tunti manda la richiesta (il testo e i file, le foto o le schermate che servono) ad AI online gratuite, che possono usarla per addestrarsi: non scrivere password o dati delicati. Con «Solo su questo PC» non usa le AI online. <a href="privacy.html">Tutti i dettagli</a>.</p></details>
       <details><summary data-i18n="f5.q">Funziona anche senza internet?</summary><p data-i18n="f5.a">Sì, con un motore di riserva interno più semplice. Con la connessione usa i modelli online, molto più capaci e veloci.</p></details>
-      <details><summary data-i18n="f6.q">Come si aggiorna?</summary><p data-i18n="f6.a">Da solo: quando esce una nuova versione Tunti ti avvisa e ti chiede se installarla. Ogni aggiornamento è firmato e verificato prima dell'installazione.</p></details>
+      <details><summary data-i18n="f6.q">Come si aggiorna?</summary><p data-i18n="f6.a">Da solo. Quando esce una nuova versione Tunti la scarica, controlla la firma e la installa.</p></details>
     </div>
   </div>
 </section>
@@ -385,22 +422,22 @@
   <div class="wrap">
     <h2 class="rv"><span data-i18n="fin.t1">Il tuo prossimo compito</span><br><span class="grad" data-i18n="fin.t2">lo fa Tunti.</span></h2>
     <p class="sub rv" style="--d:.1s" data-i18n="fin.sub">7 giorni gratis, poi da 4,99&nbsp;€ al mese. Disdici quando vuoi.</p>
-    <div class="cta rv" style="--d:.18s"><a href="#scarica" class="btn btn-primary btn-lg magnet"><span data-i18n="hero.cta1">Scarica Tunti gratis</span> <span class="arrow down">↓</span></a></div>
+    <div class="cta rv" style="--d:.18s"><a href="#piani" class="btn btn-primary btn-lg magnet"><span data-i18n="hero.cta1">Provalo gratis 7 giorni</span> <span class="arrow">→</span></a></div>
   </div>
 </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <span data-i18n="foot">© 2026 VOLTALUNA · Sviluppato a Barcellona · Instagram <a href="https://www.instagram.com/masterbudz_real/" rel="noopener">@masterbudz_real</a> · <a href="https://www.instagram.com/thenyxqueen/" rel="noopener">@thenyxqueen</a>. Tutti i diritti riservati.</span>
+    <span data-i18n="foot">© 2027 VOLTALUNA · Sviluppato a Barcellona · <a href="https://www.instagram.com/tuntiintelligence/" rel="noopener">Instagram</a> · <a href="https://www.tiktok.com/@tuntiintelligence" rel="noopener">TikTok</a> · <a href="mailto:tuntiintelligence@gmail.com">tuntiintelligence@gmail.com</a>. Tutti i diritti riservati.</span>
     <span><a href="#capacita" data-i18n="nav.uses">Cosa fa</a><a href="#scarica" data-i18n="nav.dl">Scarica</a><a href="guida.html" data-i18n="nav.guide">Guida</a><a href="novita.html" data-i18n="nav.news">Novità</a><a href="account.html?v=1961" data-i18n="nav.profile">Profilo</a><a href="sicurezza.html" data-i18n="foot.sec">Sicurezza</a><a href="termini.html" data-i18n="foot.terms">Termini</a><a href="privacy.html">Privacy</a><a href="licenza.txt" data-i18n="foot.lic">Licenza</a><a href="https://github.com/matteo-master/tunti" rel="noopener">GitHub</a></span>
   </div>
 </footer>
 
-<script src="i18n.js?v=2.3.2"></script>
+<script src="i18n.js?v=2.3.2-prova1"></script>
 <script src="account-config.js?v=1961"></script>
 <script src="profile.js?v=1961"></script>
-<script src="home.js?v=1961"></script>
+<script src="home.js?v=prova1"></script>
 </body>
 </html>
 

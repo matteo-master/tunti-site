@@ -202,23 +202,41 @@
   buildStatement(window.TUNTI_LANG || "it");
   document.addEventListener("tunti-lang", function (e) { buildStatement(e.detail); setTimeout(function () { sizeRail(); frame(); }, 50); });
 
+  /* ---------- from a phone: send the link to your computer (share sheet, or an e-mail to yourself) ---------- */
+  var SEND = {
+    it: ["Installa Tunti sul computer: apri questo link da lì.", "Tunti, da aprire sul computer", "Link copiato: incollalo in una nota o in un messaggio a te stesso."],
+    en: ["Install Tunti on your computer: open this link there.", "Tunti, to open on the computer", "Link copied: paste it into a note or a message to yourself."],
+    es: ["Instala Tunti en el ordenador: abre este enlace allí.", "Tunti, para abrir en el ordenador", "Enlace copiado: pégalo en una nota o en un mensaje para ti."]
+  };
+  var send = $("#sendLink");
+  if (send) send.addEventListener("click", function () {
+    var l = window.TUNTI_LANG || "it", t = SEND[l] || SEND.it, url = "https://tunti.eu/?lang=" + l + "#scarica";
+    var mail = function () { location.href = "mailto:?subject=" + encodeURIComponent(t[1]) + "&body=" + encodeURIComponent(t[0] + "\n" + url); };
+    if (navigator.share) { navigator.share({ title: t[1], text: t[0], url: url }).catch(function (e) { if (!e || e.name !== "AbortError") mail(); }); return; }
+    if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { $("#sendMsg").textContent = t[2]; }, mail); else mail();
+  });
+
+  /* ---------- the download has started: show what to do meanwhile ---------- */
+  var dlPc = $("#dlPc"), dlNext = $("#dlNext");
+  if (dlPc && dlNext) dlPc.addEventListener("click", function () { dlNext.classList.add("now"); });
+
   /* ---------- live demo in the hero ---------- */
   var SCENES = {
     it: [
-      { ask: "Creami un sito per la mia pizzeria", model: "DeepSeek V4.1 Flash", steps: ["Preparo il progetto in <code>Tunti Progetti</code>", "Scrivo <code>index.html</code> e lo stile", "Aggiungo menù, orari e contatti", "Provo la pagina nel browser"], reply: "Il sito è pronto e aperto nel browser: home, menù con i prezzi, orari e mappa. La cartella è sul Desktop." },
-      { ask: "Metti in ordine la cartella Download", model: "GLM 5.3 Flash", steps: ["Apro <code>Download</code>: 214 file", "Creo le cartelle Documenti, Immagini, Video, Programmi", "Sposto ogni file nella sua cartella", "Controllo che non manchi niente"], reply: "Fatto: 214 file divisi in 4 cartelle. Ti ho lasciato l'elenco di cosa ho spostato." },
+      { ask: "Creami un sito per la mia pizzeria", model: "Beam 1.0", steps: ["Preparo il progetto in <code>Tunti Progetti</code>", "Scrivo <code>index.html</code> e lo stile", "Aggiungo menù, orari e contatti", "Provo la pagina nel browser"], reply: "Il sito è pronto e aperto nel browser: home, menù con i prezzi, orari e mappa. La cartella è sul Desktop." },
+      { ask: "Metti in ordine la cartella Download", model: "Nemotron 3.5 Lightning", steps: ["Apro <code>Download</code>: 214 file", "Creo le cartelle Documenti, Immagini, Video, Programmi", "Sposto ogni file nella sua cartella", "Controllo che non manchi niente"], reply: "Fatto: 214 file divisi in 4 cartelle. Ti ho lasciato l'elenco di cosa ho spostato." },
       { ask: "Disegnami una casa in Paint", model: "Nemotron 3.5 Lightning", steps: ["Apro <code>Paint</code>", "Trovo la tela sullo schermo", "Disegno muri e tetto", "Aggiungo porta, finestre e sole", "Controllo lo schermo: il disegno c'è"], reply: "Fatto! Ho disegnato la casa in Paint con tetto, porta, finestre e il sole in alto a destra." },
       { ask: "Cosa vedi in questa foto?", model: "Nemotron 3.5 Super VL", steps: ["Ricevo la foto dal telefono", "La guardo con un modello che vede"], reply: "È una moka sul fornello acceso, accanto a due tazzine bianche e un barattolo di zucchero. Il caffè sta per salire." }
     ],
     en: [
-      { ask: "Build a website for my pizzeria", model: "DeepSeek V4.1 Flash", steps: ["Setting up the project in <code>Tunti Projects</code>", "Writing <code>index.html</code> and the styles", "Adding menu, opening hours and contacts", "Testing the page in the browser"], reply: "The site is ready and open in your browser: home, menu with prices, opening hours and map. The folder is on your Desktop." },
-      { ask: "Tidy up my Downloads folder", model: "GLM 5.3 Flash", steps: ["Opening <code>Downloads</code>: 214 files", "Creating Documents, Images, Videos, Programs", "Moving every file into its folder", "Checking nothing is missing"], reply: "Done: 214 files sorted into 4 folders. I left you the list of what I moved." },
+      { ask: "Build a website for my pizzeria", model: "Beam 1.0", steps: ["Setting up the project in <code>Tunti Projects</code>", "Writing <code>index.html</code> and the styles", "Adding menu, opening hours and contacts", "Testing the page in the browser"], reply: "The site is ready and open in your browser: home, menu with prices, opening hours and map. The folder is on your Desktop." },
+      { ask: "Tidy up my Downloads folder", model: "Nemotron 3.5 Lightning", steps: ["Opening <code>Downloads</code>: 214 files", "Creating Documents, Images, Videos, Programs", "Moving every file into its folder", "Checking nothing is missing"], reply: "Done: 214 files sorted into 4 folders. I left you the list of what I moved." },
       { ask: "Draw me a house in Paint", model: "Nemotron 3.5 Lightning", steps: ["Opening <code>Paint</code>", "Finding the canvas on the screen", "Drawing walls and roof", "Adding door, windows and sun", "Checking the screen: the drawing is there"], reply: "Done! I drew the house in Paint with a roof, door, windows and the sun in the top right corner." },
       { ask: "What do you see in this photo?", model: "Nemotron 3.5 Super VL", steps: ["Receiving the photo from the phone", "Looking at it with a model that can see"], reply: "It's a moka pot on a lit stove, next to two white cups and a sugar jar. The coffee is about to come up." }
     ],
     es: [
-      { ask: "Créame una web para mi pizzería", model: "DeepSeek V4.1 Flash", steps: ["Preparo el proyecto en <code>Tunti Proyectos</code>", "Escribo <code>index.html</code> y los estilos", "Añado menú, horarios y contactos", "Pruebo la página en el navegador"], reply: "La web está lista y abierta en el navegador: inicio, menú con precios, horarios y mapa. La carpeta está en el Escritorio." },
-      { ask: "Ordena la carpeta Descargas", model: "GLM 5.3 Flash", steps: ["Abro <code>Descargas</code>: 214 archivos", "Creo las carpetas Documentos, Imágenes, Vídeos, Programas", "Muevo cada archivo a su carpeta", "Compruebo que no falte nada"], reply: "Hecho: 214 archivos repartidos en 4 carpetas. Te he dejado la lista de lo que he movido." },
+      { ask: "Créame una web para mi pizzería", model: "Beam 1.0", steps: ["Preparo el proyecto en <code>Tunti Proyectos</code>", "Escribo <code>index.html</code> y los estilos", "Añado menú, horarios y contactos", "Pruebo la página en el navegador"], reply: "La web está lista y abierta en el navegador: inicio, menú con precios, horarios y mapa. La carpeta está en el Escritorio." },
+      { ask: "Ordena la carpeta Descargas", model: "Nemotron 3.5 Lightning", steps: ["Abro <code>Descargas</code>: 214 archivos", "Creo las carpetas Documentos, Imágenes, Vídeos, Programas", "Muevo cada archivo a su carpeta", "Compruebo que no falte nada"], reply: "Hecho: 214 archivos repartidos en 4 carpetas. Te he dejado la lista de lo que he movido." },
       { ask: "Dibújame una casa en Paint", model: "Nemotron 3.5 Lightning", steps: ["Abro <code>Paint</code>", "Encuentro el lienzo en la pantalla", "Dibujo paredes y tejado", "Añado puerta, ventanas y sol", "Compruebo la pantalla: el dibujo está"], reply: "¡Hecho! He dibujado la casa en Paint con tejado, puerta, ventanas y el sol arriba a la derecha." },
       { ask: "¿Qué ves en esta foto?", model: "Nemotron 3.5 Super VL", steps: ["Recibo la foto desde el móvil", "La miro con un modelo que ve"], reply: "Es una cafetera moka en el fuego encendido, junto a dos tazas blancas y un azucarero. El café está a punto de subir." }
     ]

@@ -2,8 +2,33 @@
    Italian is the text written in index.html; every translated element has data-i18n="key" and T[key] = [English, Español].
    The release script replaces the version (1.9.61) in this file too. */
 (function () {
-  var IG = '<a href="https://www.instagram.com/masterbudz_real/" rel="noopener">@masterbudz_real</a> · <a href="https://www.instagram.com/thenyxqueen/" rel="noopener">@thenyxqueen</a>';
   var T = {
+  "f9.a": ["We do not receive your chats. To answer, however, Tunti sends the request (the text and the files, photos or screenshots it needs) to free online AIs, which may use it for training: do not write passwords or sensitive data. With “Only on this PC” it does not use online AIs. <a href=\"privacy.html\">All the details</a>.", "Nosotros no recibimos tus chats. Pero para responder Tunti envía la petición (el texto y los archivos, fotos o capturas que necesita) a IA en línea gratuitas, que pueden usarla para entrenarse: no escribas contraseñas ni datos delicados. Con «Solo en este PC» no usa las IA en línea. <a href=\"privacy.html\">Todos los detalles</a>."],
+  "f9.q": ["Where does what I write go?", "¿Adónde va lo que escribo?"],
+  "f8.a": ["Windows 10 or 11, 64-bit, about 8 GB free on the disk and internet. Mac, Linux and Raspberry Pi work but are in Beta: you install them with <a href=\"installa.html\">one command</a>.", "Windows 10 u 11 de 64 bits, unos 8 GB libres en el disco e internet. Mac, Linux y Raspberry Pi funcionan, pero están en Beta: se instalan con <a href=\"installa.html\">un comando</a>."],
+  "f8.q": ["What computer do I need?", "¿Qué ordenador hace falta?"],
+  "f7.a": ["From the <a href=\"account.html\">account page</a> with “Manage subscription”, or from the link in your receipt. Tunti keeps working until the end of the period you have paid for.", "Desde la <a href=\"account.html\">página de cuenta</a> con «Gestionar suscripción», o desde el enlace del recibo. Tunti sigue funcionando hasta el final del periodo ya pagado."],
+  "f7.q": ["How do I cancel?", "¿Cómo se cancela?"],
+  "ex4.a": ["A playable level in Unreal Engine, monster included. Pro plan.", "Nivel jugable en Unreal Engine, con el monstruo. Plan Pro."],
+  "ex4.q": ["“A horror game in a maze”", "«Un juego de terror en un laberinto»"],
+  "ex3.a": ["An STL file ready for the 3D printer.", "Archivo STL listo para la impresora 3D."],
+  "ex3.q": ["“A phone stand for my desk”", "«Un soporte de móvil para el escritorio»"],
+  "ex2.a": ["A model you can turn around, with 86 parts and an exploded view.", "Un modelo que puedes girar, con 86 piezas y vista explosionada."],
+  "ex2.q": ["“A 3D sports car I can take apart”", "«Un coche deportivo en 3D para desmontar»"],
+  "ex1.a": ["A complete site for computer and phone, in a folder of your own. Tunti made the photo too.", "Web completa para ordenador y móvil, en una carpeta tuya. La foto también la creó Tunti."],
+  "ex1.q": ["“Build me a site to rent out scooters”", "«Hazme una web para alquilar scooters»"],
+  "ex.sub": ["Real examples that came out of Tunti's tools.", "Ejemplos reales salidos de las herramientas de Tunti."],
+  "ex.t2": ["This is the result.", "Este es el resultado."],
+  "ex.t1": ["You write one sentence.", "Tú escribes una frase."],
+  "ex.k": ["Made with Tunti", "Hecho con Tunti"],
+  "dl.nx2": ["Tunti does not start without a plan. Create your account, choose Base or Pro and add your card: you pay €0 today.", "Sin un plan, Tunti no arranca. Creas la cuenta, eliges Base o Pro y añades la tarjeta: hoy pagas 0&nbsp;€."],
+  "dl.nx1": ["While it downloads: start your 7 free days", "Mientras se descarga: activa tus 7 días gratis"],
+  "dl.t4": ["Start the trial", "Activar la prueba"],
+  "dl.t3": ["Send me the link", "Envíame el enlace"],
+  "dl.t2": ["Tunti installs on your computer. Send yourself the link and open it there: meanwhile you can start the trial from here.", "Tunti se instala en el ordenador. Envíate el enlace y ábrelo allí: mientras tanto ya puedes activar la prueba desde aquí."],
+  "dl.t1": ["On your phone?", "¿Estás en el móvil?"],
+  "nav.try": ["Try it", "Pruébalo"],
+  "p.note": ["You pay €0 today. After 7 days the month starts and renews by itself: cancel before then and you spend nothing.", "Hoy pagas 0&nbsp;€. A los 7 días empieza el mes y se renueva solo: si cancelas antes, no gastas nada."],
   "nav.diff": [
     "Why Tunti",
     "Por qué Tunti"
@@ -55,14 +80,8 @@
     "Tunti is an artificial intelligence that <b>works on your computer for you</b>. It doesn't explain how to do things: it opens the programs, creates, fixes and hands you the finished work.",
     "Tunti es una inteligencia artificial que <b>trabaja en tu ordenador por ti</b>. No te explica cómo se hace: abre los programas, crea, ordena y te entrega el trabajo terminado."
   ],
-  "hero.cta1": [
-    "Download Tunti free",
-    "Descarga Tunti gratis"
-  ],
-  "hero.cta2": [
-    "Why it's different",
-    "Por qué es diferente"
-  ],
+  "hero.cta1": ["Try it free for 7 days", "Pruébalo gratis 7 días"],
+  "hero.cta2": ["See what it makes", "Mira lo que crea"],
   "hero.n1": [
     "7 days free",
     "7 días gratis"
@@ -71,18 +90,12 @@
     "Then from €4.99/month",
     "Luego desde 4,99&nbsp;€/mes"
   ],
-  "hero.n3": [
-    "No API keys",
-    "Sin claves API"
-  ],
+  "hero.n3": ["Cancel whenever you like", "Cancela cuando quieras"],
   "demo.live": [
     "working",
     "trabajando"
   ],
-  "strip": [
-    "Picks by itself among more than 20 free AI models",
-    "Elige solo entre más de 20 modelos de IA gratuitos"
-  ],
+  "strip": ["It picks by itself among several free AI models", "Elige solo entre varios modelos de IA gratuitos"],
   "diff.k": [
     "Why Tunti",
     "Por qué Tunti"
@@ -404,8 +417,8 @@
     "Imágenes, vídeo y 3D"
   ],
   "c4.l": [
-    "<li>Original images made with AI (not in this Windows version)</li><li>Freely licensed photos found for you</li><li>Short video clips from a description <span class=\"pro\">Pro</span></li><li>3D model from a photo, ready to print <span class=\"pro\">Pro</span></li><li>STL files for 3D printing from a description</li><li>Images ready for social media (not in this Windows version)</li>",
-    "<li>Imágenes originales creadas con IA (no en esta versión de Windows)</li><li>Fotos con licencia libre encontradas para ti</li><li>Clips de vídeo cortos a partir de una descripción <span class=\"pro\">Pro</span></li><li>Modelo 3D a partir de una foto, listo para imprimir <span class=\"pro\">Pro</span></li><li>Archivos STL para impresión 3D a partir de una descripción</li><li>Imágenes listas para redes sociales (no en esta versión de Windows)</li>"
+    "<li>Original images made with AI, free and online</li><li>Freely licensed photos found for you</li><li>Short video clips from a description <span class=\"pro\">Pro</span></li><li>3D model from a photo, ready to print <span class=\"pro\">Pro</span></li><li>STL files for 3D printing from a description</li><li>Images ready for social media</li>",
+    "<li>Imágenes originales creadas con IA, gratis y en línea</li><li>Fotos con licencia libre encontradas para ti</li><li>Clips de vídeo cortos a partir de una descripción <span class=\"pro\">Pro</span></li><li>Modelo 3D a partir de una foto, listo para imprimir <span class=\"pro\">Pro</span></li><li>Archivos STL para impresión 3D a partir de una descripción</li><li>Imágenes listas para redes sociales</li>"
   ],
   "c5.t": [
     "Voice and sound",
@@ -452,8 +465,8 @@
     "Memoria y habilidades"
   ],
   "c10.l": [
-    "<li>Permanent memory: it remembers you and your projects</li><li>Finds anything said in any chat</li><li>Chats with no limit: it summarises the old parts by itself</li><li>Learns the techniques that work and reuses them</li><li>Follows the lessons you teach it, your way</li><li>A library of hundreds of expert guides: coding, testing, security, databases, design, Unreal</li><li>Installs new guides from GitHub</li>",
-    "<li>Memoria permanente: recuerda quién eres y tus proyectos</li><li>Encuentra cualquier cosa dicha en cualquier chat</li><li>Chats sin límite: resume solo las partes antiguas</li><li>Aprende las técnicas que funcionan y las reutiliza</li><li>Sigue las lecciones que le enseñas, como tú quieres</li><li>Biblioteca de cientos de guías expertas: programación, tests, seguridad, bases de datos, diseño, Unreal</li><li>Instala nuevas guías desde GitHub</li>"
+    "<li>Permanent memory: it remembers you and your projects</li><li>Finds anything said in any chat</li><li>Long chats: it summarises the old parts by itself</li><li>Learns the techniques that work and reuses them</li><li>Follows the lessons you teach it, your way</li><li>A library of hundreds of expert guides: coding, testing, security, databases, design, Unreal</li><li>Installs new guides from GitHub</li>",
+    "<li>Memoria permanente: recuerda quién eres y tus proyectos</li><li>Encuentra cualquier cosa dicha en cualquier chat</li><li>Chats largos: resume solo las partes antiguas</li><li>Aprende las técnicas que funcionan y las reutiliza</li><li>Sigue las lecciones que le enseñas, como tú quieres</li><li>Biblioteca de cientos de guías expertas: programación, tests, seguridad, bases de datos, diseño, Unreal</li><li>Instala nuevas guías desde GitHub</li>"
   ],
   "c11.t": [
     "Vault and accounts",
@@ -468,8 +481,8 @@
     "El cerebro"
   ],
   "c12.l": [
-    "<li>Picks by itself among more than 20 free AI models</li><li>If one is busy it moves to the next in an instant</li><li>No API keys, no credits to buy</li><li>A backup engine that works even without internet</li><li>Connect your own services from the + button if you like</li><li>Answers in your language: Italian, English, Spanish</li>",
-    "<li>Elige solo entre más de 20 modelos de IA gratuitos</li><li>Si uno está ocupado pasa al siguiente en un instante</li><li>Sin claves API, sin créditos que comprar</li><li>Un motor de reserva que funciona incluso sin internet</li><li>Conecta tus servicios desde el botón + si quieres</li><li>Responde en tu idioma: italiano, inglés, español</li>"
+    "<li>Picks by itself among several free AI models</li><li>If one is busy it moves to the next in an instant</li><li>No API keys, no credits to buy</li><li>A backup engine that works even without internet</li><li>Connect your own services from the + button if you like</li><li>Answers in your language: Italian, English, Spanish</li>",
+    "<li>Elige solo entre varios modelos de IA gratuitos</li><li>Si uno está ocupado pasa al siguiente en un instante</li><li>Sin claves API, sin créditos que comprar</li><li>Un motor de reserva que funciona incluso sin internet</li><li>Conecta tus servicios desde el botón + si quieres</li><li>Responde en tu idioma: italiano, inglés, español</li>"
   ],
   "c13.t": [
     "Tunti at home",
@@ -491,10 +504,7 @@
     "Get started",
     "Cómo empezar"
   ],
-  "start.t1": [
-    "Ready in two minutes.",
-    "Listo en dos minutos."
-  ],
+  "start.t1": ["Three steps and it runs.", "Tres pasos y funciona."],
   "start.t2": [
     "Nothing to set up.",
     "Sin nada que configurar."
@@ -503,26 +513,14 @@
     "Download",
     "Descarga"
   ],
-  "s1.p": [
-    "Install Tunti on Windows like any other program. It updates itself.",
-    "Instalas Tunti en Windows como cualquier programa. Se actualiza solo."
-  ],
-  "s2.t": [
-    "Sign in",
-    "Entra"
-  ],
-  "s2.p": [
-    "Sign in with Google and pick a plan: Tunti activates by itself and the first 7 days are free.",
-    "Entras con Google y eliges un plan: Tunti se activa solo y los primeros 7 días son gratis."
-  ],
+  "s1.p": ["You install Tunti on your computer like any other program. The file is big, 1.73 GB: a few minutes on a normal connection.", "Instalas Tunti en tu ordenador como cualquier programa. El archivo es grande, 1,73 GB: unos minutos con una conexión normal."],
+  "s2.t": ["Start the trial", "Activa la prueba"],
+  "s2.p": ["Sign in with Google or your e-mail, pick a plan and add your card. You pay €0 today, and for 7 days you can cancel without spending anything.", "Entras con Google o con tu correo, eliges un plan y añades la tarjeta. Hoy pagas 0&nbsp;€, y durante 7 días puedes cancelar sin gastar nada."],
   "s3.t": [
     "Ask",
     "Pide"
   ],
-  "s3.p": [
-    "Type or speak. Tunti does the work and shows you every step as it goes.",
-    "Escribe o habla. Tunti hace el trabajo y te enseña cada paso mientras lo hace."
-  ],
+  "s3.p": ["Open Tunti, sign in with the same account and type or speak. It does the work and shows you every step.", "Abre Tunti, entra con la misma cuenta y escribe o habla. Hace el trabajo y te enseña cada paso."],
   "n1": [
     "free AI models, picked by itself",
     "modelos de IA gratuitos, elegidos solo"
@@ -531,10 +529,7 @@
     "API keys or credits to buy",
     "claves API o créditos que comprar"
   ],
-  "n3": [
-    "memory and conversations with no limit",
-    "memoria y conversaciones sin límite"
-  ],
+  "n3": ["days to try it for €0", "días para probarlo a 0&nbsp;€"],
   "n4": [
     "steps for a single task",
     "pasos para una sola tarea"
@@ -551,14 +546,8 @@
     "at home.",
     "en casa."
   ],
-  "d1.t": [
-    "Windows PC",
-    "PC Windows"
-  ],
-  "d1.p": [
-    "The complete agent: it uses the computer, codes, creates and remembers everything.",
-    "El agente completo: usa el ordenador, programa, crea y lo recuerda todo."
-  ],
+  "d1.t": ["Computer", "Ordenador"],
+  "d1.p": ["The full agent on Windows 10 and 11: it uses the computer, codes, creates and remembers. Mac and Linux are in Beta.", "El agente completo en Windows 10 y 11: usa el ordenador, programa, crea y recuerda. Mac y Linux están en Beta."],
   "d2.t": [
     "Phone",
     "Móvil"
@@ -599,18 +588,12 @@
     "Signed updates",
     "Actualizaciones firmadas"
   ],
-  "t2.p": [
-    "Every new version is signed and checked before it installs, and it asks you first.",
-    "Cada versión nueva está firmada y se comprueba antes de instalarse, y te lo pregunta antes."
-  ],
+  "t2.p": ["It updates by itself. We sign every new version, and it is checked before it installs.", "Se actualiza solo. Firmamos cada versión nueva y se comprueba antes de instalarse."],
   "t3.t": [
     "Protected payments",
     "Pagos protegidos"
   ],
-  "t3.p": [
-    "You pay with Paddle or Gumroad: card details never go through us. <a href=\"sicurezza.html\" style=\"color:var(--green)\">→</a>",
-    "Pagas con Paddle o Gumroad: los datos de la tarjeta nunca pasan por nosotros. <a href=\"sicurezza.html\" style=\"color:var(--green)\">→</a>"
-  ],
+  "t3.p": ["You pay by card on Gumroad: card details never go through us. <a href=\"sicurezza.html\" style=\"color:var(--green)\">→</a>", "Pagas con tarjeta en Gumroad: los datos de la tarjeta nunca pasan por nosotros. <a href=\"sicurezza.html\" style=\"color:var(--green)\">→</a>"],
   "pr.k": [
     "Pricing",
     "Precios"
@@ -623,10 +606,7 @@
     "Then you choose.",
     "Luego eliges tú."
   ],
-  "pr.sub": [
-    "Sign in with Google, pick the plan and add your card: you pay €0 for 7 days. Cancel whenever you like in two clicks.",
-    "Entra con Google, elige el plan y añade la tarjeta: durante 7 días pagas 0&nbsp;€. Cancela cuando quieras con dos clics."
-  ],
+  "pr.sub": ["Pick the plan, sign in with Google or your e-mail and add your card: you pay €0 for 7 days. Cancel whenever you like in two clicks.", "Elige el plan, entra con Google o con tu correo y añade la tarjeta: durante 7 días pagas 0&nbsp;€. Cancela cuando quieras con dos clics."],
   "p1.tag": [
     "To start",
     "Para empezar"
@@ -647,10 +627,7 @@
     "All free AI models included",
     "Todos los modelos de IA gratuitos incluidos"
   ],
-  "p1.c": [
-    "Infinite memory and automatic updates",
-    "Memoria infinita y actualizaciones automáticas"
-  ],
+  "p1.c": ["Permanent memory and automatic updates", "Memoria permanente y actualizaciones automáticas"],
   "p2.a": [
     "Up to 3 devices (PC and Tunti Brain)",
     "Hasta 3 dispositivos (PC y Tunti Brain)"
@@ -671,10 +648,7 @@
     "Start the free trial",
     "Empieza la prueba gratis"
   ],
-  "pr.foot": [
-    "Secure payment by card or PayPal, VAT included. After paying, sign in to Tunti with the same account: it activates by itself, with no code to copy.",
-    "Pago seguro con tarjeta o PayPal, IVA incluido. Tras pagar, inicia sesión en Tunti con la misma cuenta: se activa solo, sin códigos que copiar."
-  ],
+  "pr.foot": ["Secure payment by card, VAT included. Then sign in to Tunti with the same account: it activates by itself, with no code to copy.", "Pago seguro con tarjeta, IVA incluido. Luego inicia sesión en Tunti con la misma cuenta: se activa solo, sin códigos que copiar."],
   "dl.k": [
     "Download",
     "Descargar"
@@ -683,10 +657,7 @@
     "Start now.",
     "Empieza ahora."
   ],
-  "dl.sub": [
-    "Tunti 2.3.2 for Windows. Install it, sign in with your account and pick a plan: the first 7 days are free.",
-    "Tunti 2.3.2 para Windows. Instálala, entra con tu cuenta y elige un plan: los primeros 7 días son gratis."
-  ],
+  "dl.sub": ["Tunti 2.3.2 for Windows. Download it, and while you wait start your 7 free days.", "Tunti 2.3.2 para Windows. Descárgalo y, mientras esperas, activa tus 7 días gratis."],
   "dl.pc": [
     "Tunti for PC",
     "Tunti para PC"
@@ -703,10 +674,7 @@
   "dl.any": ["Mac, Linux, Raspberry Pi and more", "Mac, Linux, Raspberry Pi y más"],
   "dl.anyp": ["One command: tunti.eu recognises the device and installs the right version. Beta.", "Un solo comando: tunti.eu reconoce el dispositivo e instala la versión adecuada. Beta."],
   "dl.anyb": ["How to install", "Cómo se instala"],
-  "dl.n2": [
-    "Windows may show a warning because the program is not signed yet: click \"More info\" and then \"Run anyway\". If the download stops, it resumes where it left off.",
-    "Windows puede mostrar un aviso porque el programa aún no está firmado: pulsa \"Más información\" y luego \"Ejecutar de todas formas\". Si la descarga se corta, continúa donde se quedó."
-  ],
+  "dl.n2": ["Windows may show a warning because the program does not have a Microsoft signature yet: click \"More info\" and then \"Run anyway\". If the download stops, it resumes where it left off.", "Windows puede mostrar un aviso porque el programa aún no tiene firma de Microsoft: pulsa \"Más información\" y luego \"Ejecutar de todas formas\". Si la descarga se corta, continúa donde se quedó."],
   "faq.k": [
     "Questions",
     "Preguntas"
@@ -735,18 +703,12 @@
     "How does the free trial work?",
     "¿Cómo funciona la prueba gratis?"
   ],
-  "f3.a": [
-    "Sign in with Google on the account page, choose Base or Pro and add your card: you pay €0 for 7 days. Two days before the end you get a reminder. If you cancel before, you pay nothing; otherwise the monthly subscription starts.",
-    "Entra con Google en la página de cuenta, elige Base o Pro y añade la tarjeta: durante 7 días pagas 0&nbsp;€. Dos días antes del final recibes un recordatorio. Si cancelas antes, no pagas nada; si no, empieza la suscripción mensual."
-  ],
+  "f3.a": ["Choose Base or Pro, sign in with Google or your e-mail and add your card: you pay €0 for 7 days. Two days before the end you get a reminder. If you cancel before, you pay nothing; otherwise the monthly subscription starts.", "Elige Base o Pro, entra con Google o con tu correo y añade la tarjeta: durante 7 días pagas 0&nbsp;€. Dos días antes del final recibes un recordatorio. Si cancelas antes, no pagas nada; si no, empieza la suscripción mensual."],
   "f4.q": [
     "Is there a message limit?",
     "¿Hay un límite de mensajes?"
   ],
-  "f4.a": [
-    "No. Conversations have no limit: Tunti summarises the old parts by itself and keeps the important things in its permanent memory.",
-    "No. Las conversaciones no tienen límite: Tunti resume solo las partes antiguas y guarda lo importante en su memoria permanente."
-  ],
+  "f4.a": ["We do not cap your messages. The free AIs Tunti uses do have limits of their own: at busy times Tunti moves to another AI and the answer can take longer. In long chats it summarises the old parts by itself and keeps the important things in its memory.", "Nosotros no ponemos un tope a los mensajes. Las IA gratuitas que usa Tunti sí tienen sus propios límites: en momentos de mucha carga Tunti pasa a otra IA y la respuesta puede tardar. En los chats largos resume solo las partes antiguas y guarda lo importante en su memoria."],
   "f5.q": [
     "Does it work without internet?",
     "¿Funciona sin internet?"
@@ -759,10 +721,7 @@
     "How does it update?",
     "¿Cómo se actualiza?"
   ],
-  "f6.a": [
-    "By itself: when a new version comes out Tunti tells you and asks whether to install it. Every update is signed and checked before it installs.",
-    "Solo: cuando sale una versión nueva Tunti te avisa y te pregunta si instalarla. Cada actualización está firmada y se comprueba antes de instalarse."
-  ],
+  "f6.a": ["By itself. When a new version comes out Tunti downloads it, checks the signature and installs it.", "Solo. Cuando sale una versión nueva Tunti la descarga, comprueba la firma y la instala."],
   "fin.t1": [
     "Your next task",
     "Tu próxima tarea"
@@ -775,10 +734,7 @@
     "7 days free, then from €4.99 a month. Cancel whenever you like.",
     "7 días gratis, luego desde 4,99&nbsp;€ al mes. Cancela cuando quieras."
   ],
-  "foot": [
-    "© 2026 VOLTALUNA · Developed in Barcelona · Instagram <a href=\"https://www.instagram.com/masterbudz_real/\" rel=\"noopener\">@masterbudz_real</a> · <a href=\"https://www.instagram.com/thenyxqueen/\" rel=\"noopener\">@thenyxqueen</a>. All rights reserved.",
-    "© 2026 VOLTALUNA · Desarrollado en Barcelona · Instagram <a href=\"https://www.instagram.com/masterbudz_real/\" rel=\"noopener\">@masterbudz_real</a> · <a href=\"https://www.instagram.com/thenyxqueen/\" rel=\"noopener\">@thenyxqueen</a>. Todos los derechos reservados."
-  ],
+  "foot": ["© 2027 VOLTALUNA · Developed in Barcelona · <a href=\"https://www.instagram.com/tuntiintelligence/\" rel=\"noopener\">Instagram</a> · <a href=\"https://www.tiktok.com/@tuntiintelligence\" rel=\"noopener\">TikTok</a> · <a href=\"mailto:tuntiintelligence@gmail.com\">tuntiintelligence@gmail.com</a>. All rights reserved.", "© 2027 VOLTALUNA · Desarrollado en Barcelona · <a href=\"https://www.instagram.com/tuntiintelligence/\" rel=\"noopener\">Instagram</a> · <a href=\"https://www.tiktok.com/@tuntiintelligence\" rel=\"noopener\">TikTok</a> · <a href=\"mailto:tuntiintelligence@gmail.com\">tuntiintelligence@gmail.com</a>. Todos los derechos reservados."],
   "foot.sec": [
     "Security",
     "Seguridad"
@@ -797,6 +753,11 @@
     en: "Tunti — the AI agent that works on your PC",
     es: "Tunti — el agente de IA que trabaja en tu PC"
   };
+  var DESC = {
+    it: document.querySelector('meta[name="description"]').content,
+    en: "Tunti is an AI that works on your computer for you: it opens programs, builds websites, documents, images and sounds, tidies your files and hands you the finished work. 7 days free.",
+    es: "Tunti es una inteligencia artificial que trabaja en tu ordenador por ti: abre programas, crea webs, documentos, imágenes y sonidos, ordena tus archivos y te entrega el trabajo terminado. 7 días gratis."
+  };
   var store = {
     get: function () { try { return localStorage.getItem("tunti-lang"); } catch (e) { return null; } },
     set: function (v) { try { localStorage.setItem("tunti-lang", v); } catch (e) {} }
@@ -811,6 +772,8 @@
     });
     document.documentElement.lang = lang;
     document.title = META[lang] || META.it;
+    document.querySelector('meta[name="description"]').content = DESC[lang] || DESC.it;
+    document.querySelectorAll("[data-only]").forEach(function (el) { el.hidden = el.dataset.only !== lang; }); // e.g. the video that speaks Italian
     document.querySelectorAll('a[href="ai.html"], a[href^="ai.html?"]').forEach(function (a) { a.setAttribute("href", "ai.html?lang=" + lang); });
     var lb = document.getElementById("langBtn");
     if (lb) lb.querySelector("b").textContent = lang.toUpperCase();
