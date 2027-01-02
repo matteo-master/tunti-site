@@ -1,29 +1,29 @@
 {
- "version": "2.3.2",
- "url": "https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Setup-2.3.2.exe",
- "size": 1732722351,
- "sha512": "MFx5Sm2FnA8PD+8lIxPOnk4KOY5KjwRC5YeCUAgK47e5lB8uXQPqWpVzfhN4EYOj+IA2TRuKesli0jPA9hks4g==",
- "signature": "9wT3tbgcn6Mb8DKZobSOFtIWfXp0Lnfkg2dvncnd-VtDXoh_R5JMaHBbEJ_3A1LJEIOdVhLwbADq6x0RynWrDA",
- "date": "2027-01-02T02:03:59.630Z",
+ "version": "2.4.0",
+ "url": "https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Setup-2.4.0.exe",
+ "size": 1737247956,
+ "sha512": "IlzdERa1W9jJAlKxW/L8gRefTeHCWQklX5QpkanHnzf0pKushAdGqmbXhVqVJ12u2ADWMnaa2kdV7nzPGt1Lbg==",
+ "signature": "XIb_ZoGAJGpsd9XyLhTWVfnq-weQCKaun5vxqfMNc3YEfuxt2CPyjqiGqb02DVApZ6qjqXRJmnn6tSvtgBF_DA",
+ "date": "2027-01-02T13:10:15.576Z",
  "notes": {
-  "it": "Se l'account non è collegato, se il piano è finito o se manca la rete, Tunti ora ti dice cosa è successo e cosa fare. L'ora e la data arrivano subito. Se un'AI gratuita è occupata, Tunti aspetta meno e passa a un'altra. La preparazione della scheda per il Raspberry è stata corretta.",
-  "es": "Si la cuenta no está conectada, si el plan ha terminado o si no hay red, Tunti ahora te dice qué ha pasado y qué hacer. La hora y la fecha llegan al momento. Si una IA gratuita está ocupada, Tunti espera menos y pasa a otra. Se ha corregido la preparación de la tarjeta para la Raspberry.",
-  "en": "If the account is not connected, the plan has ended or the network is missing, Tunti now tells you what happened and what to do. The time and the date come at once. If a free AI is busy, Tunti waits less and moves to another. The preparation of the card for the Raspberry has been fixed."
+  "it": "Puoi scrivere a Tunti mentre lavora: legge il messaggio e prosegue. Nelle chat lunghe ritrova ciò che hai detto molto prima. Tunti Vivo risponde prima e ha una voce nuova con respiri, che si scarica da sola. Prima di inviare, pagare o cancellare con mouse e tastiera, Tunti ti chiede conferma. Se una strada non funziona ne prova un'altra. Nel Model Hub puoi mettere in coda più modelli. Nuove guide per Blender, ESP32 e Arduino. Nelle Impostazioni puoi scegliere se aprire Tunti con Windows.",
+  "es": "Puedes escribir a Tunti mientras trabaja: lee el mensaje y sigue. En los chats largos encuentra lo que dijiste mucho antes. Tunti Vivo responde antes y tiene una voz nueva con respiraciones, que se descarga sola. Antes de enviar, pagar o borrar con el ratón y el teclado, Tunti te pide confirmación. Si un camino no funciona, prueba otro. En el Model Hub puedes poner en cola varios modelos. Nuevas guías para Blender, ESP32 y Arduino. En Ajustes puedes elegir si Tunti se abre con Windows.",
+  "en": "You can write to Tunti while it works: it reads the message and carries on. In long chats it finds what you said much earlier. Tunti Vivo answers sooner and has a new voice with breaths, which downloads by itself. Before sending, paying or deleting with the mouse and keyboard, Tunti asks you to confirm. If one way does not work it tries another. In the Model Hub you can queue several models. New guides for Blender, ESP32 and Arduino. In Settings you can choose whether Tunti opens with Windows."
  },
  "packages": {
   "universal": {
-   "version": "2.3.2",
-   "url": "https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Universal-2.3.2.tar.gz",
-   "size": 44374400,
-   "sha512": "BId30FHwO8fosgItAh0nr9qLH98uw3HR+wqFK6v7ApxZPKkb862/ZR3L87f4gBfnKwkMfPcWMZjXcYFaDLFVPA==",
-   "signature": "oYspHW4oDJsRWZ-vISAxZQqCfUl2hvlU7exvJhHC4mf-P02Sh3KHICmdwxWQBVceGwgYPYD_j4-ea0PJmfHrCA"
+   "version": "2.4.0",
+   "url": "https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Universal-2.4.0.tar.gz",
+   "size": 49060440,
+   "sha512": "kyn+3dUnvZOLGgVg3C2jvH6ldnzpv07Gmobmri4Ku5A/Np8IB2OXnfxg5yVhiTWQtK+Igl4npAqrb8t9SNxNMg==",
+   "signature": "9tlzbgQxq6RB2L9r85fsEB-Z_UhmpIfs6JG0v2_S57IFcpQ8H2EhuLTuUeuGkjAKNJyPFTrTpRgn331l5xKJCg"
   },
   "raspberry": {
-   "version": "2.3.2",
-   "url": "https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Raspberry-2.3.2.tar.gz",
-   "size": 44433716,
-   "sha512": "R6oHtbMSLku3SlJJwBCT55FKTvvqSMqDKMjcJuBR+a7Q3uHKKVOpjzeVoicPUEcbXqgCF8EXVYEQuOt921tTxA==",
-   "signature": "WQlSL56HvtMpDnNd1VLWuyFdv4PBR-5Bx1V9s-jj_dBFhvTwc-ANOW8wdx4SnypvgVMSOUGj7EkM1iMDGI23CA"
+   "version": "2.4.0",
+   "url": "https://huggingface.co/datasets/masterbudz01/tunti/resolve/main/Tunti-Raspberry-2.4.0.tar.gz",
+   "size": 49119178,
+   "sha512": "ZsnBZYNa3JDc19LaGrPPzKQi1/2f281L+ghOggrKXJpW4mPEes3puNFru9Mt0+P0hXYJrFx8sKJF3FIjBI0M+g==",
+   "signature": "Upj__6Ya43btnTkylZy3F3QwnsJctgPNhCvJcA8JaNBELUb-iuU9be3uzj8JJvjHLqogWV6Xbb85rCxuJNHlCA"
   }
  }
 }
