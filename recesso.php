@@ -35,21 +35,25 @@ $dir = dirname(rtrim((string)($_SERVER['DOCUMENT_ROOT'] ?? __DIR__), '/')) . '/t
 if (!is_dir($dir) && !@mkdir($dir, 0700, true)) out(['ok' => false, 'error' => 'storage'], 500);
 
 function clean($s, $n) { $s = preg_replace('/[\x00-\x1F\x7F<>]+/u', ' ', (string)$s); return trim(mb_substr((string)$s, 0, $n)); }
-// how many requests one address or one e-mail may make (only a hash that changes every day is kept)
-function limit($dir, $what, $who, $max) {
+// counts one more use today and says if it is still within the daily number (only a hash that changes every day is kept); null = it cannot count
+function within($dir, $what, $who, $max) {
     foreach (glob($dir . '/l-*') ?: [] as $f) if (@filemtime($f) < time() - 2 * 86400) @unlink($f);
-    $h = fopen($dir . '/l-' . $what . '-' . substr(hash('sha256', date('Ymd') . __DIR__ . $who), 0, 24), 'c+'); if (!$h) return;
-    flock($h, LOCK_EX); $n = (int)stream_get_contents($h);
-    if ($n >= $max) { fclose($h); out(['ok' => false, 'error' => 'too many requests'], 429); }
-    ftruncate($h, 0); rewind($h); fwrite($h, (string)($n + 1)); fclose($h);
+    $h = @fopen($dir . '/l-' . $what . '-' . substr(hash('sha256', date('Ymd') . __DIR__ . $who), 0, 24), 'c+'); if (!$h) return null;
+    flock($h, LOCK_EX); $n = (int)stream_get_contents($h); $ok = $n < $max;
+    if ($ok) { ftruncate($h, 0); rewind($h); fwrite($h, (string)($n + 1)); }
+    fclose($h); return $ok;
 }
-// a name is a name: no links, so this form cannot be used to send advertising to somebody else
-$name = clean($b['name'] ?? '', 80);
+// how many requests one address or one e-mail may make
+function limit($dir, $what, $who, $max) { if (within($dir, $what, $who, $max) === false) out(['ok' => false, 'error' => 'too many requests'], 429); }
+// a name is only letters, spaces and a little punctuation. Anybody can write here the e-mail of somebody else, so nothing in it may become a link
+// or a telephone number in their mail: the rest is taken out and a full stop is always followed by a space. The withdrawal is never refused for this.
+function person($s) { return clean(preg_replace(['/[^\p{L}\p{M}\s.,\x27\x{2019}\-]+/u', '/\.(?=\S)/u', '/\s+/u'], [' ', '. ', ' '], clean($s, 80)), 80); }
+$name = person($b['name'] ?? '');
 $email = strtolower(clean($b['email'] ?? '', 160));
 $plan = ($b['plan'] ?? '') === 'pro' ? 'Pro' : 'Base';
-$order = preg_replace('/[^A-Za-z0-9_=\-]/', '', clean($b['order'] ?? '', 60));
+$order = preg_replace('/[^A-Za-z0-9_=\-]/', '', clean($b['order'] ?? '', 32));
 $lang = in_array($b['lang'] ?? '', ['it', 'en', 'es'], true) ? $b['lang'] : 'en';
-if (mb_strlen($name) < 2 || preg_match('~https?:|www\.|://|@~i', $name)) out(['ok' => false, 'error' => 'name'], 400);
+if (preg_match_all('/\p{L}/u', $name) < 2) out(['ok' => false, 'error' => 'name'], 400);
 if (!filter_var($email, FILTER_VALIDATE_EMAIL)) out(['ok' => false, 'error' => 'email'], 400);
 limit($dir, 'ip', (string)($_SERVER['REMOTE_ADDR'] ?? ''), 10);
 limit($dir, 'mail', $email, 3);
@@ -77,7 +81,8 @@ function send($to, $subject, $body, $reply) {
 $ownerSubject = 'RECESSO ' . $ref . ' · Tunti ' . $plan; $subject = $T[0] . ' ' . $ref;
 // first from auth.tunti.eu, which may send mail (Supabase function recesso-mail); if it does not answer, from the server itself
 function service($dir, $ref, $mails) {
-    if (!function_exists('curl_init')) return null;
+    // at most 15 withdrawals a day (30 e-mails) go this way, for everybody together: beyond that the server's own sender is used
+    if (!function_exists('curl_init') || within($dir, 'service', 'all', 15) !== true) return null;
     $token = bin2hex(random_bytes(24)); $f = "$dir/t-$ref.json";
     if (@file_put_contents($f, json_encode(['key' => hash('sha256', $token), 'until' => time() + 120, 'mails' => $mails], JSON_UNESCAPED_UNICODE), LOCK_EX) === false) return null;
     @chmod($f, 0600);
