@@ -37,7 +37,8 @@
   </ul>
   <p>Come controllare l'impronta su Windows (PowerShell, nella cartella dove hai scaricato il file):</p>
   <pre>Get-FileHash .\Tunti-Setup-*.exe -Algorithm SHA256</pre>
-  <p>Puoi anche caricare l'installer su <a href="https://www.virustotal.com" rel="noopener">VirusTotal</a>, che lo fa analizzare da oltre 60 antivirus.</p>
+  <p>Il file sta su Hugging Face, che controlla con un antivirus i file che ospita: il risultato si vede accanto al nome del file, <a href="https://huggingface.co/datasets/masterbudz01/tunti/tree/main" rel="noopener">nel nostro spazio</a>. È un controllo automatico di terzi, non una garanzia.</p>
+  <p>L'installer non ha ancora una firma digitale riconosciuta da Windows: per questo può comparire un avviso. Se l'impronta non è uguale, non aprirlo e scrivici.</p>
 
   <h2>2. Il controllo del PC lo decidi tu</h2>
   <ul>
@@ -58,7 +59,7 @@
   <h2>4. Account e pagamenti</h2>
   <ul>
     <li><b>Attivazione legata all'account</b>: dopo l'accesso Tunti chiede da solo al server il permesso firmato del <b>tuo account</b>, valido solo su quel dispositivo. Non c'è nessun codice da copiare o da condividere.</li>
-    <li>L'accesso avviene <b>sulla pagina di Google</b>, nel tuo browser: Tunti e il sito <b>non vedono mai la tua password</b>.</li>
+    <li>Se entri con Google, l'accesso avviene <b>sulla pagina di Google</b>: la password la vede solo Google. Se ti registri con e-mail e password, la password viaggia cifrata fino a <b>Supabase</b>, il servizio che gestisce gli accessi per noi, che ne conserva solo un'impronta (hash).</li>
     <li>Sul PC la sessione è salvata <b>cifrata da Windows</b>, legata al tuo utente.</li>
     <li>I pagamenti li gestisce <b>Gumroad</b>: i dati della carta non passano mai da noi. Puoi cambiare carta, piano o disdire quando vuoi dalla tua pagina account.</li>
     <li>Il database degli account è protetto in modo che ogni persona legga solo i propri dati.</li>
@@ -95,7 +96,8 @@
   </ul>
   <p>How to check the fingerprint on Windows (PowerShell, in the folder where you saved the file):</p>
   <pre>Get-FileHash .\Tunti-Setup-*.exe -Algorithm SHA256</pre>
-  <p>You can also upload the installer to <a href="https://www.virustotal.com" rel="noopener">VirusTotal</a>, which has it scanned by more than 60 antivirus engines.</p>
+  <p>The file is on Hugging Face, which scans the files it hosts with an antivirus: you can see the result next to the file name, <a href="https://huggingface.co/datasets/masterbudz01/tunti/tree/main" rel="noopener">in our space</a>. It is an automatic check by a third party, not a guarantee.</p>
+  <p>The installer does not have a digital signature recognised by Windows yet, so a warning may appear. If the fingerprint does not match, do not open it and write to us.</p>
 
   <h2>2. You decide about control of the PC</h2>
   <ul>
@@ -116,7 +118,7 @@
   <h2>4. Account and payments</h2>
   <ul>
     <li><b>Activation bound to the account</b>: after you sign in, Tunti asks the server by itself for the signed permission of <b>your account</b>, valid only on that device. There is no code to copy or share.</li>
-    <li>Sign-in happens <b>on Google's own page</b>, in your browser: Tunti and the website <b>never see your password</b>.</li>
+    <li>If you sign in with Google, it happens <b>on Google's own page</b>: only Google sees the password. If you register with e-mail and password, the password travels encrypted to <b>Supabase</b>, the service that manages sign-ins for us, which keeps only a fingerprint of it (hash).</li>
     <li>On the PC the session is stored <b>encrypted by Windows</b>, tied to your user.</li>
     <li>Payments are handled by <b>Gumroad</b>: card details never pass through us. You can change card or plan, or cancel, at any time from your account page.</li>
     <li>The account database is protected so that each person can read only their own data.</li>
@@ -153,7 +155,8 @@
   </ul>
   <p>Cómo comprobar la huella en Windows (PowerShell, en la carpeta donde guardaste el archivo):</p>
   <pre>Get-FileHash .\Tunti-Setup-*.exe -Algorithm SHA256</pre>
-  <p>También puedes subir el instalador a <a href="https://www.virustotal.com" rel="noopener">VirusTotal</a>, que lo hace analizar por más de 60 antivirus.</p>
+  <p>El archivo está en Hugging Face, que analiza con un antivirus los archivos que aloja: el resultado se ve junto al nombre del archivo, <a href="https://huggingface.co/datasets/masterbudz01/tunti/tree/main" rel="noopener">en nuestro espacio</a>. Es un control automático de terceros, no una garantía.</p>
+  <p>El instalador aún no tiene una firma digital reconocida por Windows: por eso puede aparecer un aviso. Si la huella no es igual, no lo abras y escríbenos.</p>
 
   <h2>2. El control del PC lo decides tú</h2>
   <ul>
@@ -174,7 +177,7 @@
   <h2>4. Cuenta y pagos</h2>
   <ul>
     <li><b>Activación ligada a la cuenta</b>: tras iniciar sesión, Tunti pide por sí solo al servidor el permiso firmado de <b>tu cuenta</b>, válido solo en ese dispositivo. No hay ningún código que copiar o compartir.</li>
-    <li>El inicio de sesión se hace <b>en la página de Google</b>, en tu navegador: Tunti y la web <b>nunca ven tu contraseña</b>.</li>
+    <li>Si entras con Google, el acceso se hace <b>en la página de Google</b>: la contraseña solo la ve Google. Si te registras con correo y contraseña, la contraseña viaja cifrada hasta <b>Supabase</b>, el servicio que gestiona los accesos por nosotros, que solo guarda una huella (hash).</li>
     <li>En el PC la sesión se guarda <b>cifrada por Windows</b>, ligada a tu usuario.</li>
     <li>Los pagos los gestiona <b>Gumroad</b>: los datos de la tarjeta nunca pasan por nosotros. Puedes cambiar de tarjeta o de plan, o cancelar, cuando quieras desde tu página de cuenta.</li>
     <li>La base de datos de cuentas está protegida para que cada persona lea solo sus propios datos.</li>

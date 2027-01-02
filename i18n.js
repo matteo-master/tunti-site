@@ -393,16 +393,16 @@
     "Usa el PC como tú"
   ],
   "c1.l": [
-    "<li>Looks at the screen and knows where it is</li><li>Real mouse and keyboard, in any program</li><li>Opens apps by name, manages windows</li><li>Reads, writes, searches and edits files and folders</li><li>PowerShell commands, also as administrator</li><li>Draws any figure in Paint</li><li>Leaves you only the steps that are yours (CAPTCHAs, SMS codes)</li>",
-    "<li>Mira la pantalla y entiende dónde está</li><li>Ratón y teclado de verdad, en cualquier programa</li><li>Abre las apps por su nombre, gestiona las ventanas</li><li>Lee, escribe, busca y edita archivos y carpetas</li><li>Comandos PowerShell, también como administrador</li><li>Dibuja cualquier figura en Paint</li><li>Te deja solo los pasos que te tocan (CAPTCHA, códigos SMS)</li>"
+    "<li>Looks at the screen and knows where it is</li><li>Real mouse and keyboard, in any program</li><li>Opens apps by name, manages windows</li><li>Reads, writes, searches and edits files and folders</li><li>PowerShell commands, when the job you asked for needs them</li><li>Draws any figure in Paint</li><li>Leaves you only the steps that are yours (CAPTCHAs, SMS codes)</li>",
+    "<li>Mira la pantalla y entiende dónde está</li><li>Ratón y teclado de verdad, en cualquier programa</li><li>Abre las apps por su nombre, gestiona las ventanas</li><li>Lee, escribe, busca y edita archivos y carpetas</li><li>Comandos PowerShell, cuando hacen falta para el trabajo que has pedido</li><li>Dibuja cualquier figura en Paint</li><li>Te deja solo los pasos que te tocan (CAPTCHA, códigos SMS)</li>"
   ],
   "c2.t": [
     "Codes for you",
     "Programa por ti"
   ],
   "c2.l": [
-    "<li>Complete, professional websites, with photos and animations</li><li>Ready-to-play web games: snake, pong, tetris, memory, breakout, a zombie shooter</li><li>Apps, programs and scripts from scratch</li><li>A background helper for long jobs</li><li>Tests the pages in a hidden browser and fixes the errors</li><li>Interactive 3D pages to turn and take apart</li>",
-    "<li>Webs completas y profesionales, con fotos y animaciones</li><li>Juegos web listos: snake, pong, tetris, memory, breakout, un shooter de zombis</li><li>Apps, programas y scripts desde cero</li><li>Un ayudante en segundo plano para los trabajos largos</li><li>Prueba las páginas en un navegador oculto y corrige los errores</li><li>Páginas 3D interactivas para girar y desmontar</li>"
+    "<li>Complete, professional websites, with photos and animations</li><li>Ready-to-play web games: snake, pong, tetris, memory, breakout, a zombie shooter</li><li>Apps, programs and scripts from scratch</li><li>A background helper for long jobs</li><li>Tests the pages in a background browser and fixes the errors</li><li>Interactive 3D pages to turn and take apart</li>",
+    "<li>Webs completas y profesionales, con fotos y animaciones</li><li>Juegos web listos: snake, pong, tetris, memory, breakout, un shooter de zombis</li><li>Apps, programas y scripts desde cero</li><li>Un ayudante en segundo plano para los trabajos largos</li><li>Prueba las páginas en un navegador en segundo plano y corrige los errores</li><li>Páginas 3D interactivas para girar y desmontar</li>"
   ],
   "c3.t": [
     "Games in Unreal Engine",
@@ -473,8 +473,8 @@
     "Caja fuerte y cuentas"
   ],
   "c11.l": [
-    "<li>Encrypted vault for passwords and personal details</li><li>The AI never sees the values: only the keyboard types them</li><li>Strong passwords made for every new account</li><li>Creates new e-mail addresses and reads the confirmation mails</li><li>Works only after your explicit consent</li>",
-    "<li>Caja fuerte cifrada para contraseñas y datos personales</li><li>La IA nunca ve los valores: solo los escribe el teclado</li><li>Contraseñas fuertes creadas para cada cuenta nueva</li><li>Crea direcciones de correo nuevas y lee los correos de confirmación</li><li>Funciona solo después de tu consentimiento explícito</li>"
+    "<li>Encrypted vault for passwords and personal details</li><li>The AI never sees the values: only the keyboard types them</li><li>Strong passwords made for every new account</li><li>Helps you open an account of your own: CAPTCHAs and codes are up to you</li><li>Works only after your explicit consent</li>",
+    "<li>Caja fuerte cifrada para contraseñas y datos personales</li><li>La IA nunca ve los valores: solo los escribe el teclado</li><li>Contraseñas fuertes creadas para cada cuenta nueva</li><li>Te ayuda a abrir una cuenta tuya: los CAPTCHA y los códigos los haces tú</li><li>Funciona solo después de tu consentimiento explícito</li>"
   ],
   "c12.t": [
     "The brain",
@@ -672,9 +672,10 @@
     "Descargar para PC"
   ],
   "dl.any": ["Mac, Linux, Raspberry Pi and more", "Mac, Linux, Raspberry Pi y más"],
-  "dl.anyp": ["One command: tunti.eu recognises the device and installs the right version. Beta.", "Un solo comando: tunti.eu reconoce el dispositivo e instala la versión adecuada. Beta."],
+  "dl.anyp": ["One terminal command: on the page you find the command, what it does step by step and the full script to read first. Beta.", "Un solo comando de terminal: en la página tienes el comando, qué hace paso a paso y el script completo para leerlo antes. Beta."],
   "dl.anyb": ["How to install", "Cómo se instala"],
-  "dl.n2": ["Windows may show a warning because the program does not have a Microsoft signature yet: click \"More info\" and then \"Run anyway\". If the download stops, it resumes where it left off.", "Windows puede mostrar un aviso porque el programa aún no tiene firma de Microsoft: pulsa \"Más información\" y luego \"Ejecutar de todas formas\". Si la descarga se corta, continúa donde se quedó."],
+  "dl.n2": ["Windows may show a warning because the program does not have a recognised digital signature yet. Before you open it, check that the SHA-256 fingerprint of the file matches the one written above: <a href=\"sicurezza.html\">here is how</a>. If it is different, delete the file and write to us. If it matches, it is the file we published: choose \"More info\" and then \"Run anyway\". Do not turn off your antivirus. If the download stops, it resumes where it left off.", "Windows puede mostrar un aviso porque el programa aún no tiene una firma digital reconocida. Antes de abrirlo, comprueba que la huella SHA-256 del archivo sea igual a la que está escrita arriba: <a href=\"sicurezza.html\">así se hace</a>. Si es distinta, borra el archivo y escríbenos. Si es igual, es el archivo publicado por nosotros: elige «Más información» y luego «Ejecutar de todas formas». No apagues el antivirus. Si la descarga se corta, continúa donde se quedó."],
+  "dl.pre": ["<b>Before you install</b><ul><li>It is published by VOLTALUNA. The file is on Hugging Face, in our space \"masterbudz01\". Read the <a href=\"licenza.txt\">licence</a> and the <a href=\"termini.html\">terms</a>.</li><li>When you ask, Tunti opens programs, reads and changes files and runs commands. Mouse and keyboard control stays off until you turn it on.</li><li>It starts by itself with Windows, with its icon next to the clock. If the PC can handle it, it downloads an AI model of about 2.2 GB in the background: you stop it or remove it in Settings → Local models.</li><li>To answer, it sends the messages, files and screenshots it needs to free online AI services, and those services may use them for training. <a href=\"privacy.html\">Privacy</a></li><li>You can remove it at any time from Windows Settings → Apps. <a href=\"installa.html#disinstalla\">How to uninstall</a></li></ul>", "<b>Antes de instalar</b><ul><li>Lo publica VOLTALUNA. El archivo está en Hugging Face, en nuestro espacio «masterbudz01». Lee la <a href=\"licenza.txt\">licencia</a> y los <a href=\"termini.html\">términos</a>.</li><li>Cuando se lo pides, Tunti abre programas, lee y modifica archivos y ejecuta comandos. El control del ratón y el teclado sigue apagado hasta que lo enciendas tú.</li><li>Se abre solo al iniciar Windows, con el icono junto al reloj. Si el PC puede con ello, descarga en segundo plano un modelo de IA de unos 2,2 GB: lo paras o lo quitas en Ajustes → Modelos locales.</li><li>Para responder envía a servicios de IA en línea gratuitos los mensajes, archivos y capturas que hacen falta, y esos servicios pueden usarlos para entrenarse. <a href=\"privacy.html\">Privacidad</a></li><li>Lo quitas cuando quieras desde Configuración de Windows → Aplicaciones. <a href=\"installa.html#disinstalla\">Cómo se desinstala</a></li></ul>"],
   "faq.k": [
     "Questions",
     "Preguntas"

@@ -21,6 +21,7 @@
   try { $u = Invoke-RestMethod -UseBasicParsing -Uri "$site/update.json" } catch { Say-Stop (T 'tunti.eu non risponde: controlla la connessione.' 'tunti.eu does not answer: check the connection.' 'tunti.eu no responde: comprueba la conexión.'); return }
   if ($u.version -notmatch '^\d+\.\d+\.\d+$' -or $u.url -notmatch '^https://') { Say-Stop 'update.json'; return }
 
+  Write-Host ('  ' + (T 'Programma di VOLTALUNA. Parte da solo con Windows; lo togli da Impostazioni, App. Per fermarti adesso: Ctrl+C.' 'Program by VOLTALUNA. It starts by itself with Windows; you remove it from Settings, Apps. To stop now: Ctrl+C.' 'Programa de VOLTALUNA. Se abre solo con Windows; lo quitas en Configuración, Aplicaciones. Para parar ahora: Ctrl+C.'))
   # already here? then it only opens (or updates when the published one is newer)
   function Find-Entry { Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*', 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*' -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName -match '^Tunti( \d|$)' } | Select-Object -First 1 }
   function Find-Tunti { foreach ($d in @($here.InstallLocation, "$env:LOCALAPPDATA\Programs\Tunti", "$env:ProgramFiles\Tunti")) { if ($d -and (Test-Path "$d\Tunti.exe")) { return "$d\Tunti.exe" } } }
